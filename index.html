@@ -35,11 +35,6 @@
           <div class="title-affil">
             Mila – Quebec AI Institute &nbsp;·&nbsp; Université de Montréal
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <span class="badge badge-orange">Causal context $c_t$</span>
-            <span class="badge badge-lavender">Successor Ensemble $\{T_{\phi,k}\}$</span>
-            <span class="badge badge-green">Reward-Free TTA</span>
-          </div>
         </div>
 
         <!-- 2D Paper-Style Animated Schematic (Maze + Latent Sphere + Ensemble Belief) -->
@@ -125,25 +120,56 @@
         <p>Behavioral Foundation Models promise zero-shot RL for any reward, but fail under unseen test dynamics. AdaBFM reframes a BFM as an adaptive Bayesian prior that adapts both zero-shot and via reward-free continual training.</p>
       </aside>
     </section>
-<section class="slide" data-title="A new goal is not the only kind of change" data-section="Motivation" data-time="0:50">
-<h2>A new goal is not the only kind of change</h2>
-<div class="content"><div class="media-pair">
- <figure class=""><video muted loop playsinline preload="metadata" poster="assets/videos/maze_training_data.png" src="assets/videos/maze_training_data.mp4"></video><figcaption>Train layout · offline trajectories</figcaption></figure>
- <div class="transfer-arrow">→</div>
- <figure class=""><video muted loop playsinline preload="metadata" poster="assets/videos/maze_novel_zero_shot_failure.png" src="assets/videos/maze_novel_zero_shot_failure.mp4"></video><figcaption>Novel layout · TD-JEPA zero-shot</figcaption></figure>
- </div>
- <p class="fragment statement">Pretrained behaviors can fail when the <strong>dynamics change</strong>.</p></div>
-<aside class="notes">The left video shows eight recorded offline training trajectories, not a rollout of the deployed policy. The right is an actual frozen TD-JEPA rollout in held-out layout00, task4. Different layouts and tasks make this a qualitative motivation, not a controlled performance comparison. Play both videos. The scientific question is dynamics transfer.</aside>
+<section class="slide" data-title="Pretrained agents may fail under novel dynamics" data-section="Motivation" data-time="1:15">
+<h2>Pretrained agents may fail under novel dynamics</h2>
+<p class="motivation-context">Training distribution → unseen dynamics</p>
+<div class="motivation-grid"><div class="domain-column"><h3>Navigation</h3>
+ <figure><img src="assets/motivation/maze_training_layout03.png" alt="Train layout · offline trajectories"/><figcaption>Train layout · offline trajectories</figcaption></figure>
+ <div class="fragment deployment-example"><div class="domain-arrow">↓</div>
+ <figure><video muted playsinline loop preload="metadata" poster="assets/videos/maze_novel_zero_shot_failure.png" src="assets/videos/maze_novel_zero_shot_failure.mp4"></video><figcaption>Novel maze</figcaption></figure></div></div><div class="domain-column"><h3>Humanoid tracking</h3>
+ <figure><img src="assets/motivation/g1_nominal_overlay.png" alt="Nominal terrain"/><figcaption>Nominal terrain</figcaption></figure>
+ <div class="fragment deployment-example"><div class="domain-arrow">↓</div>
+ <figure><video muted playsinline loop preload="metadata" poster="assets/videos/g1_slope_5deg_zero_shot_tdjepa.png" src="assets/videos/g1_slope_5deg_zero_shot_tdjepa.mp4"></video><figcaption>5° slope</figcaption></figure></div></div><div class="domain-column"><h3>Dexterous manipulation</h3>
+ <figure><img src="assets/motivation/pen_nominal_overlay.png" alt="Nominal hand"/><figcaption>Nominal hand</figcaption></figure>
+ <div class="fragment deployment-example"><div class="domain-arrow">↓</div>
+ <figure><video muted playsinline loop preload="metadata" poster="assets/videos/pen_broken_joint_tdjepa.png" src="assets/videos/pen_broken_joint_tdjepa.mp4"></video><figcaption>Broken joints</figcaption></figure></div></div></div>
+<p class="fragment motivation-question">Can pretrained BFMs adapt to unseen dynamics without online reward feedback?</p>
+<aside class="notes">Reveal the three transfer failures one at a time. All failure videos use frozen TD-JEPA policies. The maze training image uses all50 recorded offline trajectories from training layout03, while the held-out failure is layout00 task4. G1 and Pen stills show ten transparent nominal-policy rollout snapshots, not offline datasets. G1 world origins are aligned for display. Nominal and shifted G1 use the same pretrained checkpoint and nominal reference codes. The slope clip is the first incomplete world in a32-world frozen-policy replay. Pen shows the first dropped-pen episode without sustained success from ten captured broken-joint rollouts. These are selected illustrations, not aggregate performance claims. No adaptation or training is run to make these clips.</aside>
 </section>
-<section class="slide" data-title="The same problem appears in robot control" data-section="Motivation" data-time="0:50">
-<h2>The same problem appears in robot control</h2>
-<div class="content"><div class="media-pair robot-pair">
- <figure class=""><video muted loop playsinline preload="metadata" poster="assets/videos/g1_nominal_metabfm.png" src="assets/videos/g1_nominal_metabfm.mp4"></video><figcaption>Nominal terrain · pretrained MetaBFM</figcaption></figure>
- <div class="transfer-arrow">→</div>
- <figure class=""><video muted loop playsinline preload="metadata" poster="assets/videos/g1_slope_3deg_zero_shot_metabfm.png" src="assets/videos/g1_slope_3deg_zero_shot_metabfm.mp4"></video><figcaption>3° slope · same pretrained checkpoint</figcaption></figure>
- </div>
- <p class="fragment statement">Same motion reference. Different actions are needed.</p>
- <p class="fragment question">Can the agent adapt <strong>without online reward feedback</strong>?</p></div>
-<aside class="notes">Matched nominal and slope benchmark clips use training seed6831 and the same MetaBFM checkpoint and reference. The nominal run completes30seconds. These crops show seconds0–10. The slope rollout terminates at6.04 seconds and holds its final frame. No continual training is used in these two clips. G1 pretraining itself uses the nominal motion-tracking protocol; reward-free refers to online adaptation.</aside>
+<section class="slide" data-title="We propose AdaBFM" data-section="Our idea" data-time="0:50">
+<h2>We propose <span class="green">AdaBFM</span></h2>
+<div class="content proposal">
+<p class="lead">Treat a pretrained BFM as an <strong>adaptive prior</strong>.</p>
+<div class="fragment"><h3 class="purple">Adapt immediately</h3>
+<p>Update a belief over successor hypotheses as transitions arrive.</p></div>
+<div class="fragment"><h3 class="green">Keep improving</h3>
+<p>Refine successor predictions and the policy through reward-free continual training.</p></div>
+
+</div>
+<aside class="notes">Give a brief overview before the preliminaries. AdaBFM has two adaptation timescales. Recursive successor beliefs support fixed-weight adaptation, and task-compatible information-guided collection supplies transitions for parameter updates. The task specification stays fixed. Explicit context is useful in some domains but is optional, as in the G1 no-LCL variant. Reward-free means no online reward feedback is used in adaptation. Do not imply all pretraining protocols were reward-free, since G1 uses the nominal motion-tracking reference protocol.</aside>
+</section>
+<section class="slide" data-title="One pretrained model, many behaviors" data-section="BFM preliminaries" data-time="0:55">
+<h2>One pretrained model, many behaviors</h2>
+<div class="content preliminaries">
+<p>A BFM learns a family of task-conditioned policies.</p>
+<div class="equation large">$$\{\pi_z(a\mid s)\}_{z\in\mathcal Z}$$</div>
+<div class="fragment"><p>A task coordinate $z$ specifies a reward in the learned feature space.</p>
+<div class="equation large">$$r_z(s)=\psi(s)^\top z$$</div></div>
+<div class="fragment"><p>Given a task, infer $z^*$ and retrieve the corresponding behavior.</p>
+<div class="retrieval"><span>Task</span><span>→</span><span>$z^*$</span><span>→</span><span>$\pi_{z^*}$</span></div></div>
+</div>
+<aside class="notes">Introduce only the behavior family, the task feature psi, and the task coordinate. A downstream reward or reference specification determines the coordinate using the pretrained features. This is standard zero-shot task retrieval, not dynamics adaptation. The notation suppresses AdaBFM's memory and belief inputs until the method. Explain that z is a task coordinate, not the unknown physical dynamics parameter.</aside>
+</section>
+<section class="slide" data-title="Successor features predict what a behavior will visit" data-section="Successor-feature preliminaries" data-time="1:00">
+<h2>Successor features predict what a behavior will visit</h2>
+<div class="content preliminaries">
+<p>Summarize the future features under policy $\pi_z$.</p>
+<div class="feature-sequence"><span>$\psi(s_{t+1})$</span><span>+</span><span>$\gamma\psi(s_{t+2})$</span><span>+</span><span>$\gamma^2\psi(s_{t+3})$</span><span>+ ⋯</span></div>
+<div class="fragment equation large">$$F^{\pi_z}(s,a)=\mathbb E_{\pi_z}\!\left[\sum_{h=0}^{\infty}\gamma^h\psi(s_{t+h+1})\;\middle|\;s_t=s,a_t=a\right]$$</div>
+<div class="fragment"><p>Read out the task value with its coordinate.</p>
+<div class="equation large">$$Q_z^{\pi_z}(s,a)=F^{\pi_z}(s,a)^\top z$$</div></div>
+<p class="fragment green">These future-feature predictions depend on the dynamics.</p>
+</div>
+<aside class="notes">Explain discounted future feature occupancy before revealing the expectation. The reward convention uses next-state features, consistent with the displayed successor target. The exact value identity assumes a reward represented in the span of psi. TD-JEPA approximates these successor features with a learned predictor. This motivates multiple successor hypotheses and transition evidence for adaptation.</aside>
 </section>
 </main></div><aside id="notes-drawer" hidden><h3 id="notes-title"></h3><div id="notes-content"></div></aside></body></html>

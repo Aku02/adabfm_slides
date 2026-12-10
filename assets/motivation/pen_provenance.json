@@ -1,0 +1,47 @@
+{
+  "method": "TD-JEPA",
+  "checkpoint": "/network/scratch/k/karthika/td_jepa/results_adroit_pen_nominal_mix_v1/vanilla/s2025/checkpoints/step1000000",
+  "task_coordinate_source": "/network/scratch/k/karthika/td_jepa/results_adroit_pen_tta_25k_5k_v2/vanilla/random_feasible/locomotion_reference/job_10785522/s2025/broken_joint_easy/fixed_z.pt",
+  "task_coordinate_sha256": "97b8de81bb5e74e73d5fe651fadc64db337fcb878c84825718991157d78df9c5",
+  "task_coordinate_normalized": false,
+  "learner_updates": 0,
+  "training_seed": 2025,
+  "simulator": "3.3.7",
+  "nominal_overlay": {
+    "episodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "frame_indices": [
+      20,
+      23,
+      26,
+      29,
+      32,
+      35,
+      38,
+      41,
+      44,
+      47
+    ],
+    "description": "Ten genuine nominal-policy rollout snapshots composited with transparency. Training-distribution illustration, not offline training data."
+  },
+  "broken_joint_video": {
+    "episode": 2,
+    "reset_seed": 202502,
+    "steps": 122,
+    "success_steps": 0,
+    "success": false,
+    "dropped": true,
+    "selection": "First recorded drop without sustained success among ten frozen-policy episodes. Illustrative example, not an aggregate result.",
+    "final_frame_hold_seconds": 1.52
+  }
+}

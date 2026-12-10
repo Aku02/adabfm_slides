@@ -28,6 +28,14 @@
         block.style.fontSize = `${parseFloat(getComputedStyle(block).fontSize)*block.clientWidth/rendered.scrollWidth*.98}px`;
     });
   }
+  function fitEquations() {
+    document.querySelectorAll('.equation').forEach(block => {
+      const rendered=block.querySelector('.katex-html');
+      if (!rendered) return;
+      const width=Math.max(rendered.scrollWidth,rendered.getBoundingClientRect().width);
+      if (width>block.clientWidth) block.style.fontSize=`${parseFloat(getComputedStyle(block).fontSize)*block.clientWidth/width*.97}px`;
+    });
+  }
   function titleAnimation() {
     cancelAnimationFrame(titleFrame);
     const trail = slides[0].querySelector('#s1-trail');
@@ -86,5 +94,5 @@
   addEventListener('resize',resize);
   addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
   window.deck={show,next,previous};
-  document.fonts.ready.then(()=>{resize();math();show((parseInt(location.hash.slice(1))||1)-1);});
+  document.fonts.ready.then(()=>{resize();math();show((parseInt(location.hash.slice(1))||1)-1);document.fonts.ready.then(fitEquations);});
 })();

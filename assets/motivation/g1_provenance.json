@@ -1,0 +1,831 @@
+{
+  "method": "TD-JEPA",
+  "learner_updates": 0,
+  "nominal_capture": {
+    "method": "TD-JEPA",
+    "checkpoint": "/network/scratch/k/karthika/td_jepa/artifacts/g1_tracking/multiseed_20261109/runs/tdjepa/s4831/checkpoint_050000896",
+    "weights_sha256": "0fa1752e4a4671825a0dba8c3b0006a4f0e62fd2301d9aa82ad2ac0f66f01fee",
+    "training_seed": 4831,
+    "evaluation_rng": 5931,
+    "condition": "nominal",
+    "learner_updates": 0,
+    "reference_hashes": {
+      "/network/scratch/k/karthika/td_jepa/artifacts/g1_tracking/multiseed_shift_grid_20261110/source_bundle/evaluation_reference/reference.pt": "a933280d3633bb2d7029b472e6ad742a7ae38f5ae37c14b02927f182855791b4",
+      "/network/scratch/k/karthika/td_jepa/artifacts/g1_tracking/multiseed_shift_grid_20261110/source_bundle/evaluation_reference/reference_source.pt": "67b18f80a8566a6dc419111a937b80846980024b4eafc44593e92aa4b58bf7e2",
+      "/network/scratch/k/karthika/td_jepa/artifacts/g1_tracking/multiseed_shift_grid_20261110/source_bundle/evaluation_reference/reference_validation.json": "92e1bc205e743adaf01245744e15785f9c2bfad0ca837fccc0cbe56d712b90c6"
+    },
+    "reference_codes_sha256": "397c5b11ca92a25fdf6c5bc5503863b4ad2498bfe6b67d44062f7121f0642ab3",
+    "reference_codes_note": "Frozen nominal reference codes, unchanged during reward-free CT. Loaded with the original pretrained weights.",
+    "result": {
+      "qualified": 32,
+      "completed": 32,
+      "episodes": 32,
+      "tracking_qualified_fraction": 1.0,
+      "results": [
+        {
+          "seed": 5931,
+          "completed": 32,
+          "rollouts": 32,
+          "completion_fraction": 1.0,
+          "tracking_qualified_per_episode": 32,
+          "mean_survival_seconds": 30.0,
+          "pose_rmse": 0.10202566534280777,
+          "feet_rmse": 0.03648959472775459,
+          "forward_speed_mae": 0.17199920117855072,
+          "distance_m": 17.742000579833984,
+          "reference_distance_scored_m": 22.448894500732422,
+          "belief_IG_diagnostics": [],
+          "episodes": [
+            {
+              "index": 0,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10112348198890686,
+              "feet_rmse": 0.03595075383782387,
+              "forward_speed_mae": 0.17222444713115692,
+              "distance_m": 17.690553665161133,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 1,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10184077173471451,
+              "feet_rmse": 0.03666742518544197,
+              "forward_speed_mae": 0.17254851758480072,
+              "distance_m": 17.732393264770508,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 2,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10648598521947861,
+              "feet_rmse": 0.03958692401647568,
+              "forward_speed_mae": 0.17740468680858612,
+              "distance_m": 17.654083251953125,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 3,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10526979714632034,
+              "feet_rmse": 0.039287466555833817,
+              "forward_speed_mae": 0.17625588178634644,
+              "distance_m": 17.682750701904297,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 4,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10303758084774017,
+              "feet_rmse": 0.036178648471832275,
+              "forward_speed_mae": 0.17029470205307007,
+              "distance_m": 17.824535369873047,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 5,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10257100313901901,
+              "feet_rmse": 0.036973483860492706,
+              "forward_speed_mae": 0.17683440446853638,
+              "distance_m": 17.599458694458008,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 6,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10086511075496674,
+              "feet_rmse": 0.035814978182315826,
+              "forward_speed_mae": 0.17515122890472412,
+              "distance_m": 17.672561645507812,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 7,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10225694626569748,
+              "feet_rmse": 0.03601369634270668,
+              "forward_speed_mae": 0.16870303452014923,
+              "distance_m": 17.9654541015625,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 8,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10169810801744461,
+              "feet_rmse": 0.03572620823979378,
+              "forward_speed_mae": 0.17672023177146912,
+              "distance_m": 17.60708999633789,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 9,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.0985410287976265,
+              "feet_rmse": 0.03430183231830597,
+              "forward_speed_mae": 0.16941729187965393,
+              "distance_m": 17.729785919189453,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 10,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10073202848434448,
+              "feet_rmse": 0.036084722727537155,
+              "forward_speed_mae": 0.1729872226715088,
+              "distance_m": 17.69681739807129,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 11,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10529472678899765,
+              "feet_rmse": 0.03806983679533005,
+              "forward_speed_mae": 0.17122521996498108,
+              "distance_m": 17.867605209350586,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 12,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10261686891317368,
+              "feet_rmse": 0.03626270964741707,
+              "forward_speed_mae": 0.16744877398014069,
+              "distance_m": 17.893478393554688,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 13,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10178227722644806,
+              "feet_rmse": 0.03650210425257683,
+              "forward_speed_mae": 0.1667817384004593,
+              "distance_m": 17.88262367248535,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 14,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10232185572385788,
+              "feet_rmse": 0.03642290085554123,
+              "forward_speed_mae": 0.17075856029987335,
+              "distance_m": 17.787687301635742,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 15,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10080757737159729,
+              "feet_rmse": 0.03625232353806496,
+              "forward_speed_mae": 0.17170141637325287,
+              "distance_m": 17.696897506713867,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 16,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.09879244118928909,
+              "feet_rmse": 0.03455103561282158,
+              "forward_speed_mae": 0.1630394011735916,
+              "distance_m": 17.990966796875,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 17,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10149850696325302,
+              "feet_rmse": 0.03731992468237877,
+              "forward_speed_mae": 0.17591480910778046,
+              "distance_m": 17.621389389038086,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 18,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10272122174501419,
+              "feet_rmse": 0.03800531104207039,
+              "forward_speed_mae": 0.1798253208398819,
+              "distance_m": 17.479616165161133,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 19,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.1014517992734909,
+              "feet_rmse": 0.037121038883924484,
+              "forward_speed_mae": 0.17201414704322815,
+              "distance_m": 17.69285011291504,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 20,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10419974476099014,
+              "feet_rmse": 0.03717707470059395,
+              "forward_speed_mae": 0.1748684048652649,
+              "distance_m": 17.6497859954834,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 21,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10242573916912079,
+              "feet_rmse": 0.03627025708556175,
+              "forward_speed_mae": 0.1663590669631958,
+              "distance_m": 17.985519409179688,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 22,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10594920068979263,
+              "feet_rmse": 0.03951967880129814,
+              "forward_speed_mae": 0.18588979542255402,
+              "distance_m": 17.459827423095703,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 23,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10234810411930084,
+              "feet_rmse": 0.0373149998486042,
+              "forward_speed_mae": 0.16905464231967926,
+              "distance_m": 17.787683486938477,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 24,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.0994592010974884,
+              "feet_rmse": 0.03442768752574921,
+              "forward_speed_mae": 0.1664823442697525,
+              "distance_m": 17.82147216796875,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 25,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10221654921770096,
+              "feet_rmse": 0.03649212047457695,
+              "forward_speed_mae": 0.17282427847385406,
+              "distance_m": 17.708770751953125,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 26,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.09998330473899841,
+              "feet_rmse": 0.03520471602678299,
+              "forward_speed_mae": 0.17489705979824066,
+              "distance_m": 17.579843521118164,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 27,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.0992441400885582,
+              "feet_rmse": 0.034512460231781006,
+              "forward_speed_mae": 0.16858357191085815,
+              "distance_m": 17.73394012451172,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 28,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10145843774080276,
+              "feet_rmse": 0.03584994003176689,
+              "forward_speed_mae": 0.17395459115505219,
+              "distance_m": 17.66973114013672,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 29,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10042385011911392,
+              "feet_rmse": 0.03467564284801483,
+              "forward_speed_mae": 0.16329483687877655,
+              "distance_m": 17.915925979614258,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 30,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10207021981477737,
+              "feet_rmse": 0.035775795578956604,
+              "forward_speed_mae": 0.16415932774543762,
+              "distance_m": 18.00411033630371,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 31,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.10333361476659775,
+              "feet_rmse": 0.03735334798693657,
+              "forward_speed_mae": 0.17635540664196014,
+              "distance_m": 17.658796310424805,
+              "reference_distance_scored_m": 22.448894500732422
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "shift_capture": {
+    "method": "TD-JEPA",
+    "checkpoint": "/network/scratch/k/karthika/td_jepa/artifacts/g1_tracking/multiseed_20261109/runs/tdjepa/s4831/checkpoint_050000896",
+    "weights_sha256": "0fa1752e4a4671825a0dba8c3b0006a4f0e62fd2301d9aa82ad2ac0f66f01fee",
+    "training_seed": 4831,
+    "evaluation_rng": 5931,
+    "condition": "slope_5deg",
+    "learner_updates": 0,
+    "reference_hashes": {
+      "/network/scratch/k/karthika/td_jepa/artifacts/g1_tracking/multiseed_shift_grid_20261110/source_bundle/evaluation_reference/reference.pt": "a933280d3633bb2d7029b472e6ad742a7ae38f5ae37c14b02927f182855791b4",
+      "/network/scratch/k/karthika/td_jepa/artifacts/g1_tracking/multiseed_shift_grid_20261110/source_bundle/evaluation_reference/reference_source.pt": "67b18f80a8566a6dc419111a937b80846980024b4eafc44593e92aa4b58bf7e2",
+      "/network/scratch/k/karthika/td_jepa/artifacts/g1_tracking/multiseed_shift_grid_20261110/source_bundle/evaluation_reference/reference_validation.json": "92e1bc205e743adaf01245744e15785f9c2bfad0ca837fccc0cbe56d712b90c6"
+    },
+    "reference_codes_sha256": "397c5b11ca92a25fdf6c5bc5503863b4ad2498bfe6b67d44062f7121f0642ab3",
+    "reference_codes_note": "Frozen nominal reference codes, unchanged during reward-free CT. Loaded with the original pretrained weights.",
+    "result": {
+      "qualified": 2,
+      "completed": 19,
+      "episodes": 32,
+      "tracking_qualified_fraction": 0.0625,
+      "results": [
+        {
+          "seed": 5931,
+          "completed": 19,
+          "rollouts": 32,
+          "completion_fraction": 0.59375,
+          "tracking_qualified_per_episode": 2,
+          "mean_survival_seconds": 24.122499465942383,
+          "pose_rmse": 0.12274143844842911,
+          "feet_rmse": 0.051554858684539795,
+          "forward_speed_mae": 0.24240553379058838,
+          "distance_m": 14.804780960083008,
+          "reference_distance_scored_m": 18.074308395385742,
+          "belief_IG_diagnostics": [],
+          "episodes": [
+            {
+              "index": 0,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.1240546852350235,
+              "feet_rmse": 0.05336395651102066,
+              "forward_speed_mae": 0.2714059352874756,
+              "distance_m": 17.99323081970215,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 1,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 10.619999885559082,
+              "pose_rmse": 0.12331540882587433,
+              "feet_rmse": 0.05187863111495972,
+              "forward_speed_mae": 0.2238108217716217,
+              "distance_m": 7.619833946228027,
+              "reference_distance_scored_m": 8.02497386932373
+            },
+            {
+              "index": 2,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 10.65999984741211,
+              "pose_rmse": 0.12095612287521362,
+              "feet_rmse": 0.05129818618297577,
+              "forward_speed_mae": 0.19562530517578125,
+              "distance_m": 7.364330768585205,
+              "reference_distance_scored_m": 8.054821968078613
+            },
+            {
+              "index": 3,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 15.559999465942383,
+              "pose_rmse": 0.12332434952259064,
+              "feet_rmse": 0.05270135775208473,
+              "forward_speed_mae": 0.19061070680618286,
+              "distance_m": 10.305644989013672,
+              "reference_distance_scored_m": 11.70037841796875
+            },
+            {
+              "index": 4,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.1204557865858078,
+              "feet_rmse": 0.0492943711578846,
+              "forward_speed_mae": 0.18856993317604065,
+              "distance_m": 20.58549690246582,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 5,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 12.799999237060547,
+              "pose_rmse": 0.11942789703607559,
+              "feet_rmse": 0.05179690197110176,
+              "forward_speed_mae": 0.23141029477119446,
+              "distance_m": 9.101286888122559,
+              "reference_distance_scored_m": 9.642167091369629
+            },
+            {
+              "index": 6,
+              "completed": true,
+              "tracking_qualified": true,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.12497783452272415,
+              "feet_rmse": 0.05153986066579819,
+              "forward_speed_mae": 0.19232551753520966,
+              "distance_m": 20.968429565429688,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 7,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 10.739999771118164,
+              "pose_rmse": 0.11861320585012436,
+              "feet_rmse": 0.04966726526618004,
+              "forward_speed_mae": 0.20947644114494324,
+              "distance_m": 7.9960784912109375,
+              "reference_distance_scored_m": 8.112852096557617
+            },
+            {
+              "index": 8,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.11411934345960617,
+              "feet_rmse": 0.04657202586531639,
+              "forward_speed_mae": 0.23805882036685944,
+              "distance_m": 16.324018478393555,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 9,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 20.760000228881836,
+              "pose_rmse": 0.12521207332611084,
+              "feet_rmse": 0.05342116951942444,
+              "forward_speed_mae": 0.2433622032403946,
+              "distance_m": 14.184378623962402,
+              "reference_distance_scored_m": 15.576737403869629
+            },
+            {
+              "index": 10,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 10.420000076293945,
+              "pose_rmse": 0.10842737555503845,
+              "feet_rmse": 0.04402470961213112,
+              "forward_speed_mae": 0.19552460312843323,
+              "distance_m": 7.383206367492676,
+              "reference_distance_scored_m": 7.869766712188721
+            },
+            {
+              "index": 11,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 10.460000038146973,
+              "pose_rmse": 0.11155132204294205,
+              "feet_rmse": 0.04595266282558441,
+              "forward_speed_mae": 0.2057834416627884,
+              "distance_m": 6.980248928070068,
+              "reference_distance_scored_m": 7.900897026062012
+            },
+            {
+              "index": 12,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 15.09999942779541,
+              "pose_rmse": 0.13030868768692017,
+              "feet_rmse": 0.05628785863518715,
+              "forward_speed_mae": 0.2379494309425354,
+              "distance_m": 11.373066902160645,
+              "reference_distance_scored_m": 11.364168167114258
+            },
+            {
+              "index": 13,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.11618247628211975,
+              "feet_rmse": 0.046856243163347244,
+              "forward_speed_mae": 0.2528037428855896,
+              "distance_m": 16.886178970336914,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 14,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.11981743574142456,
+              "feet_rmse": 0.04851341247558594,
+              "forward_speed_mae": 0.23831996321678162,
+              "distance_m": 17.860403060913086,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 15,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.12368378788232803,
+              "feet_rmse": 0.04984354227781296,
+              "forward_speed_mae": 0.2997536361217499,
+              "distance_m": 15.475379943847656,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 16,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 18.440000534057617,
+              "pose_rmse": 0.1288754642009735,
+              "feet_rmse": 0.05642344057559967,
+              "forward_speed_mae": 0.2216610312461853,
+              "distance_m": 13.798402786254883,
+              "reference_distance_scored_m": 13.843843460083008
+            },
+            {
+              "index": 17,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.11481291800737381,
+              "feet_rmse": 0.04700256511569023,
+              "forward_speed_mae": 0.2620943486690521,
+              "distance_m": 15.395356178283691,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 18,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.110738106071949,
+              "feet_rmse": 0.04460647702217102,
+              "forward_speed_mae": 0.2511309087276459,
+              "distance_m": 15.314994812011719,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 19,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 28.619998931884766,
+              "pose_rmse": 0.12778690457344055,
+              "feet_rmse": 0.05269733816385269,
+              "forward_speed_mae": 0.25182586908340454,
+              "distance_m": 17.89969825744629,
+              "reference_distance_scored_m": 21.42365264892578
+            },
+            {
+              "index": 20,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.11515041440725327,
+              "feet_rmse": 0.047865550965070724,
+              "forward_speed_mae": 0.24638418853282928,
+              "distance_m": 16.097049713134766,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 21,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.12168070673942566,
+              "feet_rmse": 0.051547471433877945,
+              "forward_speed_mae": 0.258927583694458,
+              "distance_m": 17.565654754638672,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 22,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 25.939998626708984,
+              "pose_rmse": 0.16529063880443573,
+              "feet_rmse": 0.07137514650821686,
+              "forward_speed_mae": 0.3486400246620178,
+              "distance_m": 19.50250816345215,
+              "reference_distance_scored_m": 19.432954788208008
+            },
+            {
+              "index": 23,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.11761914938688278,
+              "feet_rmse": 0.048933595418930054,
+              "forward_speed_mae": 0.26994410157203674,
+              "distance_m": 15.97773551940918,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 24,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.1204112246632576,
+              "feet_rmse": 0.04992866888642311,
+              "forward_speed_mae": 0.2648746371269226,
+              "distance_m": 17.870643615722656,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 25,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.14293499290943146,
+              "feet_rmse": 0.06420411914587021,
+              "forward_speed_mae": 0.29835283756256104,
+              "distance_m": 19.286243438720703,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 26,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.1286887675523758,
+              "feet_rmse": 0.05574418976902962,
+              "forward_speed_mae": 0.2662446200847626,
+              "distance_m": 19.874725341796875,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 27,
+              "completed": false,
+              "tracking_qualified": false,
+              "survival_seconds": 11.800000190734863,
+              "pose_rmse": 0.1157626286149025,
+              "feet_rmse": 0.047647375613451004,
+              "forward_speed_mae": 0.18119215965270996,
+              "distance_m": 8.089353561401367,
+              "reference_distance_scored_m": 8.901668548583984
+            },
+            {
+              "index": 28,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.130588099360466,
+              "feet_rmse": 0.05719811096787453,
+              "forward_speed_mae": 0.273377001285553,
+              "distance_m": 17.399728775024414,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 29,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.12324832379817963,
+              "feet_rmse": 0.05175301432609558,
+              "forward_speed_mae": 0.23527246713638306,
+              "distance_m": 18.359891891479492,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 30,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.12049831449985504,
+              "feet_rmse": 0.05066285654902458,
+              "forward_speed_mae": 0.2406645268201828,
+              "distance_m": 17.17412757873535,
+              "reference_distance_scored_m": 22.448894500732422
+            },
+            {
+              "index": 31,
+              "completed": true,
+              "tracking_qualified": false,
+              "survival_seconds": 30.0,
+              "pose_rmse": 0.11921162903308868,
+              "feet_rmse": 0.04915343597531319,
+              "forward_speed_mae": 0.2716003954410553,
+              "distance_m": 15.745683670043945,
+              "reference_distance_scored_m": 22.448894500732422
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "nominal_overlay": {
+    "worlds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "snapshot_steps": [
+      25,
+      63,
+      102,
+      141,
+      180,
+      219,
+      258,
+      297,
+      336,
+      375
+    ],
+    "description": "Ten independent nominal rollout snapshots at staggered times, composited with transparency. Parallel-world origins aligned for display. Joint poses and dynamics unchanged. Training-distribution illustration, not saved pretraining data."
+  },
+  "shift_selection": {
+    "world": 1,
+    "outcome": {
+      "index": 1,
+      "completed": false,
+      "tracking_qualified": false,
+      "survival_seconds": 10.619999885559082,
+      "pose_rmse": 0.12331540882587433,
+      "feet_rmse": 0.05187863111495972,
+      "forward_speed_mae": 0.2238108217716217,
+      "distance_m": 7.619833946228027,
+      "reference_distance_scored_m": 8.02497386932373
+    },
+    "criterion": "First incomplete world among the32 captured worlds, not an aggregate performance estimate.",
+    "final_frame_hold_seconds": 1.52
+  }
+}

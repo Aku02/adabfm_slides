@@ -149,5 +149,30 @@
     "asset": "videos/g1_slope_5deg_rf_comparison.mp4",
     "source": "presentation_assets/humanoid_slopes/g1_slope_5deg_all_methods.mp4",
     "note": "Cropped TD-JEPA and AdaBFM without LCL panels from selected5degree post-CT recordings. Seed4831, evaluation5931, world5. Not the same evaluation as the motivation nominal-to-slope3 pair."
+  },
+  {
+    "asset": "motivation/maze_training_layout03",
+    "source": "artifacts/random30_successor_visuals_all_layouts_20261112/train_all30/layout03/random30_train_layout03_task5_successor_trajectories_trajectories.npz",
+    "description": "Full50 stored offline trajectories, composited without changing their geometry."
+  },
+  {
+    "asset": "motivation/g1_nominal_overlay.png",
+    "description": "Ten nominal TD-JEPA rollout snapshots, with independent world origins aligned only for display.",
+    "provenance": "motivation/g1_provenance.json"
+  },
+  {
+    "asset": "motivation/pen_nominal_overlay.png",
+    "description": "Ten nominal TD-JEPA rollout snapshots composited with transparency.",
+    "provenance": "motivation/pen_provenance.json"
+  },
+  {
+    "asset": "videos/g1_slope_5deg_zero_shot_tdjepa.mp4",
+    "description": "New frozen pretrained TD-JEPA checkpoint replay. No parameter updates.",
+    "provenance": "motivation/g1_provenance.json"
+  },
+  {
+    "asset": "videos/pen_broken_joint_tdjepa.mp4",
+    "description": "New frozen pretrained TD-JEPA checkpoint replay. No parameter updates.",
+    "provenance": "motivation/pen_provenance.json"
   }
 ]

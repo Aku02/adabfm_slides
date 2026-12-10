@@ -1,0 +1,8 @@
+{
+  "source": "artifacts/random30_successor_visuals_all_layouts_20261112/train_all30/layout03/random30_train_layout03_task5_successor_trajectories_trajectories.npz",
+  "layout": 3,
+  "episodes": 50,
+  "full_trajectories": true,
+  "parameter_updates": 0,
+  "description": "All50 stored offline trajectories, unchanged, composited with transparency. Different training layout from the previous slide version."
+}
