@@ -9,3 +9,5 @@ Right arrow or Space reveals the next point, then advances. Left arrow goes back
 This review contains the first three slides of the planned 12-minute talk. KaTeX, figures and selected videos are bundled locally. Source notes and selection details are in `assets/manifest.json` and `assets/videos/motivation_provenance.json`.
 
 The motivation maze training panel shows offline trajectories, while the novel-layout panel shows a recorded TD-JEPA rollout. The matched G1 motivation clips use the same pretrained checkpoint and reference. Additional paper figures and RF-CT videos are available in the asset folders for later slides. Click a video to pause or play it.
+
+Review previews: [Title](review/slide_01.png) · [Maze](review/slide_02.png) · [Humanoid](review/slide_03.png). Videos play in the HTML presentation.
