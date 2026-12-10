@@ -1,0 +1,153 @@
+[
+  {
+    "asset": "paper_figs/method",
+    "source": "arxiv_paper/figures/adabfm.pdf",
+    "page": 1,
+    "crop": null,
+    "source_sha256": "855f4e8f32fc254666c9336641054f4f469b3f00fbfb5e32012080a6583a74f3"
+  },
+  {
+    "asset": "paper_figs/humanoid_dynamics_setups",
+    "source": "arxiv_paper/figs_appx/humanoid_dynamics_setups.pdf",
+    "page": 1,
+    "crop": null,
+    "source_sha256": "847e925b4012c97919c7e656ec4fd44dcbd785aa7cd6812d6fab2786b3c20d99"
+  },
+  {
+    "asset": "paper_figs/humanoid_tracking_summary",
+    "source": "arxiv_paper/figures/humanoid_tracking_summary.pdf",
+    "page": 1,
+    "crop": null,
+    "source_sha256": "1caf0883e1f56c7f7338eb0747f4fbc80a82e080b0bd15eec2feb4ec416528f1"
+  },
+  {
+    "asset": "paper_figs/navigation_locomotion_pen_summary",
+    "source": "arxiv_paper/figures/navigation_locomotion_pen_summary.pdf",
+    "page": 1,
+    "crop": null,
+    "source_sha256": "9455f0e3defb57b36282c4fb27200de44372a17be30f2fc8260d0ed8554be292"
+  },
+  {
+    "asset": "paper_figs/locomotion_rf_progression",
+    "source": "arxiv_paper/figures/locomotion_online_adaptation_family_relative_improvement_with_no_lcl.pdf",
+    "page": 1,
+    "crop": null,
+    "source_sha256": "df562733ee14d4e243dbf11452ac96a490dbf495075bf05168c0bbb3a29823c3"
+  },
+  {
+    "asset": "paper_figs/continual_belief_bottom",
+    "source": "arxiv_paper/figs_appx/selected_trajectory_belief_entropy.pdf",
+    "page": 1,
+    "crop": [
+      14,
+      540,
+      1229,
+      742
+    ],
+    "source_sha256": "cda6a6f47a49013129579c9a13646d2bfcfd6ca50ebaa3037a1dbc83d259f503"
+  },
+  {
+    "asset": "paper_figs/continual_maze_pair",
+    "source": "arxiv_paper/figs_appx/selected_trajectory_belief_entropy.pdf",
+    "page": 1,
+    "crops": [
+      [
+        35,
+        25,
+        226,
+        239
+      ],
+      [
+        342,
+        25,
+        533,
+        239
+      ]
+    ]
+  },
+  {
+    "asset": "paper_figs/teaser_belief_er.png",
+    "source": "arxiv_paper/figures/teaser_1.png",
+    "crop": [
+      1295,
+      61,
+      1798,
+      534
+    ],
+    "note": "Original recorded progression and original uncertainty fields. No reconstructed spatial IG fields."
+  },
+  {
+    "asset": "paper_figs/succ_geom_meta_vs_ada",
+    "source": "poster/assets/maze_training_trajectories_layout18_three_methods_data.npz",
+    "original_script": "scripts/analysis/plot_random30_successor_trajectories.py",
+    "normalization": [
+      0,
+      1
+    ],
+    "note": "Recorded shared offline trajectories on training layout 18. Negative cosine values clipped for display only. Original checkpoint stages differ; qualitative representation illustration, not a matched-compute performance result."
+  },
+  {
+    "asset": "videos/maze_reward_free_evolution.mp4",
+    "source": "oral/assets/maze_recorded_evolution_12s.mp4",
+    "note": "Recorded RF-CT rollouts. Maze shows selected early episodes 1,2,4,8; later failures are not shown in this short clip. G1 shows post-CT, not a nominal-to-adapted comparison."
+  },
+  {
+    "asset": "title diagram",
+    "note": "Recorded layout00 trajectory for the maze. Latent sphere, feasible-region sketch, and animated belief bars are conceptual diagrams, not empirical IG calibration."
+  },
+  {
+    "asset": "maze_training_data.mp4",
+    "source": "artifacts/random30_successor_visuals_all_layouts_20261112/train_all30/layout18/random30_train_layout18_task5_successor_trajectories_trajectories.npz",
+    "protocol": "Recorded offline training trajectories",
+    "note": "Training-data panel is offline data, not a matched trained-policy rollout. Geometry and positions unchanged."
+  },
+  {
+    "asset": "maze_novel_zero_shot_failure.mp4",
+    "source": "artifacts/random30_successor_geometry_layout00_task4_s2025/figures/pre_tta/random30_heldout_layout00_task4_successor_geometry_5method_pre_tta_data.npz",
+    "protocol": "Recorded TD-JEPA pre-TTA rollout on held-out layout00, task4, training and deployment seeds2025. No parameter adaptation.",
+    "note": "Training-data panel is offline data, not a matched trained-policy rollout. Geometry and positions unchanged."
+  },
+  {
+    "asset": "g1_nominal_metabfm.mp4",
+    "source": "artifacts/g1_tracking/vis-humanoid/videos/s6831/nominal/comparison.mp4",
+    "training_seed": 6831,
+    "method": "metabfm_lcl",
+    "weights_sha256": "e90c3f374e64d8d67cd54d5973f9b4591117df36c18a5bbf4caab82dcbc5e140",
+    "failure_time_seconds": null,
+    "source_time_seconds": [
+      0,
+      10
+    ],
+    "crop": [
+      640,
+      80,
+      640,
+      310
+    ],
+    "protocol": "Frozen pretrained checkpoint, no CT. Same benchmark source, seed and reference in nominal and slope panels. Failure footage holds the terminal frame after termination."
+  },
+  {
+    "asset": "g1_slope_3deg_zero_shot_metabfm.mp4",
+    "source": "artifacts/g1_tracking/vis-humanoid/videos/s6831/slope_3deg/comparison.mp4",
+    "training_seed": 6831,
+    "method": "metabfm_lcl",
+    "weights_sha256": "e90c3f374e64d8d67cd54d5973f9b4591117df36c18a5bbf4caab82dcbc5e140",
+    "failure_time_seconds": 6.04,
+    "source_time_seconds": [
+      0,
+      10
+    ],
+    "crop": [
+      640,
+      80,
+      640,
+      310
+    ],
+    "protocol": "Frozen pretrained checkpoint, no CT. Same benchmark source, seed and reference in nominal and slope panels. Failure footage holds the terminal frame after termination."
+  },
+  {
+    "asset": "videos/g1_slope_5deg_rf_comparison.mp4",
+    "source": "presentation_assets/humanoid_slopes/g1_slope_5deg_all_methods.mp4",
+    "note": "Cropped TD-JEPA and AdaBFM without LCL panels from selected5degree post-CT recordings. Seed4831, evaluation5931, world5. Not the same evaluation as the motivation nominal-to-slope3 pair."
+  }
+]

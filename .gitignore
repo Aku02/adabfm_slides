@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+preview/
+assets/videos/g1_slope_2deg_all_methods.mp4
+assets/videos/g1_slope_5deg_all_methods.mp4

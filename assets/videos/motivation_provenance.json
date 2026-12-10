@@ -1,0 +1,52 @@
+[
+  {
+    "asset": "maze_training_data.mp4",
+    "source": "artifacts/random30_successor_visuals_all_layouts_20261112/train_all30/layout18/random30_train_layout18_task5_successor_trajectories_trajectories.npz",
+    "protocol": "Recorded offline training trajectories",
+    "note": "Training-data panel is offline data, not a matched trained-policy rollout. Geometry and positions unchanged."
+  },
+  {
+    "asset": "maze_novel_zero_shot_failure.mp4",
+    "source": "artifacts/random30_successor_geometry_layout00_task4_s2025/figures/pre_tta/random30_heldout_layout00_task4_successor_geometry_5method_pre_tta_data.npz",
+    "protocol": "Recorded TD-JEPA pre-TTA rollout on held-out layout00, task4, training and deployment seeds2025. No parameter adaptation.",
+    "note": "Training-data panel is offline data, not a matched trained-policy rollout. Geometry and positions unchanged."
+  },
+  {
+    "asset": "g1_nominal_metabfm.mp4",
+    "source": "artifacts/g1_tracking/vis-humanoid/videos/s6831/nominal/comparison.mp4",
+    "training_seed": 6831,
+    "method": "metabfm_lcl",
+    "weights_sha256": "e90c3f374e64d8d67cd54d5973f9b4591117df36c18a5bbf4caab82dcbc5e140",
+    "failure_time_seconds": null,
+    "source_time_seconds": [
+      0,
+      10
+    ],
+    "crop": [
+      640,
+      80,
+      640,
+      310
+    ],
+    "protocol": "Frozen pretrained checkpoint, no CT. Same benchmark source, seed and reference in nominal and slope panels. Failure footage holds the terminal frame after termination."
+  },
+  {
+    "asset": "g1_slope_3deg_zero_shot_metabfm.mp4",
+    "source": "artifacts/g1_tracking/vis-humanoid/videos/s6831/slope_3deg/comparison.mp4",
+    "training_seed": 6831,
+    "method": "metabfm_lcl",
+    "weights_sha256": "e90c3f374e64d8d67cd54d5973f9b4591117df36c18a5bbf4caab82dcbc5e140",
+    "failure_time_seconds": 6.04,
+    "source_time_seconds": [
+      0,
+      10
+    ],
+    "crop": [
+      640,
+      80,
+      640,
+      310
+    ],
+    "protocol": "Frozen pretrained checkpoint, no CT. Same benchmark source, seed and reference in nominal and slope panels. Failure footage holds the terminal frame after termination."
+  }
+]
