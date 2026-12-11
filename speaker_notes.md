@@ -127,7 +127,7 @@ Target duration: **~11.5–12 minutes** (16 slides). Notes are kept strictly sep
 **Reward-free adaptation beyond navigation**
 - **Scene 1 (HalfCheetah)**. Figure 12 shows evaluation return through 10,000 online interactions for each shift. Point to the three morphology severities and the three friction settings. The bands show sample SD across three training seeds.
 - **Scene 2 (Ant)**. Show the same breakdown for Ant. Performance depends on the type and severity of the shift. Both environments use reward-free transitions for continual training.
-- **Scene 3 (G1 humanoid across 14 shifts)**. $\mathrm{AdaBFM}_{-\mathrm{LCL}}$ leads on 13 of 14 shifts (**71.9% to 74.5%**), showing a clean design rule: explicit context (LCL) helps for diverse layouts and morphology shifts, while recursive successor beliefs alone suffice for more recoverable shifts like friction and humanoid tracking. *(Point briefly to the 5-degree slope clip.)*
+- **Scene 3 (G1 humanoid across 14 shifts)**. $\mathrm{AdaBFM}_{-\mathrm{LCL}}$ leads on 13 of 14 shifts (**71.9% to 74.5%**), showing a clean design rule: explicit context (LCL) helps for diverse layouts and morphology shifts, while recursive successor beliefs alone suffice for more recoverable shifts like friction and humanoid tracking. *(Play the 16-second reel of five selected successful replays from the 5,000-update checkpoint.)*
 
 ---
 

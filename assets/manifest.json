@@ -151,6 +151,11 @@
     "note": "Cropped TD-JEPA and AdaBFM without LCL panels from selected5degree post-CT recordings. Seed4831, evaluation5931, world5. Not the same evaluation as the motivation nominal-to-slope3 pair."
   },
   {
+    "asset": "videos/g1_tracking_successes.mp4",
+    "provenance": "videos/g1_tracking_successes.json",
+    "description": "Five 3.2-second excerpts from tracking-qualified 30-second replays of AdaBFM without LCL after 5,000 reward-free updates."
+  },
+  {
     "asset": "motivation/maze_training_layout03",
     "source": "artifacts/random30_successor_visuals_all_layouts_20261112/train_all30/layout03/random30_train_layout03_task5_successor_trajectories_trajectories.npz",
     "description": "Full50 stored offline trajectories, composited without changing their geometry."

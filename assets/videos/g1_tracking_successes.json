@@ -1,0 +1,138 @@
+{
+  "description": "Selected excerpts from successful 30-second tracking replays using saved checkpoints.",
+  "duration_seconds": 16.0,
+  "online_rewards_used_for_learning": false,
+  "new_training": false,
+  "clips": [
+    {
+      "clip": "g1_slope_success.mp4",
+      "shift": "5\u00b0 slope",
+      "condition": "slope_5deg",
+      "method": "adabfm_belief_only",
+      "learner_iterations": 5000,
+      "training_seed": 4831,
+      "evaluation_rng": 5931,
+      "rendered_interval_seconds": [
+        26,
+        29.2
+      ],
+      "replay_episode": {
+        "index": 5,
+        "completed": true,
+        "tracking_qualified": true,
+        "survival_seconds": 30.0,
+        "pose_rmse": 0.1553633064031601,
+        "feet_rmse": 0.0634215846657753,
+        "forward_speed_mae": 0.1723015308380127,
+        "distance_m": 24.042165756225586,
+        "reference_distance_scored_m": 22.448894500732422
+      },
+      "weights_sha256": "a12e95565b3b60df7af9cef199490e8095c182922c27096a7f4bb6d45066b2ae",
+      "source": "poster_making/presentation_assets/humanoid_slopes/slope_5deg_s4831_e5931"
+    },
+    {
+      "clip": "g1_friction_success.mp4",
+      "shift": "0.25\u00d7 friction",
+      "condition": "friction_0.25",
+      "method": "adabfm_belief_only",
+      "learner_iterations": 5000,
+      "training_seed": 4831,
+      "evaluation_rng": 5931,
+      "rendered_interval_seconds": [
+        26,
+        29.2
+      ],
+      "replay_episode": {
+        "index": 0,
+        "completed": true,
+        "tracking_qualified": true,
+        "survival_seconds": 30.0,
+        "pose_rmse": 0.12605392932891846,
+        "feet_rmse": 0.04840245470404625,
+        "forward_speed_mae": 0.13581441342830658,
+        "distance_m": 19.457862854003906,
+        "reference_distance_scored_m": 22.448894500732422
+      },
+      "weights_sha256": "08bce78479d774d13c5e06cdc8898e9e3bc4917509d9b9e7d01ee992d98c3c36",
+      "source": "poster_making/presentation_assets/humanoid_success_montage/captures/friction_0.25_s4831_e5931"
+    },
+    {
+      "clip": "g1_crosswind_success.mp4",
+      "shift": "+90\u00b0 crosswind (0.04 BW)",
+      "condition": "crosswind_pos90_0.04BW",
+      "method": "adabfm_belief_only",
+      "learner_iterations": 5000,
+      "training_seed": 5831,
+      "evaluation_rng": 5931,
+      "rendered_interval_seconds": [
+        26,
+        29.2
+      ],
+      "replay_episode": {
+        "index": 0,
+        "completed": true,
+        "tracking_qualified": true,
+        "survival_seconds": 30.0,
+        "pose_rmse": 0.1541532278060913,
+        "feet_rmse": 0.057285383343696594,
+        "forward_speed_mae": 0.1626168042421341,
+        "distance_m": 25.701725006103516,
+        "reference_distance_scored_m": 22.448894500732422
+      },
+      "weights_sha256": "58611955bf9585be4f1d1319397e60ff121bbcc6ab10062e1ff11731d8181d2f",
+      "source": "poster_making/presentation_assets/humanoid_success_montage/captures/crosswind_pos90_0.04BW_s5831_e5931"
+    },
+    {
+      "clip": "g1_headwind_success.mp4",
+      "shift": "Headwind (0.01 BW)",
+      "condition": "headwind_0.01BW",
+      "method": "adabfm_belief_only",
+      "learner_iterations": 5000,
+      "training_seed": 4831,
+      "evaluation_rng": 5931,
+      "rendered_interval_seconds": [
+        26,
+        29.2
+      ],
+      "replay_episode": {
+        "index": 0,
+        "completed": true,
+        "tracking_qualified": true,
+        "survival_seconds": 30.0,
+        "pose_rmse": 0.1342126578092575,
+        "feet_rmse": 0.05050671845674515,
+        "forward_speed_mae": 0.14787545800209045,
+        "distance_m": 19.38605308532715,
+        "reference_distance_scored_m": 22.448894500732422
+      },
+      "weights_sha256": "3e11225f3b2a74a93e57eb89311ebb85ee39fbd02e8f29f8053454911483eb07",
+      "source": "poster_making/presentation_assets/humanoid_success_montage/captures/headwind_0.01BW_s4831_e5931"
+    },
+    {
+      "clip": "g1_roughness_success.mp4",
+      "shift": "10 mm terrain roughness",
+      "condition": "rough_10mm",
+      "method": "adabfm_belief_only",
+      "learner_iterations": 5000,
+      "training_seed": 4831,
+      "evaluation_rng": 5931,
+      "rendered_interval_seconds": [
+        26,
+        29.2
+      ],
+      "replay_episode": {
+        "index": 0,
+        "completed": true,
+        "tracking_qualified": true,
+        "survival_seconds": 30.0,
+        "pose_rmse": 0.12507221102714539,
+        "feet_rmse": 0.04468300938606262,
+        "forward_speed_mae": 0.10937884449958801,
+        "distance_m": 20.697813034057617,
+        "reference_distance_scored_m": 22.448894500732422
+      },
+      "weights_sha256": "412620b1cf029aa852eab6b474b9b7160f24b8180357e63b14c31450fc80d4e8",
+      "source": "poster_making/presentation_assets/humanoid_success_montage/captures/rough_10mm_s4831_e5931"
+    }
+  ]
+}
