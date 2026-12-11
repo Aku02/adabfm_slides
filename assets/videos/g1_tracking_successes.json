@@ -134,5 +134,23 @@
       "weights_sha256": "412620b1cf029aa852eab6b474b9b7160f24b8180357e63b14c31450fc80d4e8",
       "source": "poster_making/presentation_assets/humanoid_success_montage/captures/rough_10mm_s4831_e5931"
     }
-  ]
+  ],
+  "individual_slide_clips": {
+    "g1_successes/g1_slope_success.mp4": {
+      "rendered_interval_seconds": [
+        3.8,
+        7.8
+      ],
+      "rendering": "Fixed side view of the ramp entrance with a line following the collision surface."
+    },
+    "g1_successes/g1_headwind_success.mp4": {
+      "rendering": "Arrow shows the recorded wind force direction projected into the camera view."
+    },
+    "g1_successes/g1_crosswind_success.mp4": {
+      "rendering": "Oblique camera view with an arrow showing the projected wind force direction."
+    },
+    "g1_successes/g1_roughness_success.mp4": {
+      "rendering": "Terrain color maps the measured collision surface height."
+    }
+  }
 }
