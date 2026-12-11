@@ -19,8 +19,16 @@
   }
   function playVisibleVideos() {
     slides[current].querySelectorAll('video').forEach(video => {
-      if (video.closest('.fragment:not(.visible)')) return;
+      if (video.closest('.fragment:not(.visible),.scene:not(.scene-current)')) { video.pause(); return; }
       video.play().catch(() => {});
+    });
+  }
+  function syncScenes() {
+    slides[current].querySelectorAll('.scene-stack').forEach(stack=>{
+      const scenes=[...stack.querySelectorAll(':scope > .scene')];
+      const active=scenes.filter(scene=>!scene.classList.contains('fragment')||scene.classList.contains('visible')).at(-1);
+      scenes.forEach(scene=>{scene.classList.toggle('scene-current',scene===active);scene.setAttribute('aria-hidden',String(scene!==active));});
+      slides[current].querySelectorAll('.scene-labels span').forEach((label,i)=>label.classList.toggle('current',scenes[i]===active));
     });
   }
   function math() {
@@ -73,16 +81,16 @@
     revealed=showAll||all ? fragments().length : 0;
     fragments().forEach((el,i)=>el.classList.toggle('visible',i<revealed));
     history.replaceState(null,'',`#${current+1}`);
-    updateNotes();playVisibleVideos();titleAnimation();
+    syncScenes();fitEquations();updateNotes();playVisibleVideos();titleAnimation();
   }
   function next() {
     if (revealed < fragments().length) {
       fragments()[revealed++].classList.add('visible');
-      playVisibleVideos();
+      syncScenes();fitEquations();playVisibleVideos();
     } else show(current+1);
   }
   function previous() {
-    if (revealed>0) fragments()[--revealed].classList.remove('visible');
+    if (revealed>0) {fragments()[--revealed].classList.remove('visible');syncScenes();fitEquations();playVisibleVideos();}
     else show(current-1,true);
   }
   addEventListener('keydown',event=>{
@@ -91,7 +99,7 @@
     else if (['ArrowLeft','PageUp'].includes(event.key)) {event.preventDefault();previous();}
     else if (event.key.toLowerCase()==='s') document.querySelector('#notes-drawer').hidden=!document.querySelector('#notes-drawer').hidden;
     else if (event.key.toLowerCase()==='f') document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-    else if (event.key.toLowerCase()==='a') {revealed=fragments().length;fragments().forEach(f=>f.classList.add('visible'));playVisibleVideos();}
+    else if (event.key.toLowerCase()==='a') {revealed=fragments().length;fragments().forEach(f=>f.classList.add('visible'));syncScenes();fitEquations();playVisibleVideos();}
     else if (event.key.toLowerCase()==='r') {show(current);slides[current].querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{});});}
     else if (event.key==='Home') show(0);
     else if (event.key==='End') show(slides.length-1);

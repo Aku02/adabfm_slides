@@ -1,0 +1,41 @@
+benchmark,method,protocol,mean,error,uncertainty
+PointMaze,vanilla,Zero-shot,0.0,0.0,Sample SD
+PointMaze,bfb,Zero-shot,1.6666666666666667,0.9622504486493764,Sample SD
+PointMaze,gru,Zero-shot,37.03703703703704,2.103299387333434,Sample SD
+PointMaze,lcl,Zero-shot,41.666666666666664,3.0932024237944553,Sample SD
+PointMaze,ape,Zero-shot,44.074074074074076,2.625453125695897,Sample SD
+PointMaze,vanilla,Reward-free CT,0.5666666666666667,0.9622504486493764,Sample SD
+PointMaze,bfb,Reward-free CT,5.566666666666666,3.849001794597505,Sample SD
+PointMaze,gru,Reward-free CT,61.133333333333326,1.9245008972987538,Sample SD
+PointMaze,lcl,Reward-free CT,72.23333333333333,4.2,Sample SD
+PointMaze,ape,Reward-free CT,78.89999999999999,1.7,Sample SD
+AntMaze large,vanilla,Zero-shot,20.83,1.67,Sample SD
+AntMaze large,bfb,Zero-shot,11.67,5.77,Sample SD
+AntMaze large,gru,Zero-shot,25.83,3.2,Sample SD
+AntMaze large,lcl,Zero-shot,21.67,4.3,Sample SD
+AntMaze large,ape,Zero-shot,20.83,7.4,Sample SD
+AntMaze large,vanilla,Reward-free CT,18.33,6.37,Sample SD
+AntMaze large,bfb,Reward-free CT,13.33,4.7,Sample SD
+AntMaze large,gru,Reward-free CT,25.83,3.2,Sample SD
+AntMaze large,lcl,Reward-free CT,28.33,4.3,Sample SD
+AntMaze large,ape,Reward-free CT,40.83,1.67,Sample SD
+Hard locomotion,vanilla,Zero-shot,31.108541077700675,5.263428424569519,"Mean of four per-condition SDs; conservative bound for their mean, with shared affine display scale"
+Hard locomotion,bfb,Zero-shot,39.69759273537222,9.473143150860963,"Mean of four per-condition SDs; conservative bound for their mean, with shared affine display scale"
+Hard locomotion,gru,Zero-shot,36.750621091407524,6.82001199348925,"Mean of four per-condition SDs; conservative bound for their mean, with shared affine display scale"
+Hard locomotion,lcl,Zero-shot,37.020474599503125,5.879379765270282,"Mean of four per-condition SDs; conservative bound for their mean, with shared affine display scale"
+Hard locomotion,ape,Zero-shot,29.829521117107856,4.76826865415917,"Mean of four per-condition SDs; conservative bound for their mean, with shared affine display scale"
+Hard locomotion,vanilla,Reward-free CT,64.59693309346355,23.219395185470738,"Mean of four per-condition SDs; conservative bound for their mean, with shared affine display scale"
+Hard locomotion,bfb,Reward-free CT,23.567206373682858,23.567206373682858,"Mean of four per-condition SDs; conservative bound for their mean, with shared affine display scale"
+Hard locomotion,gru,Reward-free CT,58.86747194380194,21.069133898740684,"Mean of four per-condition SDs; conservative bound for their mean, with shared affine display scale"
+Hard locomotion,lcl,Reward-free CT,69.55966760901225,22.188811787886575,"Mean of four per-condition SDs; conservative bound for their mean, with shared affine display scale"
+Hard locomotion,ape,Reward-free CT,77.44453011222478,22.555469887775203,"Mean of four per-condition SDs; conservative bound for their mean, with shared affine display scale"
+G1 humanoid,vanilla,Zero-shot,41.9,28.8,Sample SD
+G1 humanoid,gru,Zero-shot,21.9,32.8,Sample SD
+G1 humanoid,lcl,Zero-shot,32.2,47.6,Sample SD
+G1 humanoid,ape,Zero-shot,24.0,19.6,Sample SD
+G1 humanoid,ape_no_lcl,Zero-shot,71.9,10.3,Sample SD
+G1 humanoid,vanilla,Reward-free CT,39.6,27.6,Sample SD
+G1 humanoid,gru,Reward-free CT,21.0,29.8,Sample SD
+G1 humanoid,lcl,Reward-free CT,32.4,47.0,Sample SD
+G1 humanoid,ape,Reward-free CT,29.7,16.2,Sample SD
+G1 humanoid,ape_no_lcl,Reward-free CT,74.5,11.2,Sample SD

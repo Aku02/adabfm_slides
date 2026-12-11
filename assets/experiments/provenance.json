@@ -1,0 +1,9 @@
+{
+  "navigation_transfer": "Paper summary CSV, PointMaze and AntMaze large. Selected TD-JEPA, MetaBFM, AdaBFM comparisons. Error bars are reported sample SD.",
+  "navigation_collection": "sections/4_exps.tex, hard PointMaze collection-rule ablation. Same initial weights and adaptation budget.",
+  "halfcheetah_progression": "Original paper RF-CT family curves. Each method relative to its own shifted zero-shot return. Mean and sample SD over three pretrained seeds after averaging severities. No newly rerun task-only results substituted.",
+  "g1_overall": "tables/3_reb_tab_humanoid.tex. Fourteen dynamics shifts, matched nominal-pretrained zero-shot and reward-free CT at5000 learner iterations. Mean over configurations within seed, sample SD over three pretrained seeds. Evaluation32 worlds \u00d73evaluation RNGs per pretrained seed.",
+  "continually_changing_results": "sections/4_exps.tex, tab:continual-pointmaze. Gate changes every1000interactions.",
+  "belief_layout17": "Separate qualitative route-recovery screen. See bundled source.json. Do not equate this trace with the quantitative RF CT condition.",
+  "maze_curiosity": "Original teaser color-raster reconstruction on shared0\u20131display scales. Legacy reward-critic illustration; not quantitative RF CT evidence. Full extraction metadata in maze_curiosity/teaser_illustration_provenance.json."
+}

@@ -1,0 +1,17 @@
+{
+  "source": "belief_layout17_source.npz",
+  "sha256": "1a33dd75d311126b3ac2f3325b6860de232f92373df54e31ee78b3e6631e14c0",
+  "geometry": "belief_layout17_geometry.json",
+  "original_page": 5,
+  "layout": 17,
+  "training_seed": 3917,
+  "interaction_count": 6000,
+  "phase_steps": 1000,
+  "layout_description": "Six trajectory panels in a single row, gate-state band, successor-belief heatmap below. No line graphs.",
+  "probabilities_modified": false,
+  "subsampling": false,
+  "trajectory_color_threshold": 0.5,
+  "heatmap_display_gamma": 0.5,
+  "new_rollouts": 0,
+  "new_training": 0
+}

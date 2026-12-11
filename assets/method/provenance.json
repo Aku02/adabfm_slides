@@ -1,0 +1,90 @@
+[
+  {
+    "asset": "assets/method/pretraining",
+    "source": "arxiv_paper/figures/adabfm.pdf",
+    "sha256": "855f4e8f32fc254666c9336641054f4f469b3f00fbfb5e32012080a6583a74f3",
+    "clip_pt": [
+      0.0,
+      0.0,
+      251.0,
+      133.0
+    ]
+  },
+  {
+    "asset": "assets/method/task_inference",
+    "source": "arxiv_paper/figures/adabfm.pdf",
+    "sha256": "855f4e8f32fc254666c9336641054f4f469b3f00fbfb5e32012080a6583a74f3",
+    "clip_pt": [
+      254.0,
+      0.0,
+      390.0,
+      66.0
+    ]
+  },
+  {
+    "asset": "assets/method/zero_shot",
+    "source": "arxiv_paper/figures/adabfm.pdf",
+    "sha256": "855f4e8f32fc254666c9336641054f4f469b3f00fbfb5e32012080a6583a74f3",
+    "clip_pt": [
+      254.0,
+      67.0,
+      390.0,
+      133.0
+    ]
+  },
+  {
+    "asset": "assets/method/continual",
+    "source": "arxiv_paper/figures/adabfm.pdf",
+    "sha256": "855f4e8f32fc254666c9336641054f4f469b3f00fbfb5e32012080a6583a74f3",
+    "clip_pt": [
+      394.0,
+      0.0,
+      563.0,
+      133.0
+    ]
+  },
+  {
+    "asset": "assets/method/exploration",
+    "source": "arxiv_paper/figures/adabfm.pdf",
+    "sha256": "855f4e8f32fc254666c9336641054f4f469b3f00fbfb5e32012080a6583a74f3",
+    "clip_pt": [
+      394.0,
+      16.0,
+      563.0,
+      66.0
+    ]
+  },
+  {
+    "asset": "assets/method/updates",
+    "source": "arxiv_paper/figures/adabfm.pdf",
+    "sha256": "855f4e8f32fc254666c9336641054f4f469b3f00fbfb5e32012080a6583a74f3",
+    "clip_pt": [
+      394.0,
+      67.0,
+      563.0,
+      133.0
+    ]
+  },
+  {
+    "asset": "assets/method/complete",
+    "source": "arxiv_paper/figures/adabfm.pdf",
+    "sha256": "855f4e8f32fc254666c9336641054f4f469b3f00fbfb5e32012080a6583a74f3",
+    "clip_pt": [
+      0.0,
+      0.0,
+      563.0399780273438,
+      132.95999145507812
+    ]
+  },
+  {
+    "asset": "assets/experiments/reward_based_comparison",
+    "source": "arxiv_paper/figs_appx/locomotion_relative_improvement_comparison.pdf",
+    "sha256": "066559cc1abd4c5a890f545e2af5dcc2a8c5110822160265a8aff9e349bce800",
+    "clip_pt": [
+      0.0,
+      0.0,
+      518.0023193359375,
+      212.7315673828125
+    ]
+  }
+]

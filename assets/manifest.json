@@ -186,5 +186,17 @@
     "description": "8 selected frozen TD-JEPA failure rollouts with original relative timing. Each held at its own terminal pose after termination.",
     "provenance": "videos/pen_broken_joint_failure_overlay.json",
     "new_training": false
+  },
+  {
+    "asset": "method",
+    "source": "Original paper figures/adabfm.pdf and supplied draw.io HTML",
+    "provenance": "method/provenance.json",
+    "editable_source": "method/adabfm.drawio"
+  },
+  {
+    "asset": "experiments",
+    "source": "Original paper and bundled source CSV/JSON",
+    "provenance": "experiments/provenance.json",
+    "plotting_source": "../tools/plot_results.py"
   }
 ]

@@ -1,0 +1,60 @@
+{
+  "source_run": "/network/scratch/k/karthika/td_jepa/artifacts/random30_route_screen20_20261110/runs/heldout17_task5_route_pair/full/s3917/run",
+  "trace_sha256": "bc24ff128aafd1493f9bf84d3f61954f368e7fa65f97211ac67ed154cc59a0c3",
+  "metadata_sha256": "fb9ba1d63ef732ad0ebbd34e06d39f8be3a1553a279d2a219e70b0b719855c38",
+  "complete_sha256": "a875acd5d8482ed2909899aa8daceadcd0be7c94aaf7fbda1a62057ffdd530a0",
+  "layout": 17,
+  "training_seed": 3917,
+  "protocol": "Route-recovery screen",
+  "interactions": 6000,
+  "segment_steps": 1000,
+  "phases": 6,
+  "phase_gate_states": [
+    {
+      "G": "open",
+      "H": "closed"
+    },
+    {
+      "G": "closed",
+      "H": "open"
+    },
+    {
+      "G": "open",
+      "H": "closed"
+    },
+    {
+      "G": "closed",
+      "H": "open"
+    },
+    {
+      "G": "open",
+      "H": "closed"
+    },
+    {
+      "G": "closed",
+      "H": "open"
+    }
+  ],
+  "reset_jumps_omitted": 11,
+  "probabilities_unmodified": true,
+  "entropy_recomputed_from_raw_beliefs": true,
+  "continuous_belief_verified": true,
+  "trajectory_color_threshold": 0.5,
+  "member_colors": [
+    "#1f77b4",
+    "#ff7f0e",
+    "#2ca02c",
+    "#d62728",
+    "#9467bd",
+    "#8c564b",
+    "#e377c2",
+    "#17becf",
+    "#bcbd22",
+    "#263b80"
+  ],
+  "heatmap_display_gamma": 0.5,
+  "success_annotations": false,
+  "raw_trace_complete": true,
+  "protocol_in_title": false,
+  "footer_annotations": false
+}
