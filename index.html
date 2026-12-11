@@ -167,8 +167,8 @@
 <div class="content paper-preliminaries tdjepa-preliminaries">
 <p>Learn a state encoder $\phi$, task encoder $\tsk{\psi}$, and a latent predictor $\suc{T_\phi}$ approximating successor features.</p>
 <div class="equation">$$\suc{T_\phi}(\phi(s),a,\tsk{z})\approx \suc{F_\psi^{\pol{\pi_z}}}(s,a)=\mathbb E_{\pol{\pi_z}}\!\left[\sum_{t\ge 0}\gamma^t\tsk{\psi}(s_{t+1})\;\middle|\;s,a\right]$$</div>
-<div class="fragment"><p>Fit the successor-feature Bellman target off-policy (plus reciprocal $\phi\leftrightarrow\tsk{\psi}$ loss).</p>
-<div class="equation">$$y=\operatorname{sg}\!\big[\tsk{\psi}(s')\big]+\gamma\operatorname{sg}\!\big[\suc{T_\phi}(\phi(s'),a',\tsk{z})\big],\qquad a'\sim\pol{\pi_z}(\cdot\mid s')$$</div>
+<div class="fragment"><p>Fit the successor-feature Bellman target off-policy using target networks $\tsk{\bar\psi}, \suc{\bar T_\phi}$ (plus reciprocal $\phi\leftrightarrow\tsk{\psi}$).</p>
+<div class="equation">$$y=\tsk{\bar\psi}(s')+\gamma\,\suc{\bar T_\phi}(\bar\phi(s'),a',\tsk{z}),\qquad a'\sim\pol{\pi_z}(\cdot\mid s')$$</div>
 <div class="equation">$$\suc{\mathcal L_{\mathrm{TDJ}}}=\mathbb E\!\left[\left\|\suc{T_\phi}(\phi(s),a,\tsk{z})-y\right\|_2^2\right]$$</div></div>
 <div class="fragment"><p>Read out the critic linearly and train $\pol{\pi_z}$ to maximize it.</p>
 <div class="equation">$$Q_{\mathrm{SF}}(s,a,\tsk{z})=\suc{T_\phi}(\phi(s),a,\tsk{z})^\top\tsk{z},\qquad\pol{\mathcal L_{\pi_z}}=-\mathbb E_{a\sim\pol{\pi_z}}\!\big[Q_{\mathrm{SF}}(s,a,\tsk{z})\big]$$</div></div>
@@ -204,7 +204,7 @@
 <p class="method-subtitle">Condition behavior on interaction history and competing successor predictions.</p>
 <div class="belief-method-layout"><img src="assets/method/ensemble_belief.svg" alt="Static template schematic of causal context, successor ensemble, symbolic belief weights and policy"/><div class="belief-equations">
 <div class="fragment"><h3 class="blue">Belief-weighted critic</h3><div class="equation">$$Q_b=\sum_{k=1}^K \bel{b_{t,k}}\,\suc{T_{\phi,k}}(\phi_t,\ctx{c_t},a,\tsk{z})^\top \tsk{z}$$</div></div>
-<div class="fragment"><h3 class="purple">Feature-space Bellman consistency</h3><div class="equation">$$\suc{\delta_{k,t}}=\suc{T_{\phi,k}}(\phi_t,\ctx{c_t},a_t,z_t)-y_{k,t}$$</div><div class="equation target-definition">$$y_{k,t}=\operatorname{sg}\!\big[\tsk{\psi(s_{t+1})}+\gamma(1-d_t)\suc{\bar T'_{\phi,k}}\big]$$</div><div class="equation">$$D_{k,t}=\suc{\delta_{k,t}^{\top}}C_\psi\suc{\delta_{k,t}}$$</div></div>
+<div class="fragment"><h3 class="purple">Feature-space Bellman consistency</h3><div class="equation">$$\suc{\delta_{k,t}}=\suc{T_{\phi,k}}(\phi_t,\ctx{c_t},a_t,z_t)-y_{k,t}$$</div><div class="equation target-definition">$$y_{k,t}=\tsk{\bar\psi}(s_{t+1})+\gamma(1-d_t)\suc{\bar T'_{\phi,k}}$$</div><div class="equation">$$D_{k,t}=\suc{\delta_{k,t}^{\top}}C_\psi\suc{\delta_{k,t}}$$</div></div>
 <div class="fragment"><h3 class="belief">Recursive belief update</h3><div class="equation">$$\bel{b_{t+1,k}}=\frac{\bel{b_{t,k}}\exp\!\big[-\eta D_{k,t}/(2\sigma^2)\big]}{\sum_{j=1}^K\bel{b_{t,j}}\exp\!\big[-\eta D_{j,t}/(2\sigma^2)\big]}$$</div></div>
 </div></div>
 <div class="citations">Ghosh et al. (2022). Offline RL Policies Should Be Trained to Be Adaptive. ICML.</div>
@@ -224,7 +224,7 @@
 <div class="equation large">$$Q_b(s_t,\ctx{c_t},a,\tsk{z})=\sum_{k=1}^K \bel{b_{t,k}}\,\suc{T_{\phi,k}}(\phi_t,\ctx{c_t},a,\tsk{z})^\top \tsk{z}$$</div>
 <div class="fragment"><p>Train the belief-conditioned actor to maximize that value.</p>
 <div class="equation large">$$\pol{\mathcal L_\pi(\theta)}=-\mathbb E_{a\sim\pol{\pi_\theta}(\cdot\mid s_t,\ctx{c_t},\bel{b_t},\tsk{z})}\!\big[Q_b(s_t,\ctx{c_t},a,\tsk{z})\big]$$</div></div>
-<div class="fragment training-updates"><div><h3 class="purple">Belief-weighted successor updates</h3><p>Weight each ensemble member's Bellman error by its belief.</p><div class="equation">$$\suc{\mathcal L_T^{\mathrm{CT}}}=\mathbb E\!\left[\sum_{k=1}^K\operatorname{sg}[\bel{b_{t,k}}]\,\|\suc{\delta_{k,t}}\|_2^2\right]$$</div></div><div><h3 class="blue">Actor updates</h3><p>Improve actions via $Q_b$ with Flow-BC regularization.</p><div class="equation">$$\pol{\theta}\leftarrow\pol{\theta}-\alpha\nabla_{\!\pol{\theta}}\,\pol{\mathcal L_\pi^{\mathrm{reg}}}$$</div></div></div>
+<div class="fragment training-updates"><div><h3 class="purple">Belief-weighted successor updates</h3><p>Weight each ensemble member's Bellman error by its belief.</p><div class="equation">$$\suc{\mathcal L_T^{\mathrm{CT}}}=\mathbb E\!\left[\sum_{k=1}^K \bel{\bar b_{t,k}}\,\|\suc{\delta_{k,t}}\|_2^2\right]$$</div></div><div><h3 class="blue">Actor updates</h3><p>Improve actions via $Q_b$ with Flow-BC regularization.</p><div class="equation">$$\pol{\theta}\leftarrow\pol{\theta}-\alpha\nabla_{\!\pol{\theta}}\,\pol{\mathcal L_\pi^{\mathrm{reg}}}$$</div></div></div>
 <p class="fragment compact-callout green">Freeze the task encoder $\tsk{\psi}$ and task coordinate $\tsk{z^*}$ during continual training.</p>
 <aside class="notes">50 seconds. This is the actor objective used during pretraining and reward-free continual training, not an extra gradient step during zero-shot belief inference. The actor receives both causal context and belief. When the policy is reparameterized, gradients flow through the sampled action into this weighted critic. We do not need to show the entire optimizer derivation. Successor fitting, actor learning and the context encoder's self-supervised dynamics loss use replay transitions. Stop actor/critic gradients at the context representation; LCL learns through its own objective. G1 freezes the state/context encoders and nominal reference codes, updating the actor, successor predictors and targets. Reference codes advance with motion phase. No online rewards or tracking-error targets are supplied to that adaptation loss.</aside>
 </section>
@@ -255,16 +255,18 @@
 
 <section class="slide" data-title="Reward-free continual training improves adaptation across domains" data-section="Results · Overview" data-time="0:40">
 <h2>Reward-free continual training improves adaptation across domains</h2>
+<p class="results-lead">Highest mean in <strong class="green">28 / 38 zero-shot</strong> and <strong class="green">30 / 38 after CT</strong> &nbsp;·&nbsp; <strong class="blue">+28%</strong> over zero-shot <span class="muted">(vs. +20% MetaBFM, +10% GRU-TD-JEPA)</span>.</p>
 <img class="headline-figure" src="assets/experiments/headline_4panel_summary.svg" alt="Zero-shot versus reward-free continual training across PointMaze, AntMaze large, severe locomotion shifts, and 14 G1 humanoid shifts"/>
 <div class="fragment headline-takeaways">
 <p>Task-compatible random-feasible continual training helps BFM baselines broadly improve online.</p>
 <p class="green"><strong>AdaBFM</strong> (belief-entropy-reduction exploration) achieves the strongest performance after continual training.</p>
 </div>
-<aside class="notes">40 seconds. Start the results with the big picture across all four reward-free benchmark suites: unseen PointMaze layouts, large AntMaze layouts, severe locomotion shifts, and 14 Unitree G1 humanoid dynamics shifts. Notice two things right away: first, memory-free TD-JEPA struggles on unseen mazes, while memory-based models adapt much better. Second, our task-compatible random-feasible continual training helps BFM baselines broadly improve online, and AdaBFM with belief-entropy-reduction exploration achieves the strongest performance after continual training (with AdaBFM_{-LCL} leading on G1 while still staying history-dependent through recursive beliefs). Next we briefly highlight key details on navigation, locomotion/humanoid, and continually changing dynamics.</aside>
+<aside class="notes">40 seconds. Start the results with the big picture across all 38 benchmark configurations (AdaBFM or AdaBFM_{-LCL} achieves the highest mean in 28/38 zero-shot and 30/38 after reward-free CT; +28% aggregate gain over zero-shot vs +20% MetaBFM and +10% GRU-TD-JEPA). Notice two things right away: first, memory-free TD-JEPA struggles on unseen mazes, while memory-based models adapt much better. Second, our task-compatible random-feasible continual training helps BFM baselines broadly improve online, and AdaBFM with belief-entropy-reduction exploration achieves the strongest performance after continual training (with AdaBFM_{-LCL} leading 13/14 G1 shifts while still staying history-dependent through recursive beliefs). Next we briefly highlight key details on navigation, locomotion/humanoid, and continually changing dynamics.</aside>
 </section>
 
 <section class="slide" data-title="Adaptation improves navigation under unseen layouts" data-section="Results · Navigation" data-time="0:35">
 <h2>Adaptation improves navigation under unseen layouts</h2>
+<p class="results-lead">PointMaze <strong class="green">44.1 → 78.9%</strong> &nbsp;·&nbsp; AntMaze-Large <strong class="blue">20.8 → 40.8%</strong> <span class="muted">(nearly 2×, zero target data)</span> &nbsp;·&nbsp; Belief ER <strong class="purple">+10%</strong> over SF disagreement.</p>
 <div class="navigation-results"><div><h3>Zero-shot → reward-free continual training</h3><img src="assets/experiments/navigation_transfer.svg" alt="PointMaze and AntMaze large, all five baseline methods, zero-shot and RF CT success with sample SD"/></div><div class="fragment"><h3>Hard PointMaze collection ablation</h3><img src="assets/experiments/navigation_collection.svg" alt="Hard PointMaze controlled collection comparison, belief ER 56.7 versus random-feasible 47.5"/></div></div>
 <p class="fragment compact-callout green">The collection rule matters when exploratory decisions affect future reachability.</p>
 <aside class="notes">45 seconds. Show all five reported methods: TD-JEPA, BFB, GRU-TD-JEPA, MetaBFM and AdaBFM. The separate no-LCL PointMaze ablation reports CT only, so it is not added as an invented paired zero-shot/CT result. Error bars use the paper's reported sample SD convention for each benchmark. PointMaze AdaBFM 44.1 to 78.9; AntMaze large 20.8 to 40.8. Then reveal the right ablation, which holds the pretrained initialization, interaction budget and updated components fixed: Belief ER reaches 56.7±2.9 versus 47.5±3.54 random-feasible and 46.67±2.36 SF disagreement. All benchmark values remain as reported.</aside>
@@ -274,11 +276,17 @@
 <h2>Reward-free adaptation beyond navigation</h2>
 <div class="scene-stack robotics-scenes">
 <div class="scene">
-  <h3>Locomotion dynamics shifts</h3>
+  <div class="scene-head">
+    <h3>Locomotion dynamics shifts</h3>
+    <p class="scene-stat">AdaBFM / AdaBFM<sub>−LCL</sub>: <strong class="blue">9 / 12 zero-shot</strong> &nbsp;·&nbsp; <strong class="green">8 / 12 after CT</strong></p>
+  </div>
   <img class="loco-curves" src="assets/experiments/locomotion_figure12/figure12.png" alt="All 12 Figure 12 panels showing evaluation return for HalfCheetah and Ant at three morphology severities and three friction settings each"/>
 </div>
 <div class="scene fragment">
-  <h3>G1 tracking across 14 dynamics shifts</h3>
+  <div class="scene-head">
+    <h3>G1 tracking across 14 dynamics shifts</h3>
+    <p class="scene-stat"><strong class="plum">13 / 14 won (ZS &amp; CT)</strong> &nbsp;·&nbsp; AdaBFM<sub>−LCL</sub>: <strong class="plum">71.9% → 74.5%</strong> <span class="muted">(+35% vs. TD-JEPA)</span></p>
+  </div>
   <div class="g1-result-layout">
     <img class="g1-bars" src="assets/experiments/g1_overall.svg" alt="G1 tracking before and after 5,000 reward-free continual training updates"/>
     <div class="g1-gallery">
@@ -315,7 +323,7 @@
 <section class="slide" data-title="Adapt as the environment keeps changing" data-section="Results · Continual shifts" data-time="0:50">
 <h2>Adapt as the environment keeps changing</h2>
 <p>Alternate maze gates every 1,000 interactions.</p>
-<div class="scene-stack changing-scenes"><div class="scene"><img src="assets/experiments/belief_layout17_trajectories_heatmap.svg" alt="Six recorded trajectory phases and their paired successor-belief heatmap for changing gates"/></div><div class="scene fragment"><img src="assets/experiments/continually_changing_results.svg" alt="Changing PointMaze success rates, frozen-weight and RF CT comparison"/><p class="result-text green">AdaBFM: &nbsp; 33.3% → 50.8%</p></div></div>
+<div class="scene-stack changing-scenes"><div class="scene"><img src="assets/experiments/belief_layout17_trajectories_heatmap.svg" alt="Six recorded trajectory phases and their paired successor-belief heatmap for changing gates"/></div><div class="scene fragment"><img src="assets/experiments/continually_changing_results.svg" alt="Changing PointMaze success rates, frozen-weight and RF CT comparison"/><p class="result-text"><strong class="green">AdaBFM: 33.3% → 50.8%</strong> &nbsp;·&nbsp; <strong class="blue">+12.5% vs. MetaBFM</strong> <span class="muted">(38.3%)</span> &nbsp;·&nbsp; <span class="muted">TD-JEPA: 0.0%</span></p></div></div>
 <aside class="notes">50 seconds. The qualitative left panel is the existing layout17 route-recovery screen, seed3917, six1000-step phases, actual saved trajectories and unmodified belief probabilities. Gate states alternate; reset jumps are omitted. The heatmap uses a display gamma0.5. It illustrates history-dependent reassignment and behavior, not an independent numerical RF CT gain. The quantitative right panel is the paper's separate continually-changing PointMaze evaluation. AdaBFM33.3±5.0 frozen weights to50.8±5.5 with reward-free CT, MetaBFM31.1±2.1 to38.3±2.9. Do not confuse these source protocols or present the left rollout as a matched before/after measurement for the right bars. Discuss the trajectory changes first, then the belief below so the visualization remains grounded in behavior.</aside>
 </section>
 

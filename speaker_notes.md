@@ -1,148 +1,173 @@
-# AdaBFM — Speaker Notes (NeurIPS 2026 PTA Workshop Oral)
+# AdaBFM — Speaker Notes (12-Minute Oral Presentation)
 
-Target duration: **~11.5–12 minutes** (16 slides). Notes are kept strictly separate from the slides (the in-deck notes drawer is disabled so nothing can pop up on screen).
+> **Target duration:** **12:00 exact** across 16 slides (comfortable buffer for Q&A). Notes live strictly here — the in-deck notes drawer is disabled so nothing pops up on screen.
+
+| Slide | Section | Time | Cumulative |
+|---:|---|---:|---:|
+| 1 | Title | 0:25 | 0:25 |
+| 2 | Motivation · Novel dynamics | 0:50 | 1:15 |
+| 3 | Overview · We propose AdaBFM | 0:35 | 1:50 |
+| 4 | Preliminaries · Behavioral foundation models | 0:40 | 2:30 |
+| 5 | Preliminaries · TD-JEPA backbone | 0:50 | 3:20 |
+| 6 | Motivation · The unlearning problem | 0:35 | 3:55 |
+| 7 | Method · Pretraining to adaptation (A–D) | 1:05 | 5:00 |
+| 8 | Method · Causal context & successor beliefs | 1:00 | 6:00 |
+| 9 | Method · Belief-weighted critic & CT updates | 0:45 | 6:45 |
+| 10 | Method · Task-compatible exploration (Belief ER) | 0:55 | 7:40 |
+| 11 | Qualitative · Entropy reduction vs. SF disagreement | 0:35 | 8:15 |
+| 12 | Results · Overview (30 / 38) | 0:45 | 9:00 |
+| 13 | Results · Navigation | 0:40 | 9:40 |
+| 14 | Results · Locomotion & G1 Humanoid | 1:05 | 10:45 |
+| 15 | Results · Continually changing dynamics | 0:40 | 11:25 |
+| 16 | Takeaways & Open directions | 0:35 | 12:00 |
 
 ---
 
-### Slide 1 · Title (`0:25`)
+### Slide 1 · Title (`0:25` · cumulative `0:25`)
 **Adaptive Behavioral Foundation Models: Continual Training from Reward-Free Experience**
 - Hello everyone, I'm Akash Karthikeyan from Mila and Université de Montréal, presenting joint work with Tianwei Ni and Pierre-Luc Bacon.
-- Behavioral Foundation Models promise fast downstream adaptation across any reward, but can fail when inference-time dynamics shift.
-- Today I'll present **AdaBFM**, which reframes a pretrained BFM as an **adaptive dynamics prior** that adapts both zero-shot and through fast reward-free continual training.
+- Behavioral Foundation Models promise zero-shot RL for any downstream reward, but they often break when deployment dynamics shift away from pretraining.
+- Today I'll present **AdaBFM**, which reframes a pretrained BFM as an **adaptive dynamics prior** that adapts both zero-shot and through fast, reward-free continual training.
 
 ---
 
-### Slide 2 · Motivation (`0:45`)
+### Slide 2 · Motivation (`0:50` · cumulative `1:15`)
 **Pretrained agents may fail under novel dynamics**
-- Reveal the three domains one at a time:
-  1. **Navigation**: Pretrained on offline trajectories from training layouts, then deployed in a novel maze where the agent gets stuck.
-  2. **Humanoid tracking**: Pretrained on nominal flat terrain, then deployed on a 5-degree slope where it loses balance and falls.
-  3. **Dexterous manipulation**: Pretrained on a nominal hand, then deployed with broken finger joints where it drops the pen.
-- *(Click to bottom question)* This raises our core question: **Can pretrained BFMs adapt to unseen dynamics without online reward feedback?**
+- BFMs separate *what to do* (the task $z^*$) from *how the world moves*. Under nominal training dynamics, zero-shot execution works cleanly.
+- Reveal the three failures one by one:
+  1. **Navigation**: Pretrained on offline trajectories from training layouts, then deployed in an unseen maze — the frozen agent runs into a novel wall and gets stuck.
+  2. **Humanoid tracking**: Pretrained on nominal flat terrain, then deployed on a 5-degree slope — it loses balance and falls.
+  3. **Dexterous manipulation**: Pretrained on a nominal hand, then deployed with broken finger joints — it drops the pen.
+- At deployment we have **no access to the pretraining buffer**, **no online reward feedback**, and only a **tight interaction budget**.
+- *(Reveal question)* So the core question is: **can pretrained BFMs adapt to unseen dynamics without online reward feedback?**
 
 ---
 
-### Slide 3 · Overview (`0:35`)
+### Slide 3 · Overview (`0:35` · cumulative `1:50`)
 **We propose AdaBFM**
-- Our central idea is to treat a pretrained BFM as an **adaptive dynamics prior** operating on two timescales:
-  1. **Zero-shot adaptation**: Combine causal context and recursive successor beliefs to adapt behavior immediately without parameter updates.
-  2. **Task-compatible exploration**: Select informative behaviors using predicted successor-belief entropy reduction.
-  3. **Reward-free continual training**: Rapidly refine successor predictions and the policy from online transitions within a limited interaction budget, keeping the task specification fixed.
+- Our core idea is simple: stop treating a pretrained BFM as a static zero-shot policy — treat it as an **adaptive dynamics prior**.
+- Three mechanisms work together across two timescales:
+  1. **Zero-shot adaptation**: Combine causal interaction context with recursive successor beliefs to adapt behavior immediately with frozen weights.
+  2. **Task-compatible exploration**: Actively pick behaviors that reduce uncertainty over which dynamics hypothesis is right — without wandering off task.
+  3. **Reward-free continual training**: Use those online reward-free transitions to refine the successor model and policy under a small budget.
 
 ---
 
-### Slide 4 · Preliminaries (`0:40`)
+### Slide 4 · Preliminaries (`0:40` · cumulative `2:30`)
 **Behavioral foundation models**
-- Like foundation models in vision and language, BFM pretraining is task-agnostic (reward-free here).
-- Stage 1: From reward-free offline data $\mathcal{D}$, pretrain a family of latent-conditioned policies $\{\pi_z(a\mid s)\}$ where each $z$ indexes a linear reward $R_z(s) = \psi(s)^\top z$.
-- Stage 2: At test time, offline reward-labeled samples specify the downstream task coordinate $z^*$ by regression.
-- Stage 3: Prior works on zero-shot RL stop right here at policy retrieval $\pi_{z^*}$ with no parameter updates.
-- However, this assumes fixed dynamics and does not address unseen deployment dynamics, which is the problem we study here.
+- Briefly, how do BFMs work? Like foundation models in vision and language, pretraining is task-agnostic.
+- *(Stage 1)* From reward-free offline data, we pretrain a policy family $\{\pi_z\}$ indexed by latent coordinates $z$, where each $z$ represents a linear reward $R_z(s) = \psi(s)^\top z$.
+- *(Stage 2)* At test time, a small set of reward-labeled offline samples specifies the downstream task coordinate $z^*$ via simple least squares.
+- *(Stage 3)* Standard zero-shot RL simply retrieves $\pi_{z^*}$ and deploys it with frozen parameters.
+- *(Reveal takeaway)* That paradigm assumes dynamics stay fixed — it doesn't tell us how to adapt when deployment dynamics shift.
 
 ---
 
-### Slide 5 · Preliminaries (`0:45`)
+### Slide 5 · Preliminaries (`0:50` · cumulative `3:20`)
 **TD-JEPA: our BFM backbone**
-- We build on TD-JEPA (Bagatella et al., 2025), using our paper's notation throughout for consistency into AdaBFM.
-- It learns a state encoder $\phi$, task encoder $\psi$, and a policy-conditioned latent predictor $T_\phi(\phi(s), a, z)$ approximating **successor features** $F_\psi^{\pi_z}(s, a)$ (the discounted sum of future task features under $\pi_z$).
-- $T_\phi$ is trained off-policy with a Bellman TD loss (plus a reciprocal loss swapping $\phi$ and $\psi$), using stop-gradient target networks.
-- Because rewards are linear in $\psi$, the critic is simply the dot product $Q_{\mathrm{SF}} = T_\phi^\top z$, decoupling dynamics ($T_\phi$) from the task ($z$), and the actor $\pi_z$ maximizes it.
+- AdaBFM builds on **TD-JEPA** (Bagatella et al., 2025).
+- It learns a state encoder $\phi$, a task encoder $\psi$, and a policy-conditioned latent predictor $T_\phi(\phi(s), a, z)$ that approximates **successor features** — discounted future task features under $\pi_z$.
+- *(Reveal TD loss)* We fit $T_\phi$ off-policy with a bootstrapped feature-space Bellman target using EMA target networks $\bar\psi$ and $\bar T_\phi$ (plus a symmetric reciprocal loss swapping $\phi$ and $\psi$). Notice this needs **no rewards**.
+- *(Reveal critic & actor)* Because rewards are linear in $\psi$, the scalar critic is just a dot product $Q_{\mathrm{SF}} = T_\phi^\top z$, cleanly decoupling **dynamics** ($T_\phi$) from **task** ($z$).
+- However, TD-JEPA is memoryless — when dynamics shift or multiple layouts are mixed, its representations interfere.
 
 ---
 
-### Slide 6 · Motivation (`0:25`)
+### Slide 6 · Motivation (`0:35` · cumulative `3:55`)
 **The unlearning problem**
-- Why not just run standard online RL fine-tuning at test time?
-- On shifted locomotion tasks under a tight interaction budget, direct online RL fine-tuning (initialized TD3) can initially undo pretrained behavior before recovering.
-- Constrained latent search (RLOO) avoids collapse, showing the issue is unconstrained updates rather than reward feedback alone.
-- This motivates keeping the task fixed and adapting the successor representation and policy directly from reward-free transitions.
+- You might ask: why not just run standard online RL fine-tuning on the target environment?
+- On this 6-shift locomotion benchmark under a tight interaction budget, direct online RL fine-tuning (**initialized TD3**, red) actually drops early — undoing pretrained skills (the **unlearning problem**).
+- Constrained reward-based latent search (blue) avoids collapse, and **reward-free continual training** (green) improves steadily from the start without needing any online reward signal at all.
+- *(Reveal takeaway)* So our design principle is: **keep the task $(\psi, z^*)$ fixed, and adapt only the successor representation and policy.**
 
 ---
 
-### Slide 7 · Method (`1:00`)
+### Slide 7 · Method Overview (`1:05` · cumulative `5:00`)
 **AdaBFM, from pretraining to adaptation**
-- Walk through the four stages `(A) -> (B) -> (C) -> (D)` using the paper overview diagram:
-  - **(A) Pretraining**: Learn causal context $c_t = \mathrm{LCL}(H_t)$ via self-supervised dynamics losses (LDM, IDM, FDM), train a bootstrapped successor ensemble $\{T_{\phi,k}\}_{k=1}^K$ (context detached), and train a belief-conditioned policy regularized with Flow-BC.
-  - **(B) Task inference**: Infer $z^*$ once offline from the task specification.
-  - **(C) Zero-shot adaptation**: Keep network weights frozen and update context $c_t$ and belief $b_t$ online from observed transitions.
-  - **(D) Reward-free continual training**: Collect task-compatible transitions and update LCL, the successor ensemble, and the policy while keeping $\psi$ and $z^*$ fixed.
+- Walk briskly through the four scenes (A → B → C → D):
+  - **Scene A (Pretraining)**: Add two pieces to TD-JEPA. First, a causal context encoder **LCL** (orange) compresses interaction history $H_t$ into $c_t$ via self-supervised dynamics losses. *(Reveal)* Second, we train a **$K$-head bootstrapped successor ensemble** $\{T_{\phi,k}\}$ (purple), with gradients stopped at context $\bar c_t$. *(Reveal)* Third, we train a **belief-conditioned policy** $\pi_\theta$ (blue) maximizing the belief-weighted critic, regularized with Flow-BC.
+  - **Scene B (Task inference)**: Exactly as in standard BFMs, infer $z^*$ offline from reward-labeled samples.
+  - **Scene C (Zero-shot deployment)**: At test time, update $c_t$ and belief $b_t$ online from observed transitions with frozen weights.
+  - **Scene D (Continual training)**: When zero-shot isn't enough, collect task-compatible reward-free transitions and jointly update LCL, the successor ensemble, and the policy — keeping $\psi$ and $z^*$ completely frozen.
 
 ---
 
-### Slide 8 · Method · Zero-shot adaptation (`1:00`)
+### Slide 8 · Method · Zero-shot adaptation (`1:00` · cumulative `6:00`)
 **Causal context and successor beliefs**
-- On the left is the architecture, matching the colors in the equations on the right: amber context $c_t$, purple successor ensemble $T_{\phi,k}$, crimson belief weights $b_{t,k}$, green task $z$, and blue policy $\pi_\theta$.
-- **Belief-weighted critic**: Instead of committing to one dynamics estimate, we weight each ensemble member's value readout by its current belief $b_{t,k}$.
-- **Feature-space Bellman consistency**: After observing a reward-free transition, we compute each ensemble member's Bellman residual $\delta_{k,t}$ in task-feature space and weight it by $C_\psi$ to get a compatibility score $D_{k,t}$.
-- **Recursive belief update**: Lower residual gets higher weight via an exponential Bayes-like update. Because this uses task features rather than environment rewards, it is completely reward-free.
+- How do we maintain a belief over dynamics **without** learning a heavy generative transition model?
+- Look at the left architecture: context $c_t$, the $K$ successor predictors $\{T_{\phi,k}\}$, belief weights $b_t$, and policy $\pi_\theta$.
+- *(Reveal 1 — Belief-weighted critic)* We combine the $K$ successor predictions linearly using the current belief $b_t$.
+- *(Reveal 2 — Bellman consistency)* On each new transition, every head $k$ produces a feature-space Bellman residual $\delta_{k,t}$ against its EMA target $y_{k,t}$. Weighting by $C_\psi$ measures how much that residual matters in task-value space.
+- *(Reveal 3 — Recursive belief update)* We exponentially reweight $b_{t,k}$ using $D_{k,t}$ — heads consistent with observed transitions gain posterior mass, completely **reward-free** and with **no gradient step**.
+- One key insight: even if we remove the LCL encoder (**$\mathrm{AdaBFM}_{-\mathrm{LCL}}$**), this recursive belief still gives history-dependent control.
 
 ---
 
-### Slide 9 · Method · Continual training (`0:45`)
+### Slide 9 · Method · Continual training (`0:45` · cumulative `6:45`)
 **Train the policy against the belief-weighted critic**
-- Both during pretraining and reward-free continual training, we combine the ensemble into $Q_b$ and train the belief-conditioned actor $\pi_\theta(\cdot \mid s_t, c_t, b_t, z)$ to maximize it (with Flow-BC regularization).
-- During continual training, we weight each ensemble member's Bellman error by its stopped belief $\mathrm{sg}[b_{t,k}]$, and update the actor with $\mathcal{L}_\pi^{\mathrm{reg}}$.
-- Crucially, the task encoder $\psi$ and task coordinate $z^*$ stay frozen throughout continual training.
+- When we do run online continual training, the same belief-weighted critic $Q_b$ drives learning.
+- *(Reveal actor objective)* The policy $\pi_\theta$ maximizes $Q_b$, conditioned on both context $c_t$ and belief $b_t$.
+- *(Reveal parameter updates)* On the left, each ensemble member's Bellman error is weighted by its detached belief $\bar b_{t,k}$ so consistent heads refine cleanly; on the right, the actor updates with Flow-BC regularization to prevent drift.
+- *(Reveal callout)* Crucially, **both $\psi$ and $z^*$ stay frozen** — so all online updates focus strictly on adapting dynamics representations and control.
 
 ---
 
-### Slide 10 · Method · Task-compatible exploration (`0:45`)
+### Slide 10 · Method · Task-compatible exploration (`0:55` · cumulative `7:40`)
 **Explore to reduce uncertainty that matters for the task**
-- Under a tight interaction budget, unconstrained curiosity wastes steps on task-irrelevant states.
-- We sample candidate skills $z_i^E$ (blue) and actions $a_i$:
-  1. **Retain task-compatible candidates**: Evaluate each candidate's value under the target task $z^*$ (green) using the belief-weighted ensemble, and keep only the feasible set $\mathcal{Z}_\epsilon$ within $\epsilon$ of the best candidate. *(Uniform sampling from $\mathcal{Z}_\epsilon$ is our random-feasible baseline.)*
-  2. **Rank by predicted successor-belief entropy reduction**: Treating each ensemble member's prediction as a hypothetical outcome, compute the counterfactual belief update and pick the candidate maximizing expected entropy drop $\Delta\mathcal{H}_{\mathrm{succ}}$.
-- Execute $z_t^E$, observe the transition, and update both the belief and the model.
+- Under a tight online budget, *which* transitions we collect matters enormously. Exploring arbitrarily causes forgetting; exploiting greedily gets stuck.
+- *(Reveal 1 — Feasible set)* We sample candidate skill latents $z_i^E$ and filter to the **task-compatible set** $\mathcal{Z}_\epsilon$ — skills whose predicted task value under $z^*$ stays within $\epsilon$ of the best candidate. (Sampling uniformly here gives our **random-feasible** baseline.)
+- *(Reveal 2 — Belief ER)* Within $\mathcal{Z}_\epsilon$, we rank candidates by **predicted successor-belief entropy reduction** $\Delta \mathcal{H}_{\mathrm{succ}}$: each ensemble head supplies a counterfactual next outcome, we compute the resulting counterfactual belief update, and measure how much belief entropy drops in expectation.
+- *(Reveal 3)* We execute the highest-scoring behavior $z_t^E$, observe the real transition, and update both belief and parameters — all reward-free.
 
 ---
 
-### Slide 11 · Qualitative illustration (`0:35`)
+### Slide 11 · Qualitative illustration (`0:35` · cumulative `8:15`)
 **Entropy reduction vs. successor disagreement**
-- Quick qualitative illustration on an unseen maze across episodes 0, 3, and 5.
-- Row 1 shows the rollout improving from getting stuck at walls to reaching the goal cleanly.
-- Row 2 shows **successor-belief entropy reduction**: once the local wall structure is explored and updated, the hotspot subsides.
-- Row 3 shows **raw SF disagreement**: it stays diffuse and active in task-irrelevant regions even after the route is solved.
+- Why is belief entropy reduction better than naive ensemble disagreement?
+- Here's a qualitative maze illustration across episodes 0, 3, and 5.
+- *(Reveal 1 — Belief ER)* Initially, entropy reduction spikes right at the blocking wall — directing the agent to probe the ambiguous corridor. By episode 5, once the wall layout is resolved, the hotspot fades away so the agent focuses on the goal.
+- *(Reveal 2 — SF disagreement)* By contrast, raw successor-feature disagreement stays high across the maze, continually distracting the agent in task-irrelevant regions.
 
 ---
 
-### Slide 12 · Results · Overview (`0:40`) *(keep results brisk!)*
+### Slide 12 · Results · Overview (`0:45` · cumulative `9:00`)
 **Reward-free continual training improves adaptation across domains**
-- Here is the headline picture across all four reward-free suites: PointMaze unseen layouts, large AntMaze layouts, severe locomotion shifts, and 14 Unitree G1 humanoid shifts.
-- Two clear takeaways:
-  1. Our **task-compatible random-feasible continual training** helps BFM baselines broadly improve online.
-  2. **AdaBFM** (with belief-entropy-reduction exploration) achieves the strongest performance after continual training.
-- Notice also the Memory-free vs. Memory-based split: memory-free TD-JEPA struggles on unseen mazes, while memory-based methods adapt strongly (and $\mathrm{AdaBFM}_{-\mathrm{LCL}}$ remains memory-based through recursive beliefs).
+- Now for the results. Across **38 unseen-dynamics configurations** spanning navigation, locomotion, manipulation, and humanoid control, AdaBFM (or $\mathrm{AdaBFM}_{-\mathrm{LCL}}$) achieves the highest mean in **28/38 zero-shot** and **30/38 after reward-free CT**.
+- In aggregate across the four benchmark suites, reward-free continual training boosts AdaBFM by **+28% relative** over zero-shot — compared to **+20%** for MetaBFM and **+10%** for GRU-TD-JEPA.
+- *(Reveal takeaways)* Two big messages: first, our task-compatible random-feasible continual training helps BFM baselines broadly improve online; second, AdaBFM with Belief-ER exploration achieves the strongest performance after continual training.
 
 ---
 
-### Slide 13 · Results · Navigation (`0:35`)
+### Slide 13 · Results · Navigation (`0:40` · cumulative `9:40`)
 **Adaptation improves navigation under unseen layouts**
-- Zooming in on navigation: AdaBFM improves PointMaze from **44.1% to 78.9%** and AntMaze-Large from **20.8% to 40.8%**.
-- On the controlled Hard PointMaze ablation (same initialization and budget), **Belief ER** reaches **56.7%** vs. **47.5%** random-feasible and **46.7%** SF disagreement.
-- Takeaway: the exploration rule matters most when exploratory choices have long-horizon reachability consequences.
+- Zooming into navigation on the left: memoryless TD-JEPA collapses on unseen mazes, while AdaBFM climbs from **44.1% to 78.9%** on 60 unseen PointMaze layouts and nearly **doubles** on unseen AntMaze-Large (**20.8% → 40.8%**) with zero target offline data.
+- *(Reveal right ablation)* Holding the pretrained initialization and budget fixed on Hard PointMaze, **Belief ER** reaches **56.7%** — **+10% over SF disagreement (46.7%)** and **+9.2% over random-feasible (47.5%)**.
+- *(Reveal takeaway)* When exploratory mistakes trap the agent and affect future reachability, the collection rule makes a major difference.
 
 ---
 
-### Slide 14 · Results · Locomotion & Humanoid (`0:55`)
+### Slide 14 · Results · Locomotion & Humanoid (`1:05` · cumulative `10:45`)
 **Reward-free adaptation beyond navigation**
-- **Scene 1 (HalfCheetah and Ant)**. Figure 12 shows evaluation return through 10,000 online interactions for all 12 shifts. Each environment has three morphology severities and three friction settings. Performance depends on the type and severity of the shift.
-- **Scene 2 (G1 humanoid across 14 shifts)**. $\mathrm{AdaBFM}_{-\mathrm{LCL}}$ leads on 13 of 14 shifts (**71.9% to 74.5%**), showing a clean design rule: explicit context (LCL) helps for diverse layouts and morphology shifts, while recursive successor beliefs alone suffice for more recoverable shifts like friction and humanoid tracking. *(Point to the five labeled success clips from the 5,000-update checkpoint beside the aggregate chart.)*
+- **Scene 1 — Locomotion (HalfCheetah & Ant)**: Across the 12 morphology and friction shifts (Tables 3 & 6), AdaBFM / $\mathrm{AdaBFM}_{-\mathrm{LCL}}$ achieve the highest mean in **9/12 zero-shot** and **8/12 after CT**. Figure 12 shows raw return progression through 10k reward-free interactions: full AdaBFM excels under structural morphology shifts, while $\mathrm{AdaBFM}_{-\mathrm{LCL}}$ shines on recoverable friction shifts.
+- *(Reveal Scene 2 — G1 Humanoid)* On the Unitree G1 humanoid across **14 unseen friction, wind, slope, and roughness shifts** (proprioception only), **$\mathrm{AdaBFM}_{-\mathrm{LCL}}$ wins 13 / 14 shifts** in both zero-shot and after CT — reaching **74.5% (+35% over TD-JEPA)**.
+- This gives a crisp design rule: explicit context (LCL) helps when spatial layouts or morphology change drastically, while **recursive successor beliefs alone** avoid history overfitting in high-dimensional humanoid control. *(Gesture to the five 30-second tracking replays on the right: slope, friction, crosswind, headwind, roughness.)*
 
 ---
 
-### Slide 15 · Results · Continual shifts (`0:40`)
+### Slide 15 · Results · Continual shifts (`0:40` · cumulative `11:25`)
 **Adapt as the environment keeps changing**
-- **Scene 1 (Heatmap)**: What if dynamics never stop changing? Alternating maze gates every 1,000 interactions, you can see the trajectories reroute as gates flip and posterior mass shifts across ensemble members.
-- **Scene 2 (Aggregate bars)**: Reward-free continual training boosts AdaBFM from **33.3% to 50.8%**, while memory-free TD-JEPA stays at 0%.
+- Finally, what if deployment dynamics never stop changing? Here we alternate PointMaze blocking gates every 1,000 interactions.
+- **Scene 1**: Watch the top trajectories reroute smoothly each time gates G and H flip, while the belief heatmap below reassigns posterior mass across ensemble heads without ever seeing a reward.
+- *(Reveal Scene 2)* Quantitatively across 20 held-out layouts, reward-free continual training lifts AdaBFM from **33.3% to 50.8%** — **+12.5% ahead of MetaBFM (38.3%)**, while memoryless TD-JEPA stays at **0%**.
 
 ---
 
-### Slide 16 · Takeaways & Open directions (`0:45`)
+### Slide 16 · Takeaways & Open directions (`0:35` · cumulative `12:00`)
 **Pretrained representations can keep adapting**
-- Main message: **Fast online reward-free continual training enables dynamics adaptation** when we treat a pretrained BFM as an adaptive dynamics prior (context + beliefs, task-compatible exploration, continual updates).
-- Four honest limitations and open directions:
-  1. **Offline goal coverage**: Frozen $z^*$ requires coverage of target goals; combining with sparse online rewards helps when coverage is thin.
-  2. **Posterior approximation**: Finite ensembles are a coarse proxy; parameter-efficient dynamics posteriors are a great next step.
-  3. **High-dimensional visual domains**: Scaling from proprioception to pixels and real hardware.
-  4. **Hard failure cases**: Severe shifts with narrow pretraining diversity (such as Ant friction 2x or broken manipulation joints) remain challenging without online feedback.
-- Thank you, and I'm happy to take questions!
+- To wrap up: **fast online reward-free continual training enables dynamics adaptation** when we reframe a BFM as an adaptive dynamics prior — linking context and successor beliefs, Belief-ER exploration, and continual updates.
+- Four open directions we're excited about *(reveal briefly)*:
+  1. **Offline goal coverage** — combining frozen $z^*$ with sparse online reward updates when target goals lie outside offline coverage.
+  2. **Posterior approximation** — scaling beyond finite successor ensembles to parameter-efficient dynamics posteriors.
+  3. **High-dimensional visual domains** — moving from proprioception to pixels and real robots.
+  4. **Hard failure cases** — severe shifts with narrow pretraining diversity (like Ant 2× friction or broken manipulation joints).
+- Thank you — happy to take questions!
