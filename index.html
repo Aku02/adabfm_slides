@@ -129,22 +129,23 @@
  <figure><video muted playsinline loop preload="metadata" poster="assets/videos/maze_novel_zero_shot_failure.png" src="assets/videos/maze_novel_zero_shot_failure.mp4"></video><figcaption>Novel maze</figcaption></figure></div></div><div class="domain-column"><h3>Humanoid tracking</h3>
  <figure><img src="assets/motivation/g1_nominal_overlay.png" alt="Nominal terrain"/><figcaption>Nominal terrain</figcaption></figure>
  <div class="fragment deployment-example"><div class="domain-arrow">↓</div>
- <figure><video muted playsinline loop preload="metadata" poster="assets/videos/g1_slope_5deg_zero_shot_tdjepa.png" src="assets/videos/g1_slope_5deg_zero_shot_tdjepa.mp4"></video><figcaption>5° slope</figcaption></figure></div></div><div class="domain-column"><h3>Dexterous manipulation</h3>
+ <figure><video muted playsinline loop preload="metadata" poster="assets/videos/g1_slope_5deg_failure_overlay.png" src="assets/videos/g1_slope_5deg_failure_overlay.mp4"></video><figcaption>5° slope · selected failures</figcaption></figure></div></div><div class="domain-column"><h3>Dexterous manipulation</h3>
  <figure><img src="assets/motivation/pen_nominal_overlay.png" alt="Nominal hand"/><figcaption>Nominal hand</figcaption></figure>
  <div class="fragment deployment-example"><div class="domain-arrow">↓</div>
- <figure><video muted playsinline loop preload="metadata" poster="assets/videos/pen_broken_joint_tdjepa.png" src="assets/videos/pen_broken_joint_tdjepa.mp4"></video><figcaption>Broken joints</figcaption></figure></div></div></div>
+ <figure><video muted playsinline loop preload="metadata" poster="assets/videos/pen_broken_joint_failure_overlay.png" src="assets/videos/pen_broken_joint_failure_overlay.mp4"></video><figcaption>Broken joints · selected failures</figcaption></figure></div></div></div>
 <p class="fragment motivation-question">Can pretrained BFMs adapt to unseen dynamics without online reward feedback?</p>
-<aside class="notes">Reveal the three transfer failures one at a time. All failure videos use frozen TD-JEPA policies. The maze training image uses all50 recorded offline trajectories from training layout03, while the held-out failure is layout00 task4. G1 and Pen stills show ten transparent nominal-policy rollout snapshots, not offline datasets. G1 world origins are aligned for display. Nominal and shifted G1 use the same pretrained checkpoint and nominal reference codes. The slope clip is the first incomplete world in a32-world frozen-policy replay. Pen shows the first dropped-pen episode without sustained success from ten captured broken-joint rollouts. These are selected illustrations, not aggregate performance claims. No adaptation or training is run to make these clips.</aside>
+<aside class="notes">Reveal the three transfer failures one at a time. All failure videos use frozen TD-JEPA policies. The maze training image uses all50 recorded offline trajectories from training layout03, while the held-out failure is layout00 task4. G1 and Pen stills show ten transparent nominal-policy rollout snapshots, not offline datasets. G1 world origins are aligned for display. Nominal and shifted G1 use the same pretrained checkpoint and nominal reference codes. The slope montage shows six selected failures from the32-world frozen-policy replay, retaining their actual failure times. World origins are aligned and given small constant display lane offsets. Pen shows all eight dropped-pen failures without sustained success from24 captured broken-joint rollouts. Both montages retain original relative timing and hold each rollout at its own terminal pose. Pen target markers are hidden for readability; the blue pens are physical objects. These are selected illustrations, not aggregate performance claims. No adaptation or training is run to make these clips.</aside>
 </section>
 <section class="slide" data-title="We propose AdaBFM" data-section="Our idea" data-time="0:50">
 <h2>We propose <span class="green">AdaBFM</span></h2>
 <div class="content proposal">
 <p class="lead">Treat a pretrained BFM as an <strong>adaptive prior</strong>.</p>
-<div class="fragment"><h3 class="purple">Adapt immediately</h3>
-<p>Update a belief over successor hypotheses as transitions arrive.</p></div>
-<div class="fragment"><h3 class="green">Keep improving</h3>
-<p>Refine successor predictions and the policy through reward-free continual training.</p></div>
-
+<div class="fragment"><h3 class="purple">Zero-shot adaptation</h3>
+<p>Use causal context and recursive successor beliefs to adapt behavior without parameter updates.</p></div>
+<div class="fragment"><h3 class="blue">Task-compatible exploration</h3>
+<p>Select behaviors using predicted successor-belief information gain.</p></div>
+<div class="fragment"><h3 class="green">Reward-free continual training</h3>
+<p>Refine successor predictions and the policy from online transitions within a limited interaction budget.</p></div>
 </div>
 <aside class="notes">Give a brief overview before the preliminaries. AdaBFM has two adaptation timescales. Recursive successor beliefs support fixed-weight adaptation, and task-compatible information-guided collection supplies transitions for parameter updates. The task specification stays fixed. Explicit context is useful in some domains but is optional, as in the G1 no-LCL variant. Reward-free means no online reward feedback is used in adaptation. Do not imply all pretraining protocols were reward-free, since G1 uses the nominal motion-tracking reference protocol.</aside>
 </section>

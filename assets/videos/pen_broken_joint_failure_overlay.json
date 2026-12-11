@@ -1,0 +1,79 @@
+{
+  "method": "TD-JEPA",
+  "condition": "broken_joint_easy",
+  "training_seed": 2025,
+  "learner_updates": 0,
+  "source": "presentation_assets/motivation_v2/pen_broken_joint_easy",
+  "selected_episodes": [
+    {
+      "episode": 12,
+      "reset_seed": 202512,
+      "steps": 81,
+      "success_steps": 0,
+      "success": false,
+      "dropped": true
+    },
+    {
+      "episode": 23,
+      "reset_seed": 202523,
+      "steps": 83,
+      "success_steps": 0,
+      "success": false,
+      "dropped": true
+    },
+    {
+      "episode": 15,
+      "reset_seed": 202515,
+      "steps": 85,
+      "success_steps": 0,
+      "success": false,
+      "dropped": true
+    },
+    {
+      "episode": 20,
+      "reset_seed": 202520,
+      "steps": 89,
+      "success_steps": 0,
+      "success": false,
+      "dropped": true
+    },
+    {
+      "episode": 13,
+      "reset_seed": 202513,
+      "steps": 95,
+      "success_steps": 0,
+      "success": false,
+      "dropped": true
+    },
+    {
+      "episode": 11,
+      "reset_seed": 202511,
+      "steps": 119,
+      "success_steps": 0,
+      "success": false,
+      "dropped": true
+    },
+    {
+      "episode": 2,
+      "reset_seed": 202502,
+      "steps": 122,
+      "success_steps": 0,
+      "success": false,
+      "dropped": true
+    },
+    {
+      "episode": 3,
+      "reset_seed": 202503,
+      "steps": 191,
+      "success_steps": 0,
+      "success": false,
+      "dropped": true
+    }
+  ],
+  "pool_episodes": 24,
+  "selection": "All eight dropped-pen failures without sustained success in the24-rollout frozen-policy illustration pool. Failure-only selection, not a performance estimate.",
+  "timing": "All episodes start at frame0 with no retiming. One recorded action transition per frame, at25fps. Each is held at its own terminal pose after termination.",
+  "display": "Translucent hand overlays with high-opacity physical pens. Reference target markers hidden for readability. Joint poses, physical pen positions and action histories unchanged.",
+  "new_training": false,
+  "final_frame_hold_seconds": 1.52
+}

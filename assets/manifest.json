@@ -174,5 +174,17 @@
     "asset": "videos/pen_broken_joint_tdjepa.mp4",
     "description": "New frozen pretrained TD-JEPA checkpoint replay. No parameter updates.",
     "provenance": "motivation/pen_provenance.json"
+  },
+  {
+    "asset": "videos/g1_slope_5deg_failure_overlay.mp4",
+    "description": "6 selected frozen TD-JEPA failure rollouts with original relative timing. Each held at its own terminal pose after termination.",
+    "provenance": "videos/g1_slope_5deg_failure_overlay.json",
+    "new_training": false
+  },
+  {
+    "asset": "videos/pen_broken_joint_failure_overlay.mp4",
+    "description": "8 selected frozen TD-JEPA failure rollouts with original relative timing. Each held at its own terminal pose after termination.",
+    "provenance": "videos/pen_broken_joint_failure_overlay.json",
+    "new_training": false
   }
 ]

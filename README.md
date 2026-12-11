@@ -11,3 +11,5 @@ This review contains the first five slides of the planned 12-minute talk. KaTeX,
 The combined motivation slide uses all50 recorded offline trajectories from a different training maze, plus ten translucent nominal-rollout snapshots for G1 and Pen. All three failure videos use frozen TD-JEPA policies. The G1 nominal and slope captures share the same pretrained weights and reference codes. Detailed rendering provenance is in `assets/motivation/`. Additional paper figures and RF-CT videos are available in the asset folders for later slides. Click a video to pause or play it.
 
 Review previews: [Title](review/slide_01.png) · [Transfer failures](review/slide_02.png) · [AdaBFM](review/slide_03.png) · [BFMs](review/slide_04.png) · [Successor features](review/slide_05.png). Videos play in the HTML presentation.
+
+The humanoid and broken-joint failure panels overlay selected TD-JEPA rollouts. Original relative timing is retained, and each rollout holds its terminal pose after it ends. These illustrate failure modes rather than aggregate success rates. Their metadata are saved next to the MP4 files.

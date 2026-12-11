@@ -1,0 +1,29 @@
+{
+  "method": "TD-JEPA",
+  "condition": "slope_5deg",
+  "training_seed": 4831,
+  "evaluation_rng": 5931,
+  "weights_sha256": "0fa1752e4a4671825a0dba8c3b0006a4f0e62fd2301d9aa82ad2ac0f66f01fee",
+  "source": "presentation_assets/motivation_v2/g1_slope_5deg/recording.npz",
+  "worlds": [
+    10,
+    7,
+    27,
+    5,
+    12,
+    3
+  ],
+  "failure_times_seconds": [
+    10.420000076293945,
+    10.739999771118164,
+    11.800000190734863,
+    12.799999237060547,
+    15.09999942779541,
+    15.559999465942383
+  ],
+  "selection": "Six selected incomplete rollouts from the32-world saved inference replay, spanning failure times around10\u201316seconds. Illustrative failure montage, not an aggregate estimate.",
+  "timing": "All rollouts start together and retain actual transition timing. Each is held at its own terminal pose after termination.",
+  "display": "Independent world origins aligned and separated by0.42m across constant-height lanes for display only. Joint poses, relative root displacements, action histories and dynamics are unchanged.",
+  "new_training": false,
+  "learner_updates": 0
+}
