@@ -11,3 +11,5 @@ The overview reveals three high-level points. The detailed method slide pairs bl
 Editable figure sources are in `assets/method/adabfm.drawio`. Result plots are SVGs with CSV/JSON values in `assets/experiments`. Run `python tools/plot_results.py` with NumPy and Matplotlib to redraw the result charts. Their protocols and qualitative selections are documented in speaker notes and adjacent provenance JSON files.
 
 Review: [all slides](review/contactsheet.png), [validation](review/validation.json). Individual reveal states are in `review/`. The talk's per-slide timings sum to720seconds, excluding Q&A.
+
+The BFM preliminaries use static skill-space spheres and a three-stage inference/deployment process. The detailed belief slide follows the diagram/equations arrangement of the supplied neon template. Backgrounds remain plain white, with no decorative blobs or timed diagram motion. Equation fitting starts from a fixed font size, including after resizing and repeated navigation.

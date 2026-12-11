@@ -100,6 +100,17 @@ video { cursor:pointer; }
 .paper-preliminaries .equation { font-size:25px; margin:16px 0 26px; }
 .paper-preliminaries .definition { font-size:17px; }
 .paper-preliminaries .retrieval { margin:20px 0 28px; }
+.bfm-stages { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:42px; margin-top:24px; min-height:425px; }
+.bfm-stage { position:relative; min-width:0; }
+.bfm-stage h3 { font-size:22px; margin:0 0 20px; line-height:1.3; }
+.bfm-stage > img { display:block; width:100%; height:205px; object-fit:contain; }
+.bfm-stage .equation { font-size:23px; margin:17px 0 15px; }
+.bfm-stage:nth-child(2) .equation { font-size:20px; }
+.bfm-stage p { font-size:24px; line-height:1.45; }
+.bfm-stage .definition { font-size:18px; }
+.bfm-stage .deployment-policy { font-size:36px; margin:90px 0 58px; }
+.stage-arrow { position:absolute; left:-35px; top:140px; font-size:32px; color:#94A3B8; }
+.bfm-adaptation { font-size:25px; margin-top:20px; }
 .tdjepa-preliminaries .equation { margin:13px 0 23px; }
 
 .citations { position:absolute; left:58px; right:88px; bottom:42px; font-size:16px; line-height:1.4; color:#64748B; }
@@ -130,6 +141,14 @@ video { cursor:pointer; }
 .method-stage h3 { font-size:29px; }
 .method-stage p { font-size:25px; }
 .method-stage .definition { font-size:18px; }
+.method-subtitle { font-size:23px; margin:0 0 22px; }
+.belief-method-layout { display:grid; grid-template-columns:1.25fr 1fr; gap:34px; align-items:center; height:470px; }
+.belief-method-layout > img { width:100%; max-height:390px; object-fit:contain; }
+.belief-equations { align-self:center; }
+.belief-equations h3 { font-size:21px; line-height:1.25; margin:0 0 9px; }
+.belief-equations > div { margin-bottom:23px; }
+.belief-equations .equation { font-size:20px; margin:10px 0 14px; }
+.belief-equations .target-definition { font-size:18px; }
 .belief-equation { font-size:22px; margin:24px 0 28px; }
 .training-updates { display:grid; grid-template-columns:1fr 1fr; gap:55px; margin:22px 0 0; }
 .training-updates h3 { margin:0 0 8px; }
@@ -187,4 +206,8 @@ video { cursor:pointer; }
 .changing-scenes .result-text { margin:0; text-align:center; font-size:29px; }
 .closing { padding-top:20px; }
 .closing p { font-size:28px; line-height:1.5; margin-bottom:35px; }
+.closing-layout { display:grid; grid-template-columns:1.04fr 1fr; gap:52px; align-items:center; min-height:500px; }
+.closing-layout > img { width:100%; max-height:400px; object-fit:contain; }
+.closing-layout .closing { padding:0; }
+.closing-layout .closing p { font-size:24px; line-height:1.45; margin-bottom:30px; }
 @media print { .scene { break-inside:avoid; } .scene-stack { min-height:0; } }

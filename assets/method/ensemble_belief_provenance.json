@@ -1,0 +1,12 @@
+{
+  "reference": "poster_making/neon_slides/AdaBFM_slides/index.html",
+  "reference_slide": 8,
+  "purpose": "Conceptual architecture illustration, not experimental belief measurements.",
+  "changes": [
+    "Static diagram; no animation or timers",
+    "Sharp architectural rectangles, removed outer cards",
+    "Symbolic belief weights instead of numerical examples",
+    "Simplified head labels and fixed-weight policy caption"
+  ],
+  "paper_equations": "sections/3_method.tex: belief critic, successor residual and recursive compatibility update"
+}

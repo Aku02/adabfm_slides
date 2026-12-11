@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 326" font-family="Arial, Helvetica, sans-serif">
+              <defs>
+                <marker id="arr-fw-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 z" fill="#10BD35" />
+                </marker>
+                <marker id="arr-fw-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 z" fill="#8E63B5" />
+                </marker>
+                <marker id="arr-fw-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 z" fill="#FFB135" />
+                </marker>
+              </defs>
+
+
+              <text x="250" y="168" text-anchor="middle" font-size="17" font-weight="900" fill="#064E1B">AdaBFM</text>
+              <text x="250" y="187" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A8F27">Adaptive Prior</text>
+
+
+              <path d="M372,56 Q430,104 416,204" fill="none" stroke="#8E63B5" stroke-width="2.6" marker-end="url(#arr-fw-l)" />
+              <path d="M276,254 Q250,264 226,254" fill="none" stroke="#10BD35" stroke-width="2.6" marker-end="url(#arr-fw-g)" />
+              <path d="M84,204 Q70,104 126,56" fill="none" stroke="#FFB135" stroke-width="2.6" marker-end="url(#arr-fw-o)" />
+
+
+              <rect x="130" y="14" width="240" height="72" fill="white" stroke="#FFB135" stroke-width="2" />
+              <text x="250" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#92400E">1. Context and belief</text>
+              <text x="250" y="59" text-anchor="middle" font-size="10.5" fill="#B96D00">Context cₜ + successor belief bₜ</text>
+              <text x="250" y="75" text-anchor="middle" font-size="10.5" fill="#475569">Adapts zero-shot from transitions</text>
+
+
+              <rect x="278" y="212" width="206" height="76" fill="white" stroke="#8E63B5" stroke-width="2" />
+              <text x="381" y="238" text-anchor="middle" font-size="14" font-weight="800" fill="#5B2E8A">2. Explore on task</text>
+              <text x="381" y="258" text-anchor="middle" font-size="11.5" fill="#683E91">Max ΔH<tspan baseline-shift="sub" font-size="72%">succ</tspan> inside Z<tspan baseline-shift="sub" font-size="72%">ε</tspan></text>
+              <text x="381" y="274" text-anchor="middle" font-size="10.5" fill="#475569">Predicted belief entropy reduction</text>
+
+
+              <rect x="16" y="212" width="206" height="76" fill="white" stroke="#10BD35" stroke-width="2" />
+              <text x="119" y="238" text-anchor="middle" font-size="14" font-weight="800" fill="#0A8F27">3. Continual training</text>
+              <text x="119" y="258" text-anchor="middle" font-size="10.5" fill="#064E1B">Freeze task encoder and task codes</text>
+              <text x="119" y="274" text-anchor="middle" font-size="10.5" fill="#475569">Refine successors and policy</text>
+            </svg>

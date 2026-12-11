@@ -4,6 +4,83 @@
   "builds_checked": 56,
   "page_errors": [],
   "failures": [],
+  "font_navigation": [
+    {
+      "slide": 4,
+      "font_sizes_px": [
+        25,
+        25,
+        25
+      ],
+      "repeated_visits": 6,
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          1280,
+          720
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "slide": 5,
+      "font_sizes_px": [
+        23,
+        23,
+        20,
+        36
+      ],
+      "repeated_visits": 6,
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          1280,
+          720
+        ]
+      ],
+      "stable": true
+    },
+    {
+      "slide": 6,
+      "font_sizes_px": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "repeated_visits": 6,
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          1280,
+          720
+        ]
+      ],
+      "stable": true
+    }
+  ],
+  "manual_transitions": true,
   "reports": [
     {
       "title": "Adaptive Behavioral Foundation Models",
@@ -297,7 +374,7 @@
       "build": 3
     },
     {
-      "title": "Behavior foundation models",
+      "title": "Behavioral foundation models",
       "time": "0:30",
       "visibleFragments": 0,
       "currentScenes": [],
@@ -311,7 +388,7 @@
       "build": 0
     },
     {
-      "title": "Behavior foundation models",
+      "title": "Behavioral foundation models",
       "time": "0:30",
       "visibleFragments": 1,
       "currentScenes": [],
@@ -325,7 +402,7 @@
       "build": 1
     },
     {
-      "title": "Behavior foundation models",
+      "title": "Behavioral foundation models",
       "time": "0:30",
       "visibleFragments": 2,
       "currentScenes": [],
@@ -339,7 +416,7 @@
       "build": 2
     },
     {
-      "title": "Behavior foundation models",
+      "title": "Behavioral foundation models",
       "time": "0:30",
       "visibleFragments": 3,
       "currentScenes": [],
@@ -519,7 +596,7 @@
       "build": 5
     },
     {
-      "title": "Which successor hypotheses fit the observed transition?",
+      "title": "Causal context and successor beliefs",
       "time": "1:00",
       "visibleFragments": 0,
       "currentScenes": [],
@@ -533,7 +610,7 @@
       "build": 0
     },
     {
-      "title": "Which successor hypotheses fit the observed transition?",
+      "title": "Causal context and successor beliefs",
       "time": "1:00",
       "visibleFragments": 1,
       "currentScenes": [],
@@ -547,7 +624,7 @@
       "build": 1
     },
     {
-      "title": "Which successor hypotheses fit the observed transition?",
+      "title": "Causal context and successor beliefs",
       "time": "1:00",
       "visibleFragments": 2,
       "currentScenes": [],
@@ -561,7 +638,7 @@
       "build": 2
     },
     {
-      "title": "Which successor hypotheses fit the observed transition?",
+      "title": "Causal context and successor beliefs",
       "time": "1:00",
       "visibleFragments": 3,
       "currentScenes": [],
@@ -963,11 +1040,5 @@
       "slide": 16,
       "build": 2
     }
-  ],
-  "manual_navigation": {
-    "no_automatic_reveal": true,
-    "click_reveal": true,
-    "backward_reveal": true,
-    "video_click_does_not_advance": true
-  }
+  ]
 }

@@ -66,7 +66,7 @@ save(fig, 'g1_overall')
 progress = list(csv.DictReader((OUT / 'locomotion_progression_values.csv').open()))
 fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.8))
 for ax, family in zip(axes, ['morphology', 'friction']):
-    for method in ['vanilla', 'bfb', 'gru', 'lcl', 'ape', 'ape_no_lcl']:
+    for method in ['vanilla', 'gru', 'lcl', 'ape', 'ape_no_lcl']:
         rr = [r for r in progress if r['environment'] == 'halfcheetah' and r['family'] == family and r['method'] == method]
         x, y, sd = [np.array([float(r[k]) for r in rr]) for k in ['interactions', 'mean', 'sample_sd']]
         assert len(rr) == 5, (family, method)

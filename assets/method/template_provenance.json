@@ -1,0 +1,7 @@
+{
+  "reference": "poster_making/neon_slides/AdaBFM_slides/index.html",
+  "skill_space": "slide5, static spheres, pulse/orbit animation removed",
+  "belief_layout": "slide8, diagram and critic/residual/belief-update equations; outer cards and automatic motion removed",
+  "closing": "slide12, static adaptation loop, plain background, unsupported result-count badges removed",
+  "equations": "Paper sections/2_prelims.tex, sections/3_method.tex and algo/1_alg.tex; compatibility and actor objectives preserve paper notation."
+}

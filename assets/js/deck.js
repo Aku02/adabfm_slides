@@ -15,6 +15,7 @@
   function resize() {
     const scale = Math.min(innerWidth / 1280, innerHeight / 720);
     document.querySelector('#deck').style.transform = `scale(${scale})`;
+    fitEquations();
   }
   function playVisibleVideos() {
     slides[current].querySelectorAll('video').forEach(video => {
@@ -36,18 +37,18 @@
       delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
       throwOnError:false, strict:false
     });
-    document.querySelectorAll('.equation').forEach(block => {
-      const rendered=block.querySelector('.katex-display');
-      if (rendered && rendered.scrollWidth > block.clientWidth)
-        block.style.fontSize = `${parseFloat(getComputedStyle(block).fontSize)*block.clientWidth/rendered.scrollWidth*.98}px`;
-    });
   }
   function fitEquations() {
-    document.querySelectorAll('.equation').forEach(block => {
+    const scale=document.querySelector('#deck').getBoundingClientRect().width/1280;
+    document.querySelectorAll('.slide.active .equation').forEach(block => {
+      if (!block.clientWidth||getComputedStyle(block).visibility!=='visible'||block.closest('.scene:not(.scene-current)')) return;
       const rendered=block.querySelector('.katex-html');
       if (!rendered) return;
-      const width=Math.max(rendered.scrollWidth,rendered.getBoundingClientRect().width);
-      if (width>block.clientWidth) block.style.fontSize=`${parseFloat(getComputedStyle(block).fontSize)*block.clientWidth/width*.97}px`;
+      const base=Number(block.dataset.baseFontSize)||parseFloat(getComputedStyle(block).fontSize);
+      block.dataset.baseFontSize=String(base);
+      block.style.fontSize=`${base}px`;
+      const width=Math.max(rendered.scrollWidth,rendered.getBoundingClientRect().width/scale);
+      if (width>block.clientWidth+.5) block.style.fontSize=`${base*block.clientWidth/width*.98}px`;
     });
   }
   function updateNotes() {
@@ -93,5 +94,6 @@
   addEventListener('resize',resize);
   addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
   window.deck={show,next,previous};
-  document.fonts.ready.then(()=>{resize();math();show((parseInt(location.hash.slice(1))||1)-1);document.fonts.ready.then(fitEquations);});
+  resize();math();
+  document.fonts.ready.then(()=>show((parseInt(location.hash.slice(1))||1)-1));
 })();
