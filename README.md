@@ -4,9 +4,9 @@ Open `index.html`, or run `python3 -m http.server 8000` and visit `http://localh
 
 A 16-slide, 12-minute talk. Edit titles, text, LaTeX and speaker notes in `index.html`. Styling lives in `assets/css/slides.css`. Equations, figures and videos work offline.
 
-Right arrow or Space reveals the next point, then advances. Left arrow reverses a reveal. **A** reveals the whole slide. **S** shows speaker notes. **F** toggles fullscreen. **R** restarts the slide. Click a video to pause or play it. Use `#3` to open slide3, or `?all=1&static=1` for a static review.
+Click, Right arrow or Space reveals the next point, then advances. Left arrow reverses a reveal. Diagrams and text never advance automatically. **A** reveals the whole slide. **S** shows speaker notes. **F** toggles fullscreen. **R** restarts the slide. Click a video to pause or play it. Use `#3` to open slide3, or `?all=1` for a static review.
 
-The overview replaces one mechanism at a time. The method figure reveals the paper's A–D blocks sequentially. Add `class="fragment"` for a reveal, or use the existing `.scene-stack` pattern for replacement scenes.
+The overview reveals three high-level points. The detailed method slide pairs block A with context, successor and belief-weighted actor objectives, then reveals B–D as separate scenes. Add `class="fragment"` for a reveal, or use the existing `.scene-stack` pattern for replacement scenes.
 
 Editable figure sources are in `assets/method/adabfm.drawio`. Result plots are SVGs with CSV/JSON values in `assets/experiments`. Run `python tools/plot_results.py` with NumPy and Matplotlib to redraw the result charts. Their protocols and qualitative selections are documented in speaker notes and adjacent provenance JSON files.
 

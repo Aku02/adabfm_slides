@@ -1,0 +1,289 @@
+{
+  "sources": [
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/morph_thigh_easy/training_runs/bfb/s2025/evaluation_episodes.csv",
+      "sha256": "d5e7cd3969dbfd4f4d7245c6eae057dbea1cee9a6846e2514326a9315c067ed2"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/morph_thigh_easy/training_runs/bfb/s2026/evaluation_episodes.csv",
+      "sha256": "c3fa9299bed8a09840abb677b2dac1638668e1f2689a262a63dba323dd7026df"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/morph_thigh_easy/training_runs/bfb/s2027/evaluation_episodes.csv",
+      "sha256": "d01e5ed317f60ae3b4bab826bc8d423c66c84edc0777a955d244749997f0fb52"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/morph_thigh_medium/training_runs/bfb/s2025/evaluation_episodes.csv",
+      "sha256": "e5279a7c106e9ef0dc2d9d08fca9f7cc94d3dd8e2a28622265cf4d72424da158"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/morph_thigh_medium/training_runs/bfb/s2026/evaluation_episodes.csv",
+      "sha256": "22ce30c60a95911c897b46d5ce1c6cdeac82a9ff7a17279620502dc48f9ea534"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/morph_thigh_medium/training_runs/bfb/s2027/evaluation_episodes.csv",
+      "sha256": "73c76b3300d5641e876f1da559bc332297d2948dbbec71225b561d0373387e4e"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/morph_thigh_hard/training_runs/bfb/s2025/evaluation_episodes.csv",
+      "sha256": "26fac7612eb85cfaf904e86fb8e6aaa4bbb29ffd404e486788149825a692441a"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/morph_thigh_hard/training_runs/bfb/s2026/evaluation_episodes.csv",
+      "sha256": "c584c68279111c7383bf36e698b33feaa36e5f5221afce9c459f48fb151f3a51"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/morph_thigh_hard/training_runs/bfb/s2027/evaluation_episodes.csv",
+      "sha256": "c99768be4efbe4d6c5ce098224a3be6a8bbec8c1fc9caecf662327392f16a20d"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/friction_0.5x/training_runs/bfb/s2025/evaluation_episodes.csv",
+      "sha256": "69aacc804714e0b2d5bbe55f9685754fbb509946b16077a01c580ebda7f469ec"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/friction_0.5x/training_runs/bfb/s2026/evaluation_episodes.csv",
+      "sha256": "d602a7920f78713b4fedfd0142fa0e29321ae5cc798811db628f8f86b5b0d96b"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/friction_0.5x/training_runs/bfb/s2027/evaluation_episodes.csv",
+      "sha256": "0a8d297d76d054e848a00e66e30434b161275fbd306285bd6fde7d71f00166b8"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/friction_2x/training_runs/bfb/s2025/evaluation_episodes.csv",
+      "sha256": "bca75488d58c92dec89b90f3f091c4b4e198f6463ea159d22db3e9b2f5bdb97d"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/friction_2x/training_runs/bfb/s2026/evaluation_episodes.csv",
+      "sha256": "37bfb59843dd0ef8017fc666c0fc6fad374477f1e5fc701f7dddf7a4d9076c06"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/friction_2x/training_runs/bfb/s2027/evaluation_episodes.csv",
+      "sha256": "d8f6ff1b8b08506e568582e6f586a4dfd9432fd8fc2e3715ceb8a23b4a28b7d1"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/friction_5x/training_runs/bfb/s2025/evaluation_episodes.csv",
+      "sha256": "b550f168b948236dec7b8fa33941d1c371a2b45ac75449888d4a71ec5ab329a9"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/friction_5x/training_runs/bfb/s2026/evaluation_episodes.csv",
+      "sha256": "f4ff1c16313a919b12a1bdd24f8846efc83aae35c0fcb4d7e5ab88221a20cb99"
+    },
+    {
+      "path": "results_offdynamics_halfcheetah_morph_friction_online_adaptation_3method_3trainseed_10k_utd0p2_v1/friction_5x/training_runs/bfb/s2027/evaluation_episodes.csv",
+      "sha256": "c8f4df44a7c6c85f8fa991bb30ccc67ce780819d0b853e110b9b796c3860598c"
+    }
+  ],
+  "aggregation": "Five evaluation episodes per condition. Average three conditions within family and pretrained seed. Normalize each seed to its own shifted zero-shot family mean. Report mean and sample SD over three pretrained seeds. All other methods retained unchanged.",
+  "per_seed": [
+    {
+      "family": "morphology",
+      "seed": 2025,
+      "interactions": 0,
+      "return_mean": 815.9131676822564,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "morphology",
+      "seed": 2026,
+      "interactions": 0,
+      "return_mean": 838.7371778139923,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "morphology",
+      "seed": 2027,
+      "interactions": 0,
+      "return_mean": 644.0361848396657,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "morphology",
+      "seed": 2025,
+      "interactions": 1000,
+      "return_mean": 815.9131676822564,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "morphology",
+      "seed": 2026,
+      "interactions": 1000,
+      "return_mean": 838.7371778139923,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "morphology",
+      "seed": 2027,
+      "interactions": 1000,
+      "return_mean": 644.0361848396657,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "morphology",
+      "seed": 2025,
+      "interactions": 2000,
+      "return_mean": 659.8877360997506,
+      "relative_improvement": -19.12279857251517
+    },
+    {
+      "family": "morphology",
+      "seed": 2026,
+      "interactions": 2000,
+      "return_mean": 1170.9694447566587,
+      "relative_improvement": 39.61100994814206
+    },
+    {
+      "family": "morphology",
+      "seed": 2027,
+      "interactions": 2000,
+      "return_mean": 956.236057547555,
+      "relative_improvement": 48.47551737882743
+    },
+    {
+      "family": "morphology",
+      "seed": 2025,
+      "interactions": 5000,
+      "return_mean": -145.55013679362105,
+      "relative_improvement": -117.83892484626539
+    },
+    {
+      "family": "morphology",
+      "seed": 2026,
+      "interactions": 5000,
+      "return_mean": 827.9859266934609,
+      "relative_improvement": -1.2818379111979339
+    },
+    {
+      "family": "morphology",
+      "seed": 2027,
+      "interactions": 5000,
+      "return_mean": 1090.607639848873,
+      "relative_improvement": 69.3394976122937
+    },
+    {
+      "family": "morphology",
+      "seed": 2025,
+      "interactions": 10000,
+      "return_mean": -13.776106732175814,
+      "relative_improvement": -101.68842804330627
+    },
+    {
+      "family": "morphology",
+      "seed": 2026,
+      "interactions": 10000,
+      "return_mean": 342.86214973326395,
+      "relative_improvement": -59.12162250553046
+    },
+    {
+      "family": "morphology",
+      "seed": 2027,
+      "interactions": 10000,
+      "return_mean": 1181.7163865158582,
+      "relative_improvement": 83.48602366341407
+    },
+    {
+      "family": "friction",
+      "seed": 2025,
+      "interactions": 0,
+      "return_mean": 2955.01683673483,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "friction",
+      "seed": 2026,
+      "interactions": 0,
+      "return_mean": 3367.1236556596123,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "friction",
+      "seed": 2027,
+      "interactions": 0,
+      "return_mean": 3726.502880025813,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "friction",
+      "seed": 2025,
+      "interactions": 1000,
+      "return_mean": 2955.01683673483,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "friction",
+      "seed": 2026,
+      "interactions": 1000,
+      "return_mean": 3367.1236556596123,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "friction",
+      "seed": 2027,
+      "interactions": 1000,
+      "return_mean": 3726.502880025813,
+      "relative_improvement": 0.0
+    },
+    {
+      "family": "friction",
+      "seed": 2025,
+      "interactions": 2000,
+      "return_mean": 2420.9572571434596,
+      "relative_improvement": -18.072979245068666
+    },
+    {
+      "family": "friction",
+      "seed": 2026,
+      "interactions": 2000,
+      "return_mean": 2302.8443059456836,
+      "relative_improvement": -31.607967468763444
+    },
+    {
+      "family": "friction",
+      "seed": 2027,
+      "interactions": 2000,
+      "return_mean": 3039.7687559451665,
+      "relative_improvement": -18.428380339152977
+    },
+    {
+      "family": "friction",
+      "seed": 2025,
+      "interactions": 5000,
+      "return_mean": 1004.8817898768249,
+      "relative_improvement": -65.99404181442237
+    },
+    {
+      "family": "friction",
+      "seed": 2026,
+      "interactions": 5000,
+      "return_mean": -36.94626673058375,
+      "relative_improvement": -101.09726492130703
+    },
+    {
+      "family": "friction",
+      "seed": 2027,
+      "interactions": 5000,
+      "return_mean": 3379.818816834513,
+      "relative_improvement": -9.303201268125633
+    },
+    {
+      "family": "friction",
+      "seed": 2025,
+      "interactions": 10000,
+      "return_mean": 1176.522647761098,
+      "relative_improvement": -60.18558564082139
+    },
+    {
+      "family": "friction",
+      "seed": 2026,
+      "interactions": 10000,
+      "return_mean": 825.1085629030061,
+      "relative_improvement": -75.4951511354171
+    },
+    {
+      "family": "friction",
+      "seed": 2027,
+      "interactions": 10000,
+      "return_mean": 3512.7195622936433,
+      "relative_improvement": -5.736834898962662
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "slides": 16,
   "planned_seconds": 720,
-  "builds_checked": 54,
+  "builds_checked": 56,
   "page_errors": [],
   "failures": [],
   "reports": [
@@ -188,9 +188,7 @@
       "title": "We propose AdaBFM",
       "time": "0:40",
       "visibleFragments": 0,
-      "currentScenes": [
-        "Adapt behavior without gradient updatesUpdate context and the recursive successor belief as transiti"
-      ],
+      "currentScenes": [],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -204,9 +202,7 @@
       "title": "We propose AdaBFM",
       "time": "0:40",
       "visibleFragments": 1,
-      "currentScenes": [
-        "Explore through belief entropy reductionRetain task-compatible behaviors, then select the one with t"
-      ],
+      "currentScenes": [],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -220,9 +216,7 @@
       "title": "We propose AdaBFM",
       "time": "0:40",
       "visibleFragments": 2,
-      "currentScenes": [
-        "Keep improving from online transitionsUpdate the successor predictors and the belief-conditioned act"
-      ],
+      "currentScenes": [],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -233,8 +227,22 @@
       "build": 2
     },
     {
+      "title": "We propose AdaBFM",
+      "time": "0:40",
+      "visibleFragments": 3,
+      "currentScenes": [],
+      "brokenImages": [],
+      "mathErrors": [],
+      "outside": [],
+      "citationOverlap": [],
+      "videos": [],
+      "pageNumber": "3",
+      "slide": 3,
+      "build": 3
+    },
+    {
       "title": "Successor measures and features",
-      "time": "0:35",
+      "time": "0:30",
       "visibleFragments": 0,
       "currentScenes": [],
       "brokenImages": [],
@@ -248,7 +256,7 @@
     },
     {
       "title": "Successor measures and features",
-      "time": "0:35",
+      "time": "0:30",
       "visibleFragments": 1,
       "currentScenes": [],
       "brokenImages": [],
@@ -262,7 +270,7 @@
     },
     {
       "title": "Successor measures and features",
-      "time": "0:35",
+      "time": "0:30",
       "visibleFragments": 2,
       "currentScenes": [],
       "brokenImages": [],
@@ -276,7 +284,7 @@
     },
     {
       "title": "Successor measures and features",
-      "time": "0:35",
+      "time": "0:30",
       "visibleFragments": 3,
       "currentScenes": [],
       "brokenImages": [],
@@ -290,7 +298,7 @@
     },
     {
       "title": "Behavior foundation models",
-      "time": "0:35",
+      "time": "0:30",
       "visibleFragments": 0,
       "currentScenes": [],
       "brokenImages": [],
@@ -304,7 +312,7 @@
     },
     {
       "title": "Behavior foundation models",
-      "time": "0:35",
+      "time": "0:30",
       "visibleFragments": 1,
       "currentScenes": [],
       "brokenImages": [],
@@ -318,7 +326,7 @@
     },
     {
       "title": "Behavior foundation models",
-      "time": "0:35",
+      "time": "0:30",
       "visibleFragments": 2,
       "currentScenes": [],
       "brokenImages": [],
@@ -332,7 +340,7 @@
     },
     {
       "title": "Behavior foundation models",
-      "time": "0:35",
+      "time": "0:30",
       "visibleFragments": 3,
       "currentScenes": [],
       "brokenImages": [],
@@ -388,7 +396,7 @@
     },
     {
       "title": "Fine-tuning can initially undo useful behavior",
-      "time": "0:25",
+      "time": "0:20",
       "visibleFragments": 0,
       "currentScenes": [],
       "brokenImages": [],
@@ -402,7 +410,7 @@
     },
     {
       "title": "Fine-tuning can initially undo useful behavior",
-      "time": "0:25",
+      "time": "0:20",
       "visibleFragments": 1,
       "currentScenes": [],
       "brokenImages": [],
@@ -416,9 +424,11 @@
     },
     {
       "title": "AdaBFM, from pretraining to adaptation",
-      "time": "0:50",
+      "time": "1:05",
       "visibleFragments": 0,
-      "currentScenes": [],
+      "currentScenes": [
+        "Learn context from interaction historyct=LCL\u2061(Ht),LLCL=LLDM+LIDM+LFDMc_t=\\operatorname{LCL}(H_t),\\qq"
+      ],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -430,9 +440,11 @@
     },
     {
       "title": "AdaBFM, from pretraining to adaptation",
-      "time": "0:50",
+      "time": "1:05",
       "visibleFragments": 1,
-      "currentScenes": [],
+      "currentScenes": [
+        "Learn context from interaction historyct=LCL\u2061(Ht),LLCL=LLDM+LIDM+LFDMc_t=\\operatorname{LCL}(H_t),\\qq"
+      ],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -444,9 +456,11 @@
     },
     {
       "title": "AdaBFM, from pretraining to adaptation",
-      "time": "0:50",
+      "time": "1:05",
       "visibleFragments": 2,
-      "currentScenes": [],
+      "currentScenes": [
+        "Learn context from interaction historyct=LCL\u2061(Ht),LLCL=LLDM+LIDM+LFDMc_t=\\operatorname{LCL}(H_t),\\qq"
+      ],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -458,9 +472,11 @@
     },
     {
       "title": "AdaBFM, from pretraining to adaptation",
-      "time": "0:50",
+      "time": "1:05",
       "visibleFragments": 3,
-      "currentScenes": [],
+      "currentScenes": [
+        "Specify the downstream taskInfer z\u2217z^*z\u2217 from the supplied task specification.z\u2217=arg\u2061min\u2061zE\u2009\u2063[(r\u2212\u03c8(s"
+      ],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -472,9 +488,11 @@
     },
     {
       "title": "AdaBFM, from pretraining to adaptation",
-      "time": "0:50",
+      "time": "1:05",
       "visibleFragments": 4,
-      "currentScenes": [],
+      "currentScenes": [
+        "Adapt through inferenceUpdate ctc_tct\u200b and btb_tbt\u200b while keeping network parameters fixed.at\u223c\u03c0\u03b8(\u22c5\u2223s"
+      ],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -483,6 +501,22 @@
       "pageNumber": "8",
       "slide": 8,
       "build": 4
+    },
+    {
+      "title": "AdaBFM, from pretraining to adaptation",
+      "time": "1:05",
+      "visibleFragments": 5,
+      "currentScenes": [
+        "Adapt through parameter updatesCollect task-compatible transitions and refine the model and policy.L"
+      ],
+      "brokenImages": [],
+      "mathErrors": [],
+      "outside": [],
+      "citationOverlap": [],
+      "videos": [],
+      "pageNumber": "8",
+      "slide": 8,
+      "build": 5
     },
     {
       "title": "Which successor hypotheses fit the observed transition?",
@@ -790,7 +824,9 @@
       "title": "Reward-free adaptation beyond navigation",
       "time": "1:15",
       "visibleFragments": 0,
-      "currentScenes": [],
+      "currentScenes": [
+        "HalfCheetah dynamics shiftsRelative to each model's shifted zero-shot return. Mean \u00b1 sample SD over "
+      ],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -811,7 +847,9 @@
       "title": "Reward-free adaptation beyond navigation",
       "time": "1:15",
       "visibleFragments": 1,
-      "currentScenes": [],
+      "currentScenes": [
+        "HalfCheetah dynamics shiftsRelative to each model's shifted zero-shot return. Mean \u00b1 sample SD over "
+      ],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -832,7 +870,9 @@
       "title": "Reward-free adaptation beyond navigation",
       "time": "1:15",
       "visibleFragments": 2,
-      "currentScenes": [],
+      "currentScenes": [
+        "G1 tracking across 14 dynamics shifts5\u22185^\\circ5\u2218 slope \u00a0 AdaBFM\u2212LCL_{-\\mathrm{LCL}}\u2212LCL\u200bMean \u00b1 sampl"
+      ],
       "brokenImages": [],
       "mathErrors": [],
       "outside": [],
@@ -923,5 +963,11 @@
       "slide": 16,
       "build": 2
     }
-  ]
+  ],
+  "manual_navigation": {
+    "no_automatic_reveal": true,
+    "click_reveal": true,
+    "backward_reveal": true,
+    "video_click_does_not_advance": true
+  }
 }

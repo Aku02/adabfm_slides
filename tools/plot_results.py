@@ -8,8 +8,8 @@ import matplotlib.pyplot as plt
 
 OUT = Path(__file__).resolve().parents[1] / 'assets/experiments'
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 13, 'svg.fonttype': 'none', 'pdf.fonttype': 42, 'axes.spines.top': False, 'axes.spines.right': False})
-COLORS = {'vanilla': '#64748B', 'lcl': '#598BE7', 'ape': '#10BD35', 'ape_no_lcl': '#9A1C6B', 'gru': '#D97706'}
-LABELS = {'vanilla': 'TD-JEPA', 'lcl': 'MetaBFM', 'ape': 'AdaBFM', 'ape_no_lcl': r'AdaBFM$_{-\mathrm{LCL}}$', 'gru': 'GRU-TD-JEPA'}
+COLORS = {'vanilla': '#64748B', 'bfb': '#B57E37', 'lcl': '#598BE7', 'ape': '#10BD35', 'ape_no_lcl': '#9A1C6B', 'gru': '#D97706'}
+LABELS = {'vanilla': 'TD-JEPA', 'bfb': 'BFB', 'lcl': 'MetaBFM', 'ape': 'AdaBFM', 'ape_no_lcl': r'AdaBFM$_{-\mathrm{LCL}}$', 'gru': 'GRU-TD-JEPA'}
 
 def save(fig, name):
     for ext in ['svg', 'png', 'pdf']:
@@ -20,18 +20,19 @@ def save(fig, name):
 
 
 rows = list(csv.DictReader((OUT / 'paper_summary_values.csv').open()))
-fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.5), sharey=True)
+fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.3), sharey=True)
+navigation_methods = ['vanilla', 'bfb', 'gru', 'lcl', 'ape']
 for ax, benchmark in zip(axes, ['PointMaze', 'AntMaze large']):
-    for j, method in enumerate(['vanilla', 'lcl', 'ape']):
+    for j, method in enumerate(navigation_methods):
         for k, protocol in enumerate(['Zero-shot', 'Reward-free CT']):
             r = next(r for r in rows if r['benchmark'] == benchmark and r['method'] == method and r['protocol'] == protocol)
             x = j + (k-.5)*.32
-            ax.bar(x, float(r['mean']), .3, color=COLORS[method], alpha=.33 if k == 0 else 1)
-            ax.errorbar(x, float(r['mean']), float(r['error']), fmt='none', color='#334155', capsize=2, lw=1)
-    ax.set(ylim=(0, 100), xticks=range(3), xticklabels=[LABELS[m] for m in ['vanilla', 'lcl', 'ape']])
+            ax.barh(x, float(r['mean']), .3, color=COLORS[method], alpha=.33 if k == 0 else 1)
+            ax.errorbar(float(r['mean']), x, xerr=float(r['error']), fmt='none', color='#334155', capsize=2, lw=1)
+    ax.set(xlim=(0, 100), yticks=range(len(navigation_methods)), yticklabels=[LABELS[m] for m in navigation_methods], xlabel='Success (%)')
     ax.set_title(benchmark, loc='left', fontsize=16, pad=15)
-    ax.grid(axis='y', alpha=.13); ax.set_axisbelow(True)
-axes[0].set_ylabel('Success (%)')
+    ax.grid(axis='x', alpha=.13); ax.set_axisbelow(True)
+axes[0].invert_yaxis()
 from matplotlib.patches import Patch
 fig.legend([Patch(color='#64748B', alpha=.33), Patch(color='#64748B')], ['Zero-shot', 'Reward-free CT'], loc='upper center', bbox_to_anchor=(.55, 1.1), ncol=2, frameon=False)
 fig.subplots_adjust(wspace=.24)
@@ -63,18 +64,19 @@ fig.legend([Patch(color='#64748B', alpha=.33), Patch(color='#64748B')], ['Zero-s
 save(fig, 'g1_overall')
 
 progress = list(csv.DictReader((OUT / 'locomotion_progression_values.csv').open()))
-fig, axes = plt.subplots(1, 2, figsize=(7.3, 3.4))
+fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.8))
 for ax, family in zip(axes, ['morphology', 'friction']):
-    for method in ['vanilla', 'lcl', 'ape']:
+    for method in ['vanilla', 'bfb', 'gru', 'lcl', 'ape', 'ape_no_lcl']:
         rr = [r for r in progress if r['environment'] == 'halfcheetah' and r['family'] == family and r['method'] == method]
         x, y, sd = [np.array([float(r[k]) for r in rr]) for k in ['interactions', 'mean', 'sample_sd']]
-        ax.plot(x/1000, y, color=COLORS[method], lw=2.2, label=LABELS[method])
-        ax.fill_between(x/1000, y-sd, y+sd, color=COLORS[method], alpha=.10, lw=0)
+        assert len(rr) == 5, (family, method)
+        ax.plot(x/1000, y, color=COLORS[method], lw=2.2 if method.startswith('ape') else 1.6, ls='--' if method == 'ape_no_lcl' else '-', label=LABELS[method])
+        ax.fill_between(x/1000, y-sd, y+sd, color=COLORS[method], alpha=.07, lw=0)
     ax.axhline(0, color='#94A3B8', lw=.7)
     ax.set(title=family.capitalize(), xlabel='Interactions (×1,000)', xticks=[0, 5, 10])
     ax.grid(alpha=.13)
 axes[0].set_ylabel('Return gain over zero-shot (%)')
-fig.legend(*axes[0].get_legend_handles_labels(), loc='upper center', bbox_to_anchor=(.55, 1.13), ncol=3, frameon=False, fontsize=11)
+fig.legend(*axes[0].get_legend_handles_labels(), loc='upper center', bbox_to_anchor=(.55, 1.18), ncol=3, frameon=False, fontsize=12)
 fig.subplots_adjust(wspace=.32)
 save(fig, 'halfcheetah_progression')
 

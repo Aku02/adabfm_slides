@@ -1,0 +1,43 @@
+{
+  "PointMaze_paired": [
+    "TD-JEPA",
+    "BFB",
+    "GRU-TD-JEPA",
+    "MetaBFM",
+    "AdaBFM"
+  ],
+  "AntMaze_large_paired": [
+    "TD-JEPA",
+    "BFB",
+    "GRU-TD-JEPA",
+    "MetaBFM",
+    "AdaBFM"
+  ],
+  "HalfCheetah_progression": [
+    "TD-JEPA",
+    "BFB",
+    "GRU-TD-JEPA",
+    "MetaBFM",
+    "AdaBFM",
+    "AdaBFM without LCL"
+  ],
+  "G1": [
+    "TD-JEPA",
+    "GRU-TD-JEPA",
+    "MetaBFM",
+    "AdaBFM",
+    "AdaBFM without LCL"
+  ],
+  "continually_changing_PointMaze": [
+    "TD-JEPA",
+    "GRU-TD-JEPA",
+    "MetaBFM",
+    "AdaBFM"
+  ],
+  "PointMaze_no_LCL_separate_ablation": {
+    "CT_mean": 7.78,
+    "CT_sample_sd": 5.36,
+    "source": "arxiv_paper/tables/10_tab.tex",
+    "paired_ZS_not_reported": true
+  }
+}
