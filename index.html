@@ -274,28 +274,42 @@
 <h2>Reward-free adaptation beyond navigation</h2>
 <div class="scene-stack robotics-scenes">
 <div class="scene">
-  <h3>HalfCheetah dynamics shifts</h3>
-  <img class="loco-curves" src="assets/experiments/locomotion_figure12/halfcheetah_returns.svg" alt="HalfCheetah evaluation return across three morphology severities and three friction settings in Figure 12"/>
-  <p class="definition">Reward-free continual training. Mean ± sample SD across three training seeds.</p>
-</div>
-<div class="scene fragment">
-  <h3>Ant dynamics shifts</h3>
-  <img class="loco-curves" src="assets/experiments/locomotion_figure12/ant_returns.svg" alt="Ant evaluation return across three morphology severities and three friction settings in Figure 12"/>
-  <p class="definition">Reward-free continual training. Mean ± sample SD across three training seeds.</p>
+  <h3>Locomotion dynamics shifts</h3>
+  <img class="loco-curves" src="assets/experiments/locomotion_figure12/figure12.png" alt="All 12 Figure 12 panels showing evaluation return for HalfCheetah and Ant at three morphology severities and three friction settings each"/>
 </div>
 <div class="scene fragment">
   <h3>G1 tracking across 14 dynamics shifts</h3>
   <div class="g1-result-layout">
     <img class="g1-bars" src="assets/experiments/g1_overall.svg" alt="G1 tracking before and after 5,000 reward-free continual training updates"/>
-    <figure>
-      <video muted playsinline preload="metadata" poster="assets/videos/g1_tracking_successes.png" src="assets/videos/g1_tracking_successes.mp4" aria-label="Five selected successful G1 tracking replays after reward-free continual training"></video>
-      <figcaption>Selected successful replays<br><strong class="plum">AdaBFM<sub>−LCL</sub></strong> after 5,000 reward-free updates</figcaption>
-    </figure>
+    <div class="g1-gallery">
+      <p class="g1-gallery-label"><strong class="plum">AdaBFM<sub>−LCL</sub></strong></p>
+      <div class="g1-clips">
+        <figure>
+          <figcaption id="g1-slope-caption">5° slope</figcaption>
+          <video muted loop playsinline preload="metadata" aria-labelledby="g1-slope-caption" poster="assets/videos/g1_successes/g1_slope_success.png" src="assets/videos/g1_successes/g1_slope_success.mp4"></video>
+        </figure>
+        <figure>
+          <figcaption id="g1-friction-caption">0.25× friction</figcaption>
+          <video muted loop playsinline preload="metadata" aria-labelledby="g1-friction-caption" poster="assets/videos/g1_successes/g1_friction_success.png" src="assets/videos/g1_successes/g1_friction_success.mp4"></video>
+        </figure>
+        <figure>
+          <figcaption id="g1-crosswind-caption">+90° crosswind · 0.04 BW</figcaption>
+          <video muted loop playsinline preload="metadata" aria-labelledby="g1-crosswind-caption" poster="assets/videos/g1_successes/g1_crosswind_success.png" src="assets/videos/g1_successes/g1_crosswind_success.mp4"></video>
+        </figure>
+        <figure>
+          <figcaption id="g1-headwind-caption">Headwind · 0.01 BW</figcaption>
+          <video muted loop playsinline preload="metadata" aria-labelledby="g1-headwind-caption" poster="assets/videos/g1_successes/g1_headwind_success.png" src="assets/videos/g1_successes/g1_headwind_success.mp4"></video>
+        </figure>
+        <figure>
+          <figcaption id="g1-roughness-caption">10 mm terrain roughness</figcaption>
+          <video muted loop playsinline preload="metadata" aria-labelledby="g1-roughness-caption" poster="assets/videos/g1_successes/g1_roughness_success.png" src="assets/videos/g1_successes/g1_roughness_success.mp4"></video>
+        </figure>
+      </div>
+    </div>
   </div>
-  <p class="definition">Mean ± sample SD over three pretrained seeds. Frozen encoders and reference codes.</p>
 </div>
 </div>
-<aside class="notes">75 seconds. Show HalfCheetah, then Ant, then G1. The locomotion views show Figure 12’s raw evaluation returns at 0, 1k, 2k, 5k, and 10k interactions. Each panel shows a distinct shift with its own y-axis scale. Average five evaluation episodes within each seed, then compute mean and sample SD across the three training seeds. Return is measured during evaluation. Continual training uses reward-free transitions. Random-feasible collection can work well in locomotion. G1 is a distinct online-to-online protocol, pretrained on50M nominal tracking interactions.14 shifted configurations exclude the dropped negative90-degree crosswind and nominal control. For no-LCL,71.9±10.3 zero-shot to74.4±13.2 at2k and74.5±11.2 at5k. TD-JEPA41.9 to39.6. Error bars are sample SD across three pretrained seeds after averaging configurations and32worlds×3evaluation RNGs per seed. State/context encoders and nominal reference codes are frozen, codes advance with motion phase, actor and successor predictors/targets update. No online rewards or tracking-error targets. The 16-second reel shows five selected tracking-qualified replays after 5,000 reward-free updates. Each underlying replay completed the 30-second benchmark episode. Removing LCL retains recursive belief memory. Aggregate improvement for the strongest G1 variant is modest, while its absolute transfer performance is high.</aside>
+<aside class="notes">75 seconds. Show all 12 locomotion panels together, then G1. Figure 12 shows raw evaluation returns at 0, 1k, 2k, 5k, and 10k interactions. Each panel shows a distinct shift with its own y-axis scale. Average five evaluation episodes within each seed, then compute mean and sample SD across the three training seeds. Return is measured during evaluation. Continual training uses reward-free transitions. Random-feasible collection can work well in locomotion. G1 is a distinct online-to-online protocol, pretrained on50M nominal tracking interactions.14 shifted configurations exclude the dropped negative90-degree crosswind and nominal control. For no-LCL,71.9±10.3 zero-shot to74.4±13.2 at2k and74.5±11.2 at5k. TD-JEPA41.9 to39.6. Error bars are sample SD across three pretrained seeds after averaging configurations and32worlds×3evaluation RNGs per seed. State/context encoders and nominal reference codes are frozen, codes advance with motion phase, actor and successor predictors/targets update. No online rewards or tracking-error targets. The five labeled panels show selected tracking-qualified replays after 5,000 reward-free updates. Each replay completed the 30-second benchmark episode. Removing LCL retains recursive belief memory. Aggregate improvement for the strongest G1 variant is modest, while its absolute transfer performance is high.</aside>
 </section>
 
 <section class="slide" data-title="Adapt as the environment keeps changing" data-section="Results · Continual shifts" data-time="0:50">

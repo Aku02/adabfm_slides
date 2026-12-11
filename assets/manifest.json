@@ -156,6 +156,11 @@
     "description": "Five 3.2-second excerpts from tracking-qualified 30-second replays of AdaBFM without LCL after 5,000 reward-free updates."
   },
   {
+    "asset": "videos/g1_successes/",
+    "provenance": "videos/g1_tracking_successes.json",
+    "description": "The five replay excerpts play in individual labeled panels. The videos use the original footage cropped below the embedded titles."
+  },
+  {
     "asset": "motivation/maze_training_layout03",
     "source": "artifacts/random30_successor_visuals_all_layouts_20261112/train_all30/layout03/random30_train_layout03_task5_successor_trajectories_trajectories.npz",
     "description": "Full50 stored offline trajectories, composited without changing their geometry."
