@@ -1,6 +1,13 @@
 
 (() => {
   const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach((slide,index)=>{
+    const number=document.createElement('footer');
+    number.className='slide-number';
+    number.textContent=String(index+1);
+    number.setAttribute('aria-label',`Slide ${index+1}`);
+    slide.append(number);
+  });
   let current = 0;
   let revealed = 0;
   let titleFrame = 0;

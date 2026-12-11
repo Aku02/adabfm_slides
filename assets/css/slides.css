@@ -93,3 +93,11 @@ video { cursor:pointer; }
 .feature-sequence { display:flex; justify-content:center; align-items:center; gap:30px; font-size:27px; margin:36px 0 46px; color:var(--lavender-dark); }
 
 .motivation-question { text-align:center; font-size:23px; margin:18px 0 0; }
+
+.slide-number { position:absolute; right:58px; bottom:15px; font-size:14px; line-height:20px; color:#64748B; font-variant-numeric:tabular-nums; }
+.paper-preliminaries { padding-top:7px; }
+.paper-preliminaries p { font-size:24px; margin-bottom:16px; }
+.paper-preliminaries .equation { font-size:25px; margin:16px 0 26px; }
+.paper-preliminaries .definition { font-size:17px; }
+.paper-preliminaries .retrieval { margin:20px 0 28px; }
+.tdjepa-preliminaries .equation { margin:13px 0 23px; }

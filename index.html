@@ -117,7 +117,7 @@
 
       <aside class="notes">
         <p><strong>0:30 · Title:</strong> Today I'll present <em>AdaBFM</em> — Adaptive Behavioral Foundation Models (Karthikeyan, Ni &amp; Bacon, Mila / UdeM).</p>
-        <p>Behavioral Foundation Models promise zero-shot RL for any reward, but fail under unseen test dynamics. AdaBFM reframes a BFM as an adaptive Bayesian prior that adapts both zero-shot and via reward-free continual training.</p>
+        <p>Behavioral Foundation Models promise zero-shot RL for any reward, but fail under unseen test dynamics. AdaBFM reframes a BFM as an adaptive prior that adapts both zero-shot and via reward-free continual training.</p>
       </aside>
     </section>
 <section class="slide" data-title="Pretrained agents may fail under novel dynamics" data-section="Motivation" data-time="1:15">
@@ -129,10 +129,10 @@
  <figure><video muted playsinline loop preload="metadata" poster="assets/videos/maze_novel_zero_shot_failure.png" src="assets/videos/maze_novel_zero_shot_failure.mp4"></video><figcaption>Novel maze</figcaption></figure></div></div><div class="domain-column"><h3>Humanoid tracking</h3>
  <figure><img src="assets/motivation/g1_nominal_overlay.png" alt="Nominal terrain"/><figcaption>Nominal terrain</figcaption></figure>
  <div class="fragment deployment-example"><div class="domain-arrow">↓</div>
- <figure><video muted playsinline loop preload="metadata" poster="assets/videos/g1_slope_5deg_failure_overlay.png" src="assets/videos/g1_slope_5deg_failure_overlay.mp4"></video><figcaption>5° slope · selected failures</figcaption></figure></div></div><div class="domain-column"><h3>Dexterous manipulation</h3>
+ <figure><video muted playsinline loop preload="metadata" poster="assets/videos/g1_slope_5deg_failure_overlay.png" src="assets/videos/g1_slope_5deg_failure_overlay.mp4"></video><figcaption>5° slope</figcaption></figure></div></div><div class="domain-column"><h3>Dexterous manipulation</h3>
  <figure><img src="assets/motivation/pen_nominal_overlay.png" alt="Nominal hand"/><figcaption>Nominal hand</figcaption></figure>
  <div class="fragment deployment-example"><div class="domain-arrow">↓</div>
- <figure><video muted playsinline loop preload="metadata" poster="assets/videos/pen_broken_joint_failure_overlay.png" src="assets/videos/pen_broken_joint_failure_overlay.mp4"></video><figcaption>Broken joints · selected failures</figcaption></figure></div></div></div>
+ <figure><video muted playsinline loop preload="metadata" poster="assets/videos/pen_broken_joint_failure_overlay.png" src="assets/videos/pen_broken_joint_failure_overlay.mp4"></video><figcaption>Broken joints</figcaption></figure></div></div></div>
 <p class="fragment motivation-question">Can pretrained BFMs adapt to unseen dynamics without online reward feedback?</p>
 <aside class="notes">Reveal the three transfer failures one at a time. All failure videos use frozen TD-JEPA policies. The maze training image uses all50 recorded offline trajectories from training layout03, while the held-out failure is layout00 task4. G1 and Pen stills show ten transparent nominal-policy rollout snapshots, not offline datasets. G1 world origins are aligned for display. Nominal and shifted G1 use the same pretrained checkpoint and nominal reference codes. The slope montage shows six selected failures from the32-world frozen-policy replay, retaining their actual failure times. World origins are aligned and given small constant display lane offsets. Pen shows all eight dropped-pen failures without sustained success from24 captured broken-joint rollouts. Both montages retain original relative timing and hold each rollout at its own terminal pose. Pen target markers are hidden for readability; the blue pens are physical objects. These are selected illustrations, not aggregate performance claims. No adaptation or training is run to make these clips.</aside>
 </section>
@@ -143,34 +143,50 @@
 <div class="fragment"><h3 class="purple">Zero-shot adaptation</h3>
 <p>Use causal context and recursive successor beliefs to adapt behavior without parameter updates.</p></div>
 <div class="fragment"><h3 class="blue">Task-compatible exploration</h3>
-<p>Select behaviors using predicted successor-belief information gain.</p></div>
+<p>Select behaviors using predicted successor-belief entropy reduction.</p></div>
 <div class="fragment"><h3 class="green">Reward-free continual training</h3>
 <p>Refine successor predictions and the policy from online transitions within a limited interaction budget.</p></div>
 </div>
-<aside class="notes">Give a brief overview before the preliminaries. AdaBFM has two adaptation timescales. Recursive successor beliefs support fixed-weight adaptation, and task-compatible information-guided collection supplies transitions for parameter updates. The task specification stays fixed. Explicit context is useful in some domains but is optional, as in the G1 no-LCL variant. Reward-free means no online reward feedback is used in adaptation. Do not imply all pretraining protocols were reward-free, since G1 uses the nominal motion-tracking reference protocol.</aside>
+<aside class="notes">Give a brief overview before the preliminaries. AdaBFM has two adaptation timescales. Recursive successor beliefs support fixed-weight adaptation, and task-compatible entropy-reduction-guided collection supplies transitions for parameter updates. The task specification stays fixed. Explicit context is useful in some domains but is optional, as in the G1 no-LCL variant. Reward-free means no online reward feedback is used in adaptation. Do not imply all pretraining protocols were reward-free, since G1 uses the nominal motion-tracking reference protocol.</aside>
 </section>
-<section class="slide" data-title="One pretrained model, many behaviors" data-section="BFM preliminaries" data-time="0:55">
-<h2>One pretrained model, many behaviors</h2>
-<div class="content preliminaries">
-<p>A BFM learns a family of task-conditioned policies.</p>
-<div class="equation large">$$\{\pi_z(a\mid s)\}_{z\in\mathcal Z}$$</div>
-<div class="fragment"><p>A task coordinate $z$ specifies a reward in the learned feature space.</p>
-<div class="equation large">$$r_z(s)=\psi(s)^\top z$$</div></div>
-<div class="fragment"><p>Given a task, infer $z^*$ and retrieve the corresponding behavior.</p>
+<section class="slide" data-title="Successor measures and features" data-section="Preliminaries" data-time="0:50">
+<h2>Successor measures and features</h2>
+<div class="content paper-preliminaries">
+<p>Reward-free MDP $\mathcal M=(\mathcal S,\mathcal A,P,p_0,\gamma)$.</p>
+<div class="fragment"><p>A successor measure records discounted future-state occupancy.</p>
+<div class="equation">$$M^\pi(\mathcal X\mid s,a)=\sum_{t\ge0}\gamma^t\Pr(s_{t+1}\in\mathcal X\mid s_0=s,a_0=a,\pi)$$</div></div>
+<div class="fragment"><p>Successor features accumulate a task feature map $\psi$.</p>
+<div class="equation">$$F_\psi^\pi(s,a)=\mathbb E_\pi\!\left[\sum_{t\ge0}\gamma^t\psi(s_{t+1})\;\middle|\;s_0=s,a_0=a\right]$$</div></div>
+<div class="fragment"><p>For rewards in the feature span, value is a linear readout.</p>
+<div class="equation">$$R_z(s)=\psi(s)^\top z,\qquad Q_{R_z}^\pi(s,a)=F_\psi^\pi(s,a)^\top z$$</div></div>
+</div>
+<aside class="notes">Follow the first paragraph of sections/2_prelims.tex. M is an unnormalized discounted future-state occupancy measure and X is any measurable state set. Gamma discounts distant states. Fpsi is its feature-space summary under a fixed policy pi. The exact value decomposition assumes the reward is in the span of psi. The next-state reward convention matches the paper. Introduce each equation after its explanation. The successor-feature Bellman equation is introduced on the TD-JEPA slide.</aside>
+</section>
+<section class="slide" data-title="Behavior foundation models" data-section="Preliminaries" data-time="0:45">
+<h2>Behavior foundation models</h2>
+<div class="content paper-preliminaries">
+<p>Pretrain latent-conditioned policies from reward-free transition data.</p>
+<div class="equation">$$\mathcal D=\{(s,a,s')\},\qquad\{\pi_z(a\mid s)\mid z\in\mathcal Z\subseteq\mathbb R^d\}$$</div>
+<div class="fragment"><p>Infer the task coordinate from provided reward-labeled samples $\mathcal D_{\mathrm{rwd}}=\{(s,r)\}$.</p>
+<div class="equation">$$z^*=\arg\min_z\;\mathbb E_{(s,r)\sim\mathcal D_{\mathrm{rwd}}}\!\left[(r-\psi(s)^\top z)^2\right]$$</div>
+<p class="definition">The task is specified before reward-free online adaptation.</p></div>
+<div class="fragment"><p>Classical zero-shot RL directly deploys the retrieved policy.</p>
 <div class="retrieval"><span>Task</span><span>→</span><span>$z^*$</span><span>→</span><span>$\pi_{z^*}$</span></div></div>
+<p class="fragment green">Our setting permits adaptation to unseen deployment dynamics.</p>
 </div>
-<aside class="notes">Introduce only the behavior family, the task feature psi, and the task coordinate. A downstream reward or reference specification determines the coordinate using the pretrained features. This is standard zero-shot task retrieval, not dynamics adaptation. The notation suppresses AdaBFM's memory and belief inputs until the method. Explain that z is a task coordinate, not the unknown physical dynamics parameter.</aside>
+<aside class="notes">Follow the BFM paragraph of sections/2_prelims.tex. Each coordinate z indexes Rz=psi transpose z. The labeled examples specify the task; they are distinct from reward feedback during continual training. In goal-conditioned and motion-reference settings, the task can be specified through the corresponding pretrained feature inference protocol. State the standard reward-free offline BFM definition, while noting that G1 uses the distinct nominal motion-tracking pretraining protocol. Classical zero-shot RL retrieves the policy without parameter updates. Our TTA setting adds inference and parameter adaptation using reward-free transitions.</aside>
 </section>
-<section class="slide" data-title="Successor features predict what a behavior will visit" data-section="Successor-feature preliminaries" data-time="1:00">
-<h2>Successor features predict what a behavior will visit</h2>
-<div class="content preliminaries">
-<p>Summarize the future features under policy $\pi_z$.</p>
-<div class="feature-sequence"><span>$\psi(s_{t+1})$</span><span>+</span><span>$\gamma\psi(s_{t+2})$</span><span>+</span><span>$\gamma^2\psi(s_{t+3})$</span><span>+ ⋯</span></div>
-<div class="fragment equation large">$$F^{\pi_z}(s,a)=\mathbb E_{\pi_z}\!\left[\sum_{h=0}^{\infty}\gamma^h\psi(s_{t+h+1})\;\middle|\;s_t=s,a_t=a\right]$$</div>
-<div class="fragment"><p>Read out the task value with its coordinate.</p>
-<div class="equation large">$$Q_z^{\pi_z}(s,a)=F^{\pi_z}(s,a)^\top z$$</div></div>
-<p class="fragment green">These future-feature predictions depend on the dynamics.</p>
+<section class="slide" data-title="TD-JEPA: our BFM backbone" data-section="Preliminaries" data-time="0:55">
+<h2>TD-JEPA: our BFM backbone</h2>
+<div class="content paper-preliminaries tdjepa-preliminaries">
+<p>Learn a state encoder $\phi$, task encoder $\psi$, and policy-conditioned successor predictor.</p>
+<div class="equation">$$T_\phi(\phi(s),a,z)\approx F_\psi^{\pi_z}(s,a)$$</div>
+<div class="fragment"><p>Fit the successor-feature Bellman target off-policy.</p>
+<div class="equation">$$y=\operatorname{sg}[\psi(s')]+\gamma\operatorname{sg}[T_\phi(\phi(s'),a',z)],\qquad a'\sim\pi_z(\cdot\mid s')$$</div>
+<div class="equation">$$\mathcal L_{\mathrm{TDJ}}=\mathbb E\!\left[\left\|T_\phi(\phi(s),a,z)-y\right\|_2^2\right]$$</div></div>
+<div class="fragment"><p>Read out a critic and train $\pi_z$ to maximize it.</p>
+<div class="equation">$$Q_{\mathrm{SF}}(s,a,z)=T_\phi(\phi(s),a,z)^\top z$$</div></div>
 </div>
-<aside class="notes">Explain discounted future feature occupancy before revealing the expectation. The reward convention uses next-state features, consistent with the displayed successor target. The exact value identity assumes a reward represented in the span of psi. TD-JEPA approximates these successor features with a learned predictor. This motivates multiple successor hypotheses and transition evidence for adaptation.</aside>
+<aside class="notes">Follow the TD-JEPA paragraph and Equation2 in sections/2_prelims.tex. Samples come from D, coordinates from p(z), and next actions from pi_z. sg denotes the stop-gradient target network used in the paper. The reciprocal prediction loss swaps the roles of phi and psi; it is omitted from the displayed equations to keep this backbone slide concise. The actor minimizes negative expected QSF. The equations show the paper's continuing-state form. Next explain AdaBFM's context and ensemble-based extension. Do not claim a calibrated probability over physical dynamics.</aside>
 </section>
 </main></div><aside id="notes-drawer" hidden><h3 id="notes-title"></h3><div id="notes-content"></div></aside></body></html>
