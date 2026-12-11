@@ -200,7 +200,7 @@ body.social-export .slide-number { display:none; }
 .robotics-scenes { height:525px; }
 .robotics-scenes > .scene.scene-current { display:block; min-height:525px; }
 .robotics-scenes h3 { margin:0 0 20px; font-size:24px; }
-.robotics-scenes .loco-curves { width:100%; height:365px; max-height:none; object-fit:contain; }
+.robotics-scenes .loco-curves { display:block; width:100%; height:415px; max-height:none; object-fit:contain; }
 .robotics-scenes .definition { font-size:18px; margin:12px 0 18px; }
 .g1-result-layout { display:grid; grid-template-columns:1.55fr 1fr; gap:40px; align-items:center; }
 .g1-result-layout .g1-bars { width:100%; height:360px; max-height:none; }
