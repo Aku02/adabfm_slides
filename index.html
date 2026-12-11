@@ -30,10 +30,10 @@
             Continual Training from Reward-Free Experience
           </p>
           <div class="title-authors">
-            Akash Karthikeyan &nbsp;·&nbsp; Tianwei Ni &nbsp;·&nbsp; Pierre-Luc Bacon
+            Akash Karthikeyan &emsp; Tianwei Ni &emsp; Pierre-Luc Bacon
           </div>
           <div class="title-affil">
-            Mila – Quebec AI Institute &nbsp;·&nbsp; Université de Montréal
+            Mila – Quebec AI Institute, Université de Montréal
           </div>
         </div>
 
@@ -45,10 +45,13 @@
                 <path d="M0,1 L9,5 L0,9 z" fill="#10BD35"/>
               </marker>
               <marker id="t1-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M0,1 L9,5 L0,9 z" fill="#598BE7"/>
+                <path d="M0,1 L9,5 L0,9 z" fill="#2F64C8"/>
               </marker>
               <marker id="t1-arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M0,1 L9,5 L0,9 z" fill="#D97706"/>
+                <path d="M0,1 L9,5 L0,9 z" fill="#AD6200"/>
+              </marker>
+              <marker id="t1-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,1 L9,5 L0,9 z" fill="#C41E4A"/>
               </marker>
             </defs>
 
@@ -64,53 +67,53 @@
               <ellipse rx="27" ry="78" fill="none" stroke="#DCE3EC"/>
               <path d="M28,-67 C54,-65 71,-47 72,-22 C58,-12 35,-12 20,-30 C11,-43 15,-58 28,-67Z" fill="#E7F9EC" stroke="#10BD35" stroke-width="1.3"/>
               <circle r="2.5" fill="#64748B"/>
-              <line x2="48" y2="-46" stroke="#0A8F27" stroke-width="2" marker-end="url(#t1-arr-g)"/>
-              <circle cx="48" cy="-46" r="4" fill="#0A8F27"/>
-              <text x="59" y="-51" font-size="15" fill="#0A8F27">z<tspan baseline-shift="super" font-size="10">*</tspan></text>
-              <line x2="32" y2="-38" stroke="#8E63B5" stroke-width="1.6"/>
-              <circle cx="32" cy="-38" r="4" fill="#8E63B5"/>
-              <text x="7" y="-31" font-size="15" fill="#683E91">z<tspan baseline-shift="super" font-size="10">E</tspan></text>
+              <line x2="48" y2="-46" stroke="#0A8524" stroke-width="2" marker-end="url(#t1-arr-g)"/>
+              <circle cx="48" cy="-46" r="4" fill="#0A8524"/>
+              <text x="61" y="-55" font-size="14.5" font-weight="700" fill="#0A8524">z<tspan baseline-shift="super" font-size="10">*</tspan></text>
+              <line x2="29" y2="-37" stroke="#2F64C8" stroke-width="1.8"/>
+              <circle cx="29" cy="-37" r="4" fill="#2F64C8"/>
+              <text x="-8" y="-42" font-size="14.5" font-weight="700" fill="#2F64C8">z<tspan baseline-shift="super" font-size="10">E</tspan></text>
               <g fill="#10BD35"><circle cx="33" cy="-55" r="2"/><circle cx="55" cy="-29" r="2"/><circle cx="60" cy="-43" r="2"/><circle cx="28" cy="-24" r="2"/><circle cx="42" cy="-23" r="2"/></g>
-              <text x="38" y="-81" font-size="13" fill="#0A8F27">Z<tspan baseline-shift="sub" font-size="10">ε</tspan></text>
+              <text x="38" y="-81" font-size="13" font-weight="700" fill="#0A8524">Z<tspan baseline-shift="sub" font-size="10">ε</tspan></text>
             </g>
 
-            <!-- Curved arrows connecting Top & Bottom -->
-            <path d="M242,118 L322,118" fill="none" stroke="#598BE7" stroke-width="2.2" class="anim-dash" marker-end="url(#t1-arr-b)"/>
-            <text x="282" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2F64C8">π(a|s,c,b,z<tspan baseline-shift="super" font-size="75%">E</tspan>)</text>
+            <!-- Arrows connecting Top & Bottom -->
+            <path d="M242,118 L322,118" fill="none" stroke="#2F64C8" stroke-width="2.2" marker-end="url(#t1-arr-b)"/>
+            <text x="282" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#2F64C8">π(a|s,c,b,z<tspan baseline-shift="super" font-size="75%">E</tspan>)</text>
 
-            <path d="M122,226 L122,276" fill="none" stroke="#D97706" stroke-width="2.2" class="anim-dash" marker-end="url(#t1-arr-o)"/>
-            <text x="166" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B96D00">H<tspan baseline-shift="sub" font-size="75%">t</tspan> (reward-free)</text>
+            <path d="M110,226 L110,276" fill="none" stroke="#AD6200" stroke-width="2.2" marker-end="url(#t1-arr-o)"/>
+            <text x="120" y="256" text-anchor="start" font-size="11" font-weight="700" fill="#AD6200">H<tspan baseline-shift="sub" font-size="75%">t</tspan> (reward-free)</text>
 
-            <!-- Bottom: Paper-Colored Architecture Strip (LCL -> Ensemble -> Belief -> Policy) -->
-            <rect x="20" y="284" width="106" height="94" fill="#FFF5E0" stroke="#FFB135" stroke-width="2"/>
-            <text x="73" y="324" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400E">LCL(H<tspan baseline-shift="sub" font-size="75%">t</tspan>)</text>
-            <text x="73" y="346" text-anchor="middle" font-size="11" fill="#B96D00">context c<tspan baseline-shift="sub" font-size="75%">t</tspan></text>
+            <!-- Bottom: Paper-Colored Architecture Strip (exact draw.io palette) -->
+            <rect x="20" y="284" width="106" height="94" rx="10" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+            <text x="73" y="324" text-anchor="middle" font-size="13.5" font-weight="800" fill="#7C4700">LCL(H<tspan baseline-shift="sub" font-size="75%">t</tspan>)</text>
+            <text x="73" y="346" text-anchor="middle" font-size="11.5" font-weight="600" fill="#AD6200">context c<tspan baseline-shift="sub" font-size="75%">t</tspan></text>
 
-            <!-- Stacked Predictor Ensemble (Lavender) -->
-            <rect x="166" y="274" width="114" height="86" fill="#F8F3FC" stroke="#D4BFE8" stroke-width="1.5"/>
-            <rect x="158" y="282" width="114" height="86" fill="#F3ECF9" stroke="#B794D6" stroke-width="1.5"/>
-            <rect x="150" y="290" width="114" height="86" fill="#EFE4F8" stroke="#8E63B5" stroke-width="2"/>
-            <text x="207" y="326" text-anchor="middle" font-size="13" font-weight="800" fill="#5B2E8A">Pred. T<tspan baseline-shift="sub" font-size="75%">φ,k</tspan></text>
-            <text x="207" y="346" text-anchor="middle" font-size="11" fill="#683E91">Ensemble 1..K</text>
+            <!-- Stacked Predictor Ensemble (draw.io Lavender) -->
+            <rect x="166" y="274" width="114" height="86" rx="10" fill="#F4EFF8" stroke="#C5B0D5" stroke-width="1.5"/>
+            <rect x="158" y="282" width="114" height="86" rx="10" fill="#EBE2F1" stroke="#AE90C0" stroke-width="1.5"/>
+            <rect x="150" y="290" width="114" height="86" rx="10" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
+            <text x="207" y="326" text-anchor="middle" font-size="13" font-weight="800" fill="#522B78">Pred. T<tspan baseline-shift="sub" font-size="75%">ϕ,k</tspan></text>
+            <text x="207" y="346" text-anchor="middle" font-size="11.5" fill="#683E91">Ensemble 1..K</text>
 
-            <!-- Animated Belief Bars Box -->
-            <rect x="292" y="284" width="110" height="94" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
-            <text x="347" y="303" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">Belief b<tspan baseline-shift="sub" font-size="75%">t</tspan></text>
+            <!-- Belief Bars Box (draw.io Coral/Rose) -->
+            <rect x="292" y="284" width="110" height="94" rx="10" fill="#FDF2F2" stroke="#B85450" stroke-width="1.8"/>
+            <text x="347" y="304" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C41E4A">Belief b<tspan baseline-shift="sub" font-size="75%">t</tspan></text>
             <line x1="306" y1="368" x2="388" y2="368" stroke="#CBD5E1" stroke-width="1.4"/>
-            <rect id="s1-b-0" x="310" y="356" width="14" height="12" fill="#8E63B5"/>
-            <rect id="s1-b-1" x="330" y="324" width="14" height="44" fill="#10BD35"/>
-            <rect id="s1-b-2" x="350" y="354" width="14" height="14" fill="#8E63B5"/>
-            <rect id="s1-b-3" x="370" y="358" width="14" height="10" fill="#8E63B5"/>
+            <rect id="s1-b-0" x="310" y="356" width="14" height="12" rx="2" fill="#F8CECC"/>
+            <rect id="s1-b-1" x="330" y="322" width="14" height="46" rx="2" fill="#C41E4A"/>
+            <rect id="s1-b-2" x="350" y="350" width="14" height="18" rx="2" fill="#DF718E"/>
+            <rect id="s1-b-3" x="370" y="358" width="14" height="10" rx="2" fill="#F8CECC"/>
 
-            <!-- Policy (Blue) -->
-            <rect x="424" y="284" width="102" height="94" fill="#EBF2FD" stroke="#598BE7" stroke-width="2"/>
+            <!-- Policy (draw.io Sky Blue) -->
+            <rect x="424" y="284" width="102" height="94" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
             <text x="475" y="324" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1E3A8A">Policy π<tspan baseline-shift="sub" font-size="75%">θ</tspan></text>
-            <text x="475" y="346" text-anchor="middle" font-size="11" fill="#2F64C8">(s, c<tspan baseline-shift="sub" font-size="75%">t</tspan>, b<tspan baseline-shift="sub" font-size="75%">t</tspan>, z)</text>
+            <text x="475" y="346" text-anchor="middle" font-size="11" fill="#2F64C8">(s, <tspan fill="#AD6200">c<tspan baseline-shift="sub" font-size="75%">t</tspan></tspan>, <tspan fill="#C41E4A">b<tspan baseline-shift="sub" font-size="75%">t</tspan></tspan>, <tspan fill="#0A8524">z</tspan>)</text>
 
             <line x1="126" y1="331" x2="148" y2="331" stroke="#334155" stroke-width="2"/>
-            <line x1="266" y1="331" x2="290" y2="331" stroke="#334155" stroke-width="2"/>
-            <line x1="402" y1="331" x2="422" y2="331" stroke="#10BD35" stroke-width="2.2" marker-end="url(#t1-arr-g)"/>
-            <path d="M475,284 L475,208" fill="none" stroke="#10BD35" stroke-width="2.2" class="anim-dash" marker-end="url(#t1-arr-g)"/>
+            <line x1="266" y1="331" x2="290" y2="331" stroke="#9673A6" stroke-width="2"/>
+            <line x1="402" y1="331" x2="422" y2="331" stroke="#B85450" stroke-width="2.2" marker-end="url(#t1-arr-r)"/>
+            <path d="M475,284 L475,208" fill="none" stroke="#82B366" stroke-width="2.2" marker-end="url(#t1-arr-g)"/>
           </svg>
         </div>
       </div>
@@ -136,11 +139,11 @@
 <p class="fragment motivation-question">Can pretrained BFMs adapt to unseen dynamics without online reward feedback?</p>
 <aside class="notes">Reveal the three transfer failures one at a time. All failure videos use frozen TD-JEPA policies. The maze training image uses all50 recorded offline trajectories from training layout03, while the held-out failure is layout00 task4. G1 and Pen stills show ten transparent nominal-policy rollout snapshots, not offline datasets. G1 world origins are aligned for display. Nominal and shifted G1 use the same pretrained checkpoint and nominal reference codes. The slope montage shows six selected failures from the32-world frozen-policy replay, retaining their actual failure times. World origins are aligned and given small constant display lane offsets. Pen shows all eight dropped-pen failures without sustained success from24 captured broken-joint rollouts. Both montages retain original relative timing and hold each rollout at its own terminal pose. Pen target markers are hidden for readability; the blue pens are physical objects. These are selected illustrations, not aggregate performance claims. No adaptation or training is run to make these clips.</aside>
 </section>
-<section class="slide" data-title="We propose AdaBFM" data-section="Our idea" data-time="0:40">
+<section class="slide" data-title="We propose AdaBFM" data-section="Overview" data-time="0:40">
 <h2>We propose <span class="green">AdaBFM</span></h2>
 <div class="content proposal">
-<p class="lead">Treat a pretrained BFM as an <strong>adaptive prior</strong>.</p>
-<div class="fragment"><h3 class="purple">Zero-shot adaptation</h3>
+<p class="lead">Treat a pretrained BFM as an <strong>adaptive dynamics prior</strong>.</p>
+<div class="fragment"><h3 class="belief">Zero-shot adaptation</h3>
 <p>Use causal context and recursive successor beliefs to adapt behavior without parameter updates.</p></div>
 <div class="fragment"><h3 class="blue">Task-compatible exploration</h3>
 <p>Select behaviors using predicted successor-belief entropy reduction.</p></div>
@@ -149,136 +152,150 @@
 </div>
 <aside class="notes">Give a brief overview before the preliminaries. AdaBFM has two adaptation timescales. Recursive successor beliefs support fixed-weight adaptation, and task-compatible entropy-reduction-guided collection supplies transitions for parameter updates. The task specification stays fixed. Explicit context is useful in some domains but is optional, as in the G1 no-LCL variant. Reward-free means no online reward feedback is used in adaptation. Do not imply all pretraining protocols were reward-free, since G1 uses the nominal motion-tracking reference protocol.</aside>
 </section>
-<section class="slide" data-title="Successor measures and features" data-section="Preliminaries" data-time="0:30">
-<h2>Successor measures and features</h2>
-<div class="content paper-preliminaries">
-<p>Reward-free MDP $\mathcal M=(\mathcal S,\mathcal A,P,p_0,\gamma)$.</p>
-<div class="fragment"><p>A successor measure records discounted future-state occupancy.</p>
-<div class="equation">$$M^\pi(\mathcal X\mid s,a)=\sum_{t\ge0}\gamma^t\Pr(s_{t+1}\in\mathcal X\mid s_0=s,a_0=a,\pi)$$</div></div>
-<div class="fragment"><p>Successor features accumulate a task feature map $\psi$.</p>
-<div class="equation">$$F_\psi^\pi(s,a)=\mathbb E_\pi\!\left[\sum_{t\ge0}\gamma^t\psi(s_{t+1})\;\middle|\;s_0=s,a_0=a\right]$$</div></div>
-<div class="fragment"><p>For rewards in the feature span, value is a linear readout.</p>
-<div class="equation">$$R_z(s)=\psi(s)^\top z,\qquad Q_{R_z}^\pi(s,a)=F_\psi^\pi(s,a)^\top z$$</div></div>
-</div>
-<div class="citations">Dayan (1993). Improving generalization for temporal difference learning. Neural Computation.<br>Barreto et al. (2017). Successor features for transfer in reinforcement learning. NeurIPS.</div>
-<aside class="notes">Follow the first paragraph of sections/2_prelims.tex. M is an unnormalized discounted future-state occupancy measure and X is any measurable state set. Gamma discounts distant states. Fpsi is its feature-space summary under a fixed policy pi. The exact value decomposition assumes the reward is in the span of psi. The next-state reward convention matches the paper. Introduce each equation after its explanation. The successor-feature Bellman equation is introduced on the TD-JEPA slide.</aside>
-</section>
-<section class="slide bfm-slide" data-title="Behavioral foundation models" data-section="Preliminaries" data-time="0:30">
+<section class="slide bfm-slide" data-title="Behavioral foundation models" data-section="Preliminaries" data-time="0:40">
 <h2>Behavioral foundation models</h2>
-<div class="bfm-stages"><div class="bfm-stage"><h3 class="blue">1 &nbsp; Pretrain a policy family</h3><img src="assets/method/skill_space.svg" alt="Static skill-space sphere populated by latent behavior coordinates, learned from reward-free transitions"/><div class="equation">$$\{\pi_z(a\mid s)\mid z\in\mathcal Z\}$$</div><div class="equation">$$R_z(s)=\psi(s)^\top z$$</div></div>
-<div class="bfm-stage fragment"><span class="stage-arrow">→</span><h3 class="green">2 &nbsp; Infer the task offline</h3><img src="assets/method/offline_task_inference.svg" alt="Reward-labeled offline samples specify a task coordinate z-star in the skill space"/><div class="equation">$$\begin{aligned}z^*&=\arg\min_z\ell(z)\\[3pt]\ell(z)&=\mathbb E_{\mathcal D_{\mathrm{rwd}}}\!\left[(r-\psi(s)^\top z)^2\right]\end{aligned}$$</div><p class="definition">Provided task specification.</p></div>
-<div class="bfm-stage fragment"><span class="stage-arrow">→</span><h3 class="purple">3 &nbsp; Retrieve and deploy</h3><div class="deployment-policy equation">$$\pi_{z^*}(a\mid s)$$</div><p>Classical zero-shot RL stops at policy retrieval.</p><p class="definition">No model parameter updates.</p></div></div>
-<p class="fragment bfm-adaptation green">We keep the task fixed and adapt to unseen deployment dynamics.</p>
+<p class="bfm-subtitle">Like vision and language models, pretraining is reward-free, followed by task inference and zero-shot deployment.</p>
+<div class="bfm-stages"><div class="bfm-stage"><h3 class="blue">1 &nbsp; Pretrain a policy family</h3><img src="assets/method/skill_space.svg" alt="Static skill-space sphere populated by latent behavior coordinates, learned from reward-free transitions"/><div class="equation">$$\{\pol{\pi_z}(a\mid s)\mid \tsk{z}\in\mathcal Z\}$$</div><div class="equation">$$R_{\tsk{z}}(s)=\tsk{\psi}(s)^\top \tsk{z}$$</div></div>
+<div class="bfm-stage fragment"><span class="stage-arrow">→</span><h3 class="green">2 &nbsp; Infer the task offline</h3><img src="assets/method/offline_task_inference.svg" alt="Reward-labeled offline samples specify a task coordinate z-star in the skill space"/><div class="equation">$$\begin{aligned}\tsk{z^*}&=\arg\min_{\tsk{z}}\ell(\tsk{z})\\[3pt]\ell(\tsk{z})&=\mathbb E_{\mathcal D_{\mathrm{rwd}}}\!\left[(r-\tsk{\psi}(s)^\top \tsk{z})^2\right]\end{aligned}$$</div><p class="definition">Provided task specification.</p></div>
+<div class="bfm-stage fragment"><span class="stage-arrow">→</span><h3 class="purple">3 &nbsp; Retrieve and deploy</h3><div class="deployment-policy equation">$$\pol{\pi_{\tsk{z^*}}}(a\mid s)$$</div><p>Prior works on zero-shot RL stop at policy retrieval.</p><p class="definition">No model parameter updates.</p></div></div>
+<p class="fragment bfm-adaptation green">However, this does not address unseen deployment dynamics, which is the problem we study here.</p>
 <div class="citations">Touati &amp; Ollivier (2021). Learning one representation to optimize all rewards. NeurIPS.<br>Park, Kreiman &amp; Levine (2024). Foundation Policies with Hilbert Representations. ICML.</div>
-<aside class="notes">Follow the BFM paragraph of sections/2_prelims.tex. The three-column visual process follows neon_slides slide5 without its cards or automatic sphere animation. Reveal offline task inference, classical deployment, then our continuation. Classical zero-shot retrieval is the stopping point, while this work studies further adaptation. Each coordinate z indexes Rz=psi transpose z. The labeled examples specify the task; they are distinct from reward feedback during continual training. In goal-conditioned and motion-reference settings, the task can be specified through the corresponding pretrained feature inference protocol. State the standard reward-free offline BFM definition, while noting that G1 uses the distinct nominal motion-tracking pretraining protocol. Classical zero-shot RL retrieves the policy without parameter updates. Our TTA setting adds inference and parameter adaptation using reward-free transitions.</aside>
+<aside class="notes">Start preliminaries directly with BFMs. Like foundation models in vision and language, pretraining is agnostic to the downstream task — here, reward-free offline transitions learn a family of latent-conditioned policies indexed by z (each encoding a reward R_z(s) = psi(s)^T z). At test time, offline reward-labeled samples specify the task z*, and classical zero-shot RL directly deploys pi_{z*} with no further parameter updates. However, this paradigm assumes fixed dynamics and does not explain how to adapt when deployment dynamics shift — which is what we study in AdaBFM. Note that G1 uses the distinct nominal motion-tracking pretraining protocol.</aside>
 </section>
-<section class="slide" data-title="TD-JEPA: our BFM backbone" data-section="Preliminaries" data-time="0:45">
+<section class="slide" data-title="TD-JEPA: our BFM backbone" data-section="Preliminaries" data-time="0:50">
 <h2>TD-JEPA: our BFM backbone</h2>
 <div class="content paper-preliminaries tdjepa-preliminaries">
-<p>Learn a state encoder $\phi$, task encoder $\psi$, and policy-conditioned successor predictor.</p>
-<div class="equation">$$T_\phi(\phi(s),a,z)\approx F_\psi^{\pi_z}(s,a)$$</div>
-<div class="fragment"><p>Fit the successor-feature Bellman target off-policy.</p>
-<div class="equation">$$y=\operatorname{sg}[\psi(s')]+\gamma\operatorname{sg}[T_\phi(\phi(s'),a',z)],\qquad a'\sim\pi_z(\cdot\mid s')$$</div>
-<div class="equation">$$\mathcal L_{\mathrm{TDJ}}=\mathbb E\!\left[\left\|T_\phi(\phi(s),a,z)-y\right\|_2^2\right]$$</div></div>
-<div class="fragment"><p>Read out a critic and train $\pi_z$ to maximize it.</p>
-<div class="equation">$$Q_{\mathrm{SF}}(s,a,z)=T_\phi(\phi(s),a,z)^\top z,\qquad\mathcal L_{\pi_z}=-\mathbb E_{a\sim\pi_z}[Q_{\mathrm{SF}}(s,a,z)]$$</div></div>
+<p>Learn a state encoder $\phi$, task encoder $\tsk{\psi}$, and a latent predictor $\suc{T_\phi}$ approximating successor features.</p>
+<div class="equation">$$\suc{T_\phi}(\phi(s),a,\tsk{z})\approx \suc{F_\psi^{\pol{\pi_z}}}(s,a)=\mathbb E_{\pol{\pi_z}}\!\left[\sum_{t\ge 0}\gamma^t\tsk{\psi}(s_{t+1})\;\middle|\;s,a\right]$$</div>
+<div class="fragment"><p>Fit the successor-feature Bellman target off-policy (plus reciprocal $\phi\leftrightarrow\tsk{\psi}$ loss).</p>
+<div class="equation">$$y=\operatorname{sg}\!\big[\tsk{\psi}(s')\big]+\gamma\operatorname{sg}\!\big[\suc{T_\phi}(\phi(s'),a',\tsk{z})\big],\qquad a'\sim\pol{\pi_z}(\cdot\mid s')$$</div>
+<div class="equation">$$\suc{\mathcal L_{\mathrm{TDJ}}}=\mathbb E\!\left[\left\|\suc{T_\phi}(\phi(s),a,\tsk{z})-y\right\|_2^2\right]$$</div></div>
+<div class="fragment"><p>Read out the critic linearly and train $\pol{\pi_z}$ to maximize it.</p>
+<div class="equation">$$Q_{\mathrm{SF}}(s,a,\tsk{z})=\suc{T_\phi}(\phi(s),a,\tsk{z})^\top\tsk{z},\qquad\pol{\mathcal L_{\pi_z}}=-\mathbb E_{a\sim\pol{\pi_z}}\!\big[Q_{\mathrm{SF}}(s,a,\tsk{z})\big]$$</div></div>
 </div>
-<div class="citations">Bagatella et al. (2025). TD-JEPA: Latent-Predictive Representations for Zero-Shot Reinforcement Learning. arXiv:2510.00739.</div>
-<aside class="notes">Follow the TD-JEPA paragraph and Equation2 in sections/2_prelims.tex. Samples come from D, coordinates from p(z), and next actions from pi_z. sg denotes the stop-gradient target network used in the paper. The reciprocal prediction loss swaps the roles of phi and psi; it is omitted from the displayed equations to keep this backbone slide concise. The actor minimizes negative expected QSF. The equations show the paper's continuing-state form. Next explain AdaBFM's context and ensemble-based extension. Do not claim a calibrated probability over physical dynamics.</aside>
+<div class="citations">Bagatella et al. (2025). TD-JEPA: Latent-Predictive Representations for Zero-Shot Reinforcement Learning. arXiv:2510.00739.<br>Dayan (1993). Improving generalization for temporal difference learning. · Barreto et al. (2017). Successor features for transfer in RL.</div>
+<aside class="notes">Follow Bagatella et al. (2025, arXiv:2510.00739) in our paper's notation for consistency into AdaBFM. TD-JEPA brings TD learning into JEPA: from reward-free transitions, it trains encoders phi and psi and a policy-conditioned multi-step latent predictor T_phi that recovers successor features F_psi^{pi_z} — discounted future task features under pi_z. Because rewards lie in the span R_z(s) = psi(s)^T z, the scalar critic Q_SF is a linear dot product T_phi^T z, decoupling dynamics (T_phi) from task (z). sg denotes the stop-gradient target network; a reciprocal loss swaps phi and psi. Next explain why naive online fine-tuning is tricky under tight budgets, then introduce AdaBFM.</aside>
 </section>
 
-<section class="slide" data-title="Fine-tuning can initially undo useful behavior" data-section="Motivation" data-time="0:20">
-<h2>Fine-tuning can initially undo useful behavior</h2>
-<p>Under a limited interaction budget, direct online RL can initially lose the pretrained policy's performance.</p>
+<section class="slide" data-title="The unlearning problem" data-section="Motivation" data-time="0:25">
+<h2>The unlearning problem</h2>
+<p>Under a limited interaction budget, direct online RL fine-tuning can initially undo pretrained behavior.</p>
 <img class="unlearning-figure" src="assets/experiments/reward_based_comparison.svg" alt="Paper comparison of RF CT, constrained reward-based latent search and initialized TD3"/>
 <p class="fragment compact-callout green">Keep the task fixed. Adapt the successor representation and policy.</p>
 <div class="citations">Zhou et al. (2025). Efficient Online Reinforcement Learning Fine-Tuning Need Not Retain Offline Data. ICLR.<br>Sikchi et al. (2025). Fast Adaptation with Behavioral Foundation Models. RLC.</div>
-<aside class="notes">25 seconds. This is the paper's limited-budget locomotion comparison averaged over six shifts. The initialized TD3 arm loses performance early. Constrained reward-based latent search can improve, so this is not a claim that reward feedback itself causes failure, or that all online RL collapses. The observation motivates using the successor factorization for reward-free adaptation with a fixed task specification. Exact original vector figure, no redigitized measurements.</aside>
+<aside class="notes">25 seconds. This is the paper's limited-budget locomotion comparison averaged over six shifts. Direct online RL fine-tuning (initialized TD3) loses performance early — the unlearning problem. Constrained reward-based latent search can improve, so this is not a claim that reward feedback itself causes failure, or that all online RL collapses. Rather, it motivates keeping the task fixed and adapting the successor representation and policy from reward-free transitions.</aside>
 </section>
 
 <section class="slide" data-title="AdaBFM, from pretraining to adaptation" data-section="Method" data-time="1:05">
 <h2>AdaBFM, from pretraining to adaptation</h2>
+<div class="scene-labels"><span class="step current">(A) Pretraining</span><span class="sep">→</span><span class="step">(B) Task inference</span><span class="sep">→</span><span class="step">(C) Zero-shot</span><span class="sep">→</span><span class="step">(D) Continual training</span></div>
 <div class="scene-stack method-scenes">
-<div class="scene method-pretraining"><img src="assets/method/pretraining.svg" alt="A, original paper pretraining diagram"/><div class="method-losses"><h3>Learn context from interaction history</h3><div class="equation">$$c_t=\operatorname{LCL}(H_t),\qquad\mathcal L_{\mathrm{LCL}}=\mathcal L_{\mathrm{LDM}}+\mathcal L_{\mathrm{IDM}}+\mathcal L_{\mathrm{FDM}}$$</div><div class="fragment"><h3>Train a bootstrapped successor ensemble</h3><div class="equation">$$\mathcal L_T=\sum_{k=1}^K\mathcal L_{\mathrm{TDJ}}^{(k)},\qquad T_{\phi,k}(\phi_t,\bar c_t,a,z)$$</div></div><div class="fragment"><h3 class="purple">Train the belief-conditioned policy</h3><div class="equation">$$\mathcal L_\pi^{\mathrm{reg}}=-\mathbb E\!\left[\sum_kb_{t,k}\,T_{\phi,k}(\phi_t,\bar c_t,a_\theta,z)^\top z\right]+\lambda_{\mathrm{BC}}\mathcal R_{\mathrm{BC}}$$</div></div></div></div>
-<div class="scene fragment method-stage"><img src="assets/method/task_inference.svg" alt="B, offline task inference"/><div><h3>Specify the downstream task</h3><p>Infer $z^*$ from the supplied task specification.</p><div class="equation">$$z^*=\arg\min_z\mathbb E\!\left[(r-\psi(s)^\top z)^2\right]$$</div></div></div>
-<div class="scene fragment method-stage"><img src="assets/method/zero_shot.svg" alt="C, fixed-weight zero-shot deployment"/><div><h3 class="purple">Adapt through inference</h3><p>Update $c_t$ and $b_t$ while keeping network parameters fixed.</p><div class="equation">$$a_t\sim\pi_\theta(\cdot\mid s_t,c_t,b_t,z^*)$$</div></div></div>
-<div class="scene fragment method-stage"><img src="assets/method/continual.svg" alt="D, reward-free continual training"/><div><h3 class="green">Adapt through parameter updates</h3><p>Collect task-compatible transitions and refine the model and policy.</p><div class="equation">$$\mathcal L=\mathcal L_{\mathrm{LCL}}+\mathcal L_T+\mathcal L_\pi^{\mathrm{reg}}$$</div><p class="definition">Task encoder $\psi$ and task coordinate $z^*$ remain fixed.</p></div></div>
+<div class="scene method-pretraining"><img src="assets/method/pretraining.svg" alt="A, original paper pretraining diagram"/><div class="method-losses"><h3 class="orange">Learn context from interaction history</h3><div class="equation">$$\ctx{c_t}=\ctx{\operatorname{LCL}(H_t)},\qquad\ctx{\mathcal L_{\mathrm{LCL}}}=\mathcal L_{\mathrm{LDM}}+\mathcal L_{\mathrm{IDM}}+\mathcal L_{\mathrm{FDM}}$$</div><div class="fragment"><h3 class="purple">Train a bootstrapped successor ensemble</h3><div class="equation">$$\suc{\mathcal L_T}=\sum_{k=1}^K\suc{\mathcal L_{\mathrm{TDJ}}^{(k)}},\qquad \suc{T_{\phi,k}}(\phi_t,\ctx{\bar c_t},a,\tsk{z})$$</div></div><div class="fragment"><h3 class="blue">Train the belief-conditioned policy</h3><div class="equation">$$\pol{\mathcal L_\pi^{\mathrm{reg}}}=-\mathbb E\!\left[\sum_{k=1}^K\bel{b_{t,k}}\,\suc{T_{\phi,k}}(\phi_t,\ctx{\bar c_t},\pol{a_\theta},\tsk{z})^\top \tsk{z}\right]+\lambda_{\mathrm{BC}}\mathcal L_{\mathrm{Flow\text{-}BC}}$$</div></div></div></div>
+<div class="scene fragment method-stage"><img src="assets/method/task_inference.svg" alt="B, offline task inference"/><div><h3 class="green">Specify the downstream task</h3><p>Infer $\tsk{z^*}$ from the supplied task specification.</p><div class="equation">$$\tsk{z^*}=\arg\min_z\mathbb E\!\left[(r-\tsk{\psi(s)^\top z})^2\right]$$</div></div></div>
+<div class="scene fragment method-stage"><img src="assets/method/zero_shot.svg" alt="C, fixed-weight zero-shot deployment"/><div><h3 class="belief">Adapt through inference</h3><p>Update context $\ctx{c_t}$ and belief $\bel{b_t}$ while keeping network parameters fixed.</p><div class="equation">$$a_t\sim\pol{\pi_\theta}(\cdot\mid s_t,\ctx{c_t},\bel{b_t},\tsk{z^*})$$</div></div></div>
+<div class="scene fragment method-stage"><img src="assets/method/continual.svg" alt="D, reward-free continual training"/><div><h3 class="green">Adapt through parameter updates</h3><p>Collect task-compatible transitions and refine the model and policy.</p><div class="equation">$$\mathcal L=\ctx{\mathcal L_{\mathrm{LCL}}}+\suc{\mathcal L_T}+\pol{\mathcal L_\pi^{\mathrm{reg}}}$$</div><p class="definition">Task encoder $\tsk{\psi}$ and task coordinate $\tsk{z^*}$ remain fixed.</p></div></div>
 </div>
 <div class="citations">Context learning follows Grigsby et al. (2026). Meta-Reinforcement Learning with Zero-Shot Reinforcement Learning.<br>Belief-conditioned adaptation builds on Ghosh et al. (2022). Offline RL Policies Should Be Trained to Be Adaptive. ICML.</div>
-<aside class="notes">65 seconds. The overview remains high-level; these are the detailed method builds. Keep the paper's A diagram on the left while revealing the three training objectives on the right. LCL uses latent-dynamics, inverse-dynamics and forward-dynamics losses. Successor heads use bootstrapped TD-JEPA training; this shorthand omits the reciprocal encoder/predictor direction and bootstrap sampling masks. Do not silently replace all pretraining head losses by belief-weighted losses. The actor is explicitly belief-weighted and conditions on context, belief and task coordinate. R_BC is the paper's flow-policy distillation regularizer. Context is detached for successor and policy gradients; LCL learns through its own self-supervised objective. Next reveal B, C and D as separate scenes. The following slides explain the consistency-based belief update and belief-weighted CT losses. G1 freezes representation/context encoders and phase-indexed reference codes, updating actor and successor predictors/targets only.</aside>
+<aside class="notes">65 seconds. The overview remains high-level; these are the detailed method builds. Keep the paper's A diagram on the left while revealing the three training objectives on the right. LCL uses latent-dynamics, inverse-dynamics and forward-dynamics losses. Successor ensemble members use bootstrapped TD-JEPA training; this shorthand omits the reciprocal encoder/predictor direction and bootstrap sampling masks. Do not silently replace all pretraining ensemble losses by belief-weighted losses. The actor is explicitly belief-weighted and conditions on context, belief and task coordinate. R_BC is the paper's flow-policy distillation regularizer. Context is detached for successor and policy gradients; LCL learns through its own self-supervised objective. Next reveal B, C and D as separate scenes. The following slides explain the consistency-based belief update and belief-weighted CT losses. G1 freezes representation/context encoders and phase-indexed reference codes, updating actor and successor predictors/targets only.</aside>
 </section>
 
-<section class="slide belief-method-slide" data-title="Causal context and successor beliefs" data-section="Zero-shot belief adaptation" data-time="1:00">
+<section class="slide belief-method-slide" data-title="Causal context and successor beliefs" data-section="Method · Zero-shot adaptation" data-time="1:00">
 <h2>Causal context and successor beliefs</h2>
 <p class="method-subtitle">Condition behavior on interaction history and competing successor predictions.</p>
 <div class="belief-method-layout"><img src="assets/method/ensemble_belief.svg" alt="Static template schematic of causal context, successor ensemble, symbolic belief weights and policy"/><div class="belief-equations">
-<div class="fragment"><h3 class="blue">Belief-weighted critic</h3><div class="equation">$$Q_b=\sum_{k=1}^K b_{t,k}\,T_{\phi,k}(\phi_t,c_t,a,z)^\top z$$</div></div>
-<div class="fragment"><h3 class="purple">Feature-space Bellman consistency</h3><div class="equation">$$\delta_{k,t}=T_{\phi,k}(\phi_t,c_t,a_t,z_t)-y_{k,t}$$</div><div class="equation target-definition">$$y_{k,t}=\operatorname{sg}[\psi(s_{t+1})+\gamma(1-d_t)\bar T'_{\phi,k}]$$</div><div class="equation">$$D_{k,t}=\delta_{k,t}^{\top}C_\psi\delta_{k,t}$$</div></div>
-<div class="fragment"><h3 class="green">Recursive belief update</h3><div class="equation">$$b_{t+1,k}=\frac{b_{t,k}\exp[-\eta D_{k,t}/(2\sigma^2)]}{\sum_jb_{t,j}\exp[-\eta D_{j,t}/(2\sigma^2)]}$$</div></div>
+<div class="fragment"><h3 class="blue">Belief-weighted critic</h3><div class="equation">$$Q_b=\sum_{k=1}^K \bel{b_{t,k}}\,\suc{T_{\phi,k}}(\phi_t,\ctx{c_t},a,\tsk{z})^\top \tsk{z}$$</div></div>
+<div class="fragment"><h3 class="purple">Feature-space Bellman consistency</h3><div class="equation">$$\suc{\delta_{k,t}}=\suc{T_{\phi,k}}(\phi_t,\ctx{c_t},a_t,z_t)-y_{k,t}$$</div><div class="equation target-definition">$$y_{k,t}=\operatorname{sg}\!\big[\tsk{\psi(s_{t+1})}+\gamma(1-d_t)\suc{\bar T'_{\phi,k}}\big]$$</div><div class="equation">$$D_{k,t}=\suc{\delta_{k,t}^{\top}}C_\psi\suc{\delta_{k,t}}$$</div></div>
+<div class="fragment"><h3 class="belief">Recursive belief update</h3><div class="equation">$$\bel{b_{t+1,k}}=\frac{\bel{b_{t,k}}\exp\!\big[-\eta D_{k,t}/(2\sigma^2)\big]}{\sum_{j=1}^K\bel{b_{t,j}}\exp\!\big[-\eta D_{j,t}/(2\sigma^2)\big]}$$</div></div>
 </div></div>
 <div class="citations">Ghosh et al. (2022). Offline RL Policies Should Be Trained to Be Adaptive. ICML.</div>
 <aside class="notes">60 seconds. This follows the left-diagram/right-equations layout of neon_slides slide8, stripped of outer cards, rounded corners, badges and automatic motion. The architecture uses the paper palette. The bars are symbolic diagram elements, not experimental probability measurements. Reveal the critic, compatibility residual and recursive update on separate clicks. The context is c_t=LCL(H_t). Each member predicts discounted future task features. Tbar prime abbreviates the target successor prediction at phi_{t+1}, c_{t+1}, a'_{t+1}, z_t. All target terms are stopped. C_psi weights feature directions by their contribution to value readouts. The residual is a compatibility surrogate, not a learned transition likelihood or proof of correct dynamics identification. Reweight the previous belief recursively and condition the frozen actor on it. This inference needs transitions, with no online reward feedback or network gradient step. Removing LCL still retains history through the recursive belief.</aside>
 </section>
 
-<section class="slide training-slide" data-title="Train the policy against the belief-weighted critic" data-section="Reward-free continual training" data-time="0:50">
+<section class="slide training-slide" data-title="Train the policy against the belief-weighted critic" data-section="Method · Continual training" data-time="0:50">
 <h2>Train the policy against the belief-weighted critic</h2>
 <p>Combine successor hypotheses into a belief-weighted task-value estimate.</p>
-<div class="equation large">$$Q_b(s_t,c_t,a,z)=\sum_{k=1}^K b_{t,k}\,T_{\phi,k}(\phi_t,c_t,a,z)^\top z$$</div>
+<div class="math-key">
+<span class="belief"><i style="background:var(--belief)"></i>Belief $b_{t,k}$</span>
+<span class="purple"><i style="background:var(--lavender-dark)"></i>Successor $T_{\phi,k}$</span>
+<span class="orange"><i style="background:var(--orange-dark)"></i>Context $c_t$</span>
+<span class="green"><i style="background:var(--green-dark)"></i>Task $z$</span>
+<span class="blue"><i style="background:var(--blue-dark)"></i>Policy $\pi_\theta$</span>
+</div>
+<div class="equation large">$$Q_b(s_t,\ctx{c_t},a,\tsk{z})=\sum_{k=1}^K \bel{b_{t,k}}\,\suc{T_{\phi,k}}(\phi_t,\ctx{c_t},a,\tsk{z})^\top \tsk{z}$$</div>
 <div class="fragment"><p>Train the belief-conditioned actor to maximize that value.</p>
-<div class="equation large">$$\mathcal L_\pi(\theta)=-\mathbb E_{a\sim\pi_\theta(\cdot\mid s_t,c_t,b_t,z)}\!\left[Q_b(s_t,c_t,a,z)\right]$$</div></div>
-<div class="fragment training-updates"><div><h3 class="purple">Belief-weighted successor updates</h3><div class="equation">$$\mathcal L_T^{\mathrm{CT}}=\mathbb E\!\left[\sum_k\operatorname{sg}[b_{t,k}]\,\|\delta_{k,t}\|_2^2\right]$$</div></div><div><h3 class="blue">Actor updates</h3><p>Improve actions using the belief-weighted critic.</p><div class="equation">$$\theta\leftarrow\theta-\alpha\nabla_\theta\mathcal L_\pi^{\mathrm{reg}}$$</div></div></div>
-<p class="fragment compact-callout green">Freeze the task encoder $\psi$ and task coordinate $z^*$ during continual training.</p>
+<div class="equation large">$$\pol{\mathcal L_\pi(\theta)}=-\mathbb E_{a\sim\pol{\pi_\theta}(\cdot\mid s_t,\ctx{c_t},\bel{b_t},\tsk{z})}\!\big[Q_b(s_t,\ctx{c_t},a,\tsk{z})\big]$$</div></div>
+<div class="fragment training-updates"><div><h3 class="purple">Belief-weighted successor updates</h3><p>Weight each ensemble member's Bellman error by its belief.</p><div class="equation">$$\suc{\mathcal L_T^{\mathrm{CT}}}=\mathbb E\!\left[\sum_{k=1}^K\operatorname{sg}[\bel{b_{t,k}}]\,\|\suc{\delta_{k,t}}\|_2^2\right]$$</div></div><div><h3 class="blue">Actor updates</h3><p>Improve actions via $Q_b$ with Flow-BC regularization.</p><div class="equation">$$\pol{\theta}\leftarrow\pol{\theta}-\alpha\nabla_{\!\pol{\theta}}\,\pol{\mathcal L_\pi^{\mathrm{reg}}}$$</div></div></div>
+<p class="fragment compact-callout green">Freeze the task encoder $\tsk{\psi}$ and task coordinate $\tsk{z^*}$ during continual training.</p>
 <aside class="notes">50 seconds. This is the actor objective used during pretraining and reward-free continual training, not an extra gradient step during zero-shot belief inference. The actor receives both causal context and belief. When the policy is reparameterized, gradients flow through the sampled action into this weighted critic. We do not need to show the entire optimizer derivation. Successor fitting, actor learning and the context encoder's self-supervised dynamics loss use replay transitions. Stop actor/critic gradients at the context representation; LCL learns through its own objective. G1 freezes the state/context encoders and nominal reference codes, updating the actor, successor predictors and targets. Reference codes advance with motion phase. No online rewards or tracking-error targets are supplied to that adaptation loss.</aside>
 </section>
 
-<section class="slide" data-title="Explore to reduce uncertainty that matters for the task" data-section="Task-compatible exploration" data-time="0:50">
+<section class="slide" data-title="Explore to reduce uncertainty that matters for the task" data-section="Method · Task-compatible exploration" data-time="0:50">
 <h2>Explore to reduce uncertainty that matters for the task</h2>
-<p>Sample candidate behaviors $z_i^E$ and their actions $a_i$.</p>
+<p>Sample candidate behaviors $\pol{z_i^E}$ and their actions $a_i$.</p>
 <div class="fragment"><h3 class="blue">1 &nbsp; Retain task-compatible candidates</h3>
-<div class="equation">$$\widetilde Q_i=\sum_k b_{t,k}\,T_{\phi,k}(\phi_t,c_t,a_i,z_i^E)^\top z^*,\qquad\mathcal Z_\epsilon=\{z_i^E:\widetilde Q_i\ge\max_j\widetilde Q_j-\epsilon\}$$</div><p class="definition random-feasible"><strong>Random-feasible</strong> samples uniformly from $\mathcal Z_\epsilon$.</p></div>
-<div class="fragment"><h3 class="purple">2 &nbsp; Rank by predicted successor-belief entropy reduction</h3>
-<div class="equation">$$\Delta\mathcal H_{\mathrm{succ}}(z_i^E;b_t)=\mathcal H(b_t)-\sum_kb_{t,k}\,\mathcal H\!\left(b_{t+1}^{(k,i)}\right)$$</div>
+<div class="equation">$$\widetilde Q_i=\sum_{k=1}^K \bel{b_{t,k}}\,\suc{T_{\phi,k}}(\phi_t,\ctx{c_t},a_i,\pol{z_i^E})^\top \tsk{z^*},\qquad\mathcal Z_\epsilon=\{\pol{z_i^E}:\widetilde Q_i\ge\max_j\widetilde Q_j-\epsilon\}$$</div><p class="definition random-feasible"><strong>Random-feasible</strong> samples uniformly from $\mathcal Z_\epsilon$.</p></div>
+<div class="fragment"><h3 class="belief">2 &nbsp; Rank by predicted successor-belief entropy reduction</h3>
+<div class="equation">$$\Delta\mathcal H_{\mathrm{succ}}(\pol{z_i^E};\bel{b_t})=\mathcal H(\bel{b_t})-\sum_{k=1}^K\bel{b_{t,k}}\,\mathcal H\!\left(\bel{b_{t+1}^{(k,i)}}\right)$$</div>
 <p class="definition">Each member's prediction supplies a hypothetical outcome for a counterfactual belief update.</p></div>
-<div class="fragment"><div class="equation">$$z_t^E=\arg\max_{z_i^E\in\mathcal Z_\epsilon}\Delta\mathcal H_{\mathrm{succ}}(z_i^E;b_t)$$</div><p class="compact-callout green">Execute the behavior, observe a transition, then update the belief and model.</p></div>
+<div class="fragment"><div class="equation">$$\pol{z_t^E}=\arg\max_{\pol{z_i^E}\in\mathcal Z_\epsilon}\Delta\mathcal H_{\mathrm{succ}}(\pol{z_i^E};\bel{b_t})$$</div><p class="compact-callout green">Execute the behavior, observe a transition, then update the belief and model.</p></div>
 <aside class="notes">50 seconds. The task value is read out with z*, while the successor is conditioned on the exploratory behavior zE. The feasible set is a model-predicted task-compatibility filter, not a safety guarantee. For each candidate and possible member outcome, apply the same feature-space compatibility rule to obtain a normalized counterfactual belief. Average its entropy over current belief weights. The result is a predicted entropy-reduction surrogate rather than a strongly calibrated predictor of realized entropy changes. Observed transitions update the real belief after collection. No online environmental reward is needed.</aside>
 </section>
 
-<section class="slide" data-title="Entropy reduction and disagreement capture different signals" data-section="Qualitative illustration" data-time="0:40">
-<h2>Entropy reduction and disagreement capture different signals</h2>
+<section class="slide" data-title="Entropy reduction vs. successor disagreement" data-section="Qualitative illustration" data-time="0:40">
+<h2>Entropy reduction vs. successor disagreement</h2>
 <div class="curiosity-grid">
 <div></div><h3>Episode 0</h3><h3>Episode 3</h3><h3>Episode 5</h3>
 <div class="curiosity-row"><p>Rollout</p><img src="assets/experiments/maze_curiosity/teaser_episode0_rollout.png" alt="Recorded source rollout, episode0"/><img src="assets/experiments/maze_curiosity/teaser_episode3_rollout.png" alt="Recorded source rollout, episode3"/><img src="assets/experiments/maze_curiosity/teaser_episode5_rollout.png" alt="Recorded source rollout, episode5"/></div>
-<div class="curiosity-row fragment"><p class="purple">Successor-belief<br>entropy reduction</p><img src="assets/experiments/maze_curiosity/teaser_episode0_entropy_reduction.png" alt="Normalized display entropy-reduction field, episode0"/><img src="assets/experiments/maze_curiosity/teaser_episode3_entropy_reduction.png" alt="Normalized display entropy-reduction field, episode3"/><img src="assets/experiments/maze_curiosity/teaser_episode5_entropy_reduction.png" alt="Normalized display entropy-reduction field, episode5"/></div>
+<div class="curiosity-row fragment"><p class="belief">Successor-belief<br>entropy reduction</p><img src="assets/experiments/maze_curiosity/teaser_episode0_entropy_reduction.png" alt="Normalized display entropy-reduction field, episode0"/><img src="assets/experiments/maze_curiosity/teaser_episode3_entropy_reduction.png" alt="Normalized display entropy-reduction field, episode3"/><img src="assets/experiments/maze_curiosity/teaser_episode5_entropy_reduction.png" alt="Normalized display entropy-reduction field, episode5"/></div>
 <div class="curiosity-row fragment"><p>SF disagreement</p><img src="assets/experiments/maze_curiosity/teaser_episode0_sf_disagreement.png" alt="Normalized display SF disagreement, episode0"/><img src="assets/experiments/maze_curiosity/teaser_episode3_sf_disagreement.png" alt="Normalized display SF disagreement, episode3"/><img src="assets/experiments/maze_curiosity/teaser_episode5_sf_disagreement.png" alt="Normalized display SF disagreement, episode5"/></div>
 </div>
 <div class="color-key"><span>0</span><span class="color-ramp"></span><span>1</span><span>Normalized display score</span></div>
 <aside class="notes">40 seconds. Original teaser partC, episodes0,3,5, not relabeled as1,2,3. Show the rollout row, then entropy reduction, then disagreement. The local entropy-reduction hotspot subsides in the late panel while disagreement remains. This is a qualitative illustration of different signals, not a controlled proof that RF CT alone resolves curiosity. The legacy teaser uses a reward-critic visualization protocol. Display fields were reconstructed from the original published color raster with a shared0–1 display scale. They are not raw calibrated model scores and are not quantitative evidence. Exact source and extraction provenance are bundled. The separate new RF task-only diagnostic shows only a modest fixed-input decrease and is not substituted into this illustration.</aside>
 </section>
 
-<section class="slide" data-title="Adaptation improves navigation under unseen layouts" data-section="Navigation results" data-time="0:50">
-<h2>Adaptation improves navigation under unseen layouts</h2>
-<div class="scene-stack navigation-story"><div class="scene"><h3>Recorded reward-free online adaptation</h3><video muted playsinline loop preload="metadata" poster="assets/videos/maze_reward_free_evolution.png" src="assets/videos/maze_reward_free_evolution.mp4"></video><div class="episode-labels"><span>Episode 1</span><span>Episode 2</span><span>Episode 4</span><span>Episode 8</span></div></div><div class="scene fragment"><div class="navigation-results"><div><h3>Zero-shot → reward-free continual training</h3><img src="assets/experiments/navigation_transfer.svg" alt="PointMaze and AntMaze large, all five baseline methods, zero-shot and RF CT success with sample SD"/></div><div class="fragment"><h3>Hard PointMaze collection ablation</h3><img src="assets/experiments/navigation_collection.svg" alt="Hard PointMaze controlled collection comparison, belief ER56.7 versus random-feasible47.5"/></div></div></div></div>
-<p class="fragment compact-callout green">The collection rule matters when exploratory decisions affect future reachability.</p>
-<aside class="notes">50 seconds. First show the recorded maze progression, then replace it with aggregate comparisons. The video contains saved RF-CT layout00, task5, seed3917 early episodes1,2,4,8. Their paths use238,171,140,127 steps and contact rates42.4,34.5,23.6,22.8 percent. This is a selected early progression, not monotonic improvement over the entire run. Later failures remain in source provenance. Entropy-guided collection stops after the first goal; later collection is task-only while CT continues. Next show all five reported methods: TD-JEPA, BFB, GRU-TD-JEPA, MetaBFM and AdaBFM. The separate no-LCL PointMaze ablation reports CT only, so it is not added as an invented paired zero-shot/CT result. Error bars use the paper's reported sample SD convention for each benchmark. PointMaze AdaBFM44.1 to78.9; AntMaze large20.8 to40.8. The right ablation holds the pretrained initialization, interaction budget and updated components fixed. Belief ER reaches56.7±2.9 versus47.5±3.54 random-feasible and46.67±2.36 SF disagreement. Do not present the qualitative legacy illustration as the controlled ablation. All benchmark values remain as reported; no newly rerun task-only figures replace original random-feasible results.</aside>
+<section class="slide" data-title="Reward-free continual training improves adaptation across domains" data-section="Results · Overview" data-time="0:40">
+<h2>Reward-free continual training improves adaptation across domains</h2>
+<img class="headline-figure" src="assets/experiments/headline_4panel_summary.svg" alt="Zero-shot versus reward-free continual training across PointMaze, AntMaze large, severe locomotion shifts, and 14 G1 humanoid shifts"/>
+<div class="fragment headline-takeaways">
+<p>Task-compatible random-feasible continual training helps BFM baselines broadly improve online.</p>
+<p class="green"><strong>AdaBFM</strong> (belief-entropy-reduction exploration) achieves the strongest performance after continual training.</p>
+</div>
+<aside class="notes">40 seconds. Start the results with the big picture across all four reward-free benchmark suites: unseen PointMaze layouts, large AntMaze layouts, severe locomotion shifts, and 14 Unitree G1 humanoid dynamics shifts. Notice two things right away: first, memory-free TD-JEPA struggles on unseen mazes, while memory-based models adapt much better. Second, our task-compatible random-feasible continual training helps BFM baselines broadly improve online, and AdaBFM with belief-entropy-reduction exploration achieves the strongest performance after continual training (with AdaBFM_{-LCL} leading on G1 while still staying history-dependent through recursive beliefs). Next we briefly highlight key details on navigation, locomotion/humanoid, and continually changing dynamics.</aside>
 </section>
 
-<section class="slide" data-title="Reward-free adaptation beyond navigation" data-section="Locomotion and humanoid results" data-time="1:15">
+<section class="slide" data-title="Adaptation improves navigation under unseen layouts" data-section="Results · Navigation" data-time="0:35">
+<h2>Adaptation improves navigation under unseen layouts</h2>
+<div class="navigation-results"><div><h3>Zero-shot → reward-free continual training</h3><img src="assets/experiments/navigation_transfer.svg" alt="PointMaze and AntMaze large, all five baseline methods, zero-shot and RF CT success with sample SD"/></div><div class="fragment"><h3>Hard PointMaze collection ablation</h3><img src="assets/experiments/navigation_collection.svg" alt="Hard PointMaze controlled collection comparison, belief ER 56.7 versus random-feasible 47.5"/></div></div>
+<p class="fragment compact-callout green">The collection rule matters when exploratory decisions affect future reachability.</p>
+<aside class="notes">45 seconds. Show all five reported methods: TD-JEPA, BFB, GRU-TD-JEPA, MetaBFM and AdaBFM. The separate no-LCL PointMaze ablation reports CT only, so it is not added as an invented paired zero-shot/CT result. Error bars use the paper's reported sample SD convention for each benchmark. PointMaze AdaBFM 44.1 to 78.9; AntMaze large 20.8 to 40.8. Then reveal the right ablation, which holds the pretrained initialization, interaction budget and updated components fixed: Belief ER reaches 56.7±2.9 versus 47.5±3.54 random-feasible and 46.67±2.36 SF disagreement. All benchmark values remain as reported.</aside>
+</section>
+
+<section class="slide" data-title="Reward-free adaptation beyond navigation" data-section="Results · Locomotion &amp; Humanoid" data-time="1:15">
 <h2>Reward-free adaptation beyond navigation</h2>
-<div class="scene-stack robotics-scenes"><div class="scene"><h3>HalfCheetah dynamics shifts</h3><img class="loco-curves" src="assets/experiments/halfcheetah_progression.svg" alt="All six methods on HalfCheetah morphology and friction, mean and sample SD"/><p class="definition">Relative to each model's shifted zero-shot return. Mean ± sample SD over three pretrained seeds.</p><p class="fragment result-text">Random-feasible collection is already effective in locomotion.</p></div><div class="scene fragment"><h3>G1 tracking across 14 dynamics shifts</h3><div class="g1-result-layout"><img class="g1-bars" src="assets/experiments/g1_overall.svg" alt="G1 tracking zero-shot and5000-update RF CT, all five evaluated methods"/><div><video muted playsinline loop preload="metadata" src="assets/videos/g1_slope_5deg_rf_comparison.mp4"></video><p>$5^\circ$ slope &nbsp; <span class="plum">AdaBFM$_{-\mathrm{LCL}}$</span></p></div></div><p class="definition">Mean ± sample SD over three pretrained seeds. Frozen encoders and reference codes.</p></div></div>
+<div class="scene-stack robotics-scenes"><div class="scene"><h3>HalfCheetah dynamics shifts</h3><img class="loco-curves" src="assets/experiments/halfcheetah_progression.svg" alt="All six methods on HalfCheetah morphology and friction, mean and sample SD"/><p class="definition">Relative to each model's shifted zero-shot return. Mean ± sample SD over three pretrained seeds.</p><p class="fragment result-text">Random-feasible collection is already effective in locomotion.</p></div><div class="scene fragment"><h3>G1 tracking across 14 dynamics shifts</h3><div class="g1-result-layout"><img class="g1-bars" src="assets/experiments/g1_overall.svg" alt="G1 tracking zero-shot and5000-update RF CT, all five evaluated methods"/><div><video muted playsinline loop preload="metadata" src="assets/videos/g1_slope_5deg_rf_comparison.mp4"></video><p>5° slope &nbsp;·&nbsp; <span class="plum"><strong>AdaBFM<sub>−LCL</sub></strong></span></p></div></div><p class="definition">Mean ± sample SD over three pretrained seeds. Frozen encoders and reference codes.</p></div></div>
 <aside class="notes">75 seconds. First reveal the five displayed HalfCheetah methods, including GRU-TD-JEPA and the no-LCL ablation. BFB is omitted from this presentation plot by request; its archived data are retained. Then replace that view with the five-method G1 comparison and its slope video. BFB was not evaluated in G1. All plotted values and source rows are unchanged. HalfCheetah curves average the three severities within each family before calculating sample SD across three pretrained seeds. They use the original reported RF collection setting, not newly substituted task-only trials. Some domains and seeds improve less; Ant is not displayed here. G1 is a distinct online-to-online protocol, pretrained on50M nominal tracking interactions.14 shifted configurations exclude the dropped negative90-degree crosswind and nominal control. For no-LCL,71.9±10.3 zero-shot to74.4±13.2 at2k and74.5±11.2 at5k. TD-JEPA41.9 to39.6. Error bars are sample SD across three pretrained seeds after averaging configurations and32worlds×3evaluation RNGs per seed. State/context encoders and nominal reference codes are frozen, codes advance with motion phase, actor and successor predictors/targets update. No online rewards or tracking-error targets. The selected slope clip compares5k RF checkpoints; it is not the same episode/world as the motivation montage. Removing LCL retains recursive belief memory. Aggregate improvement for the strongest G1 variant is modest, while its absolute transfer performance is high.</aside>
 </section>
 
-<section class="slide" data-title="Adapt as the environment keeps changing" data-section="Continual dynamics shifts" data-time="0:50">
+<section class="slide" data-title="Adapt as the environment keeps changing" data-section="Results · Continual shifts" data-time="0:50">
 <h2>Adapt as the environment keeps changing</h2>
 <p>Alternate maze gates every 1,000 interactions.</p>
-<div class="scene-stack changing-scenes"><div class="scene"><img src="assets/experiments/belief_layout17_trajectories_heatmap.svg" alt="Six recorded trajectory phases and their paired successor-belief heatmap for changing gates"/></div><div class="scene fragment"><img src="assets/experiments/continually_changing_results.svg" alt="Changing PointMaze success rates, frozen-weight and RF CT comparison"/><p class="result-text green">AdaBFM &nbsp; $33.3\%\;\to\;50.8\%$</p></div></div>
+<div class="scene-stack changing-scenes"><div class="scene"><img src="assets/experiments/belief_layout17_trajectories_heatmap.svg" alt="Six recorded trajectory phases and their paired successor-belief heatmap for changing gates"/></div><div class="scene fragment"><img src="assets/experiments/continually_changing_results.svg" alt="Changing PointMaze success rates, frozen-weight and RF CT comparison"/><p class="result-text green">AdaBFM: &nbsp; 33.3% → 50.8%</p></div></div>
 <aside class="notes">50 seconds. The qualitative left panel is the existing layout17 route-recovery screen, seed3917, six1000-step phases, actual saved trajectories and unmodified belief probabilities. Gate states alternate; reset jumps are omitted. The heatmap uses a display gamma0.5. It illustrates history-dependent reassignment and behavior, not an independent numerical RF CT gain. The quantitative right panel is the paper's separate continually-changing PointMaze evaluation. AdaBFM33.3±5.0 frozen weights to50.8±5.5 with reward-free CT, MetaBFM31.1±2.1 to38.3±2.9. Do not confuse these source protocols or present the left rollout as a matched before/after measurement for the right bars. Discuss the trajectory changes first, then the belief below so the visualization remains grounded in behavior.</aside>
 </section>
 
-<section class="slide" data-title="Pretrained representations can keep adapting" data-section="Takeaways" data-time="0:40">
+<section class="slide" data-title="Pretrained representations can keep adapting" data-section="Takeaways &amp; Open directions" data-time="0:45">
 <h2>Pretrained representations can keep adapting</h2>
-<div class="closing-layout"><img src="assets/method/adaptation_loop.svg" alt="Static adaptation loop linking memory and successor beliefs, task-compatible exploration and reward-free continual training"/><div class="closing"><p><span class="purple">Zero-shot belief adaptation</span><br>Use transition evidence to reweight successor hypotheses.</p><p class="fragment"><span class="blue">Task-compatible exploration</span><br>Select behavior through predicted belief entropy reduction.</p><p class="fragment"><span class="green">Reward-free continual training</span><br>Refine the successor model and policy as dynamics change.</p></div></div>
-<aside class="notes">40 seconds. Return to the three mechanisms from the overview. Pretraining supplies an adaptive prior rather than a fixed final solution. Inference and gradient updates operate on different timescales. Exploration should collect evidence useful for the task. The strongest evidence spans navigation and locomotion, with a new proprioceptive G1 tracking evaluation. LCL's utility is task-dependent, and the no-LCL variant still retains recursive belief history. Stop here for questions. Total planned speaking time is12minutes; trim the25-second fine-tuning bridge or shorten preliminaries if the organizer includes Q&A within the slot.</aside>
+<p class="takeaway-lead green"><strong>Fast online reward-free continual training enables dynamics adaptation.</strong></p>
+<div class="closing-layout">
+<div class="closing-left"><img src="assets/method/adaptation_loop.svg" alt="Static adaptation loop linking context and successor beliefs, task-compatible exploration, and reward-free continual training"/></div>
+<div class="closing-right">
+<h3>Limitations and open directions</h3>
+<p><span class="orange"><strong>Offline goal coverage</strong></span><br>Frozen $\tsk{z^*}$ needs coverage of target goals. Combine with sparse online reward updates when coverage is thin.</p>
+<p class="fragment"><span class="purple"><strong>Posterior approximation</strong></span><br>Finite successor ensembles are a coarse proxy. Develop parameter-efficient dynamics posteriors.</p>
+<p class="fragment"><span class="blue"><strong>High-dimensional visual domains</strong></span><br>Scale belief-guided reward-free continual training from proprioception to pixels and real hardware.</p>
+<p class="fragment"><span class="belief"><strong>Hard failure cases</strong></span><br>Severe shifts with narrow pretraining diversity (Ant friction 2x, broken manipulation joints) remain challenging.</p>
+</div>
+</div>
 </section>
 
-</main></div><aside id="notes-drawer" hidden><h3 id="notes-title"></h3><div id="notes-content"></div></aside></body></html>
+</main></div></body></html>

@@ -1,40 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 326" font-family="Arial, Helvetica, sans-serif">
-              <defs>
-                <marker id="arr-fw-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0,1 L9,5 L0,9 z" fill="#10BD35" />
-                </marker>
-                <marker id="arr-fw-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0,1 L9,5 L0,9 z" fill="#8E63B5" />
-                </marker>
-                <marker id="arr-fw-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0,1 L9,5 L0,9 z" fill="#FFB135" />
-                </marker>
-              </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 330" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-fw-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6C8EBF" />
+    </marker>
+    <marker id="arr-fw-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#82B366" />
+    </marker>
+    <marker id="arr-fw-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#D79B00" />
+    </marker>
+  </defs>
 
+  <text x="255" y="164" text-anchor="middle" font-size="18.5" font-weight="700" fill="#1E5C2E">AdaBFM</text>
+  <text x="255" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0A8524">Adaptive Dynamics Prior</text>
 
-              <text x="250" y="168" text-anchor="middle" font-size="17" font-weight="900" fill="#064E1B">AdaBFM</text>
-              <text x="250" y="187" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A8F27">Adaptive Prior</text>
+  <path d="M380,54 Q440,104 426,204" fill="none" stroke="#6C8EBF" stroke-width="2.4" marker-end="url(#arr-fw-b)" />
+  <path d="M278,254 Q255,264 232,254" fill="none" stroke="#82B366" stroke-width="2.4" marker-end="url(#arr-fw-g)" />
+  <path d="M84,204 Q70,104 128,54" fill="none" stroke="#D79B00" stroke-width="2.4" marker-end="url(#arr-fw-r)" />
 
+  <!-- 1. Context and belief (exact draw.io LCL Amber palette) -->
+  <rect x="130" y="12" width="250" height="76" rx="10" fill="#FFE6CC" stroke="#D79B00" stroke-width="2" />
+  <text x="255" y="38" text-anchor="middle" font-size="14.5" font-weight="700" fill="#7C4700">1. Context and belief</text>
+  <text x="255" y="58" text-anchor="middle" font-size="11.5" font-weight="600" fill="#AD6200">Context c<tspan baseline-shift="sub" font-size="72%">t</tspan> + successor belief b<tspan baseline-shift="sub" font-size="72%">t</tspan></text>
+  <text x="255" y="76" text-anchor="middle" font-size="11" fill="#475569">Adapts zero-shot from transitions</text>
 
-              <path d="M372,56 Q430,104 416,204" fill="none" stroke="#8E63B5" stroke-width="2.6" marker-end="url(#arr-fw-l)" />
-              <path d="M276,254 Q250,264 226,254" fill="none" stroke="#10BD35" stroke-width="2.6" marker-end="url(#arr-fw-g)" />
-              <path d="M84,204 Q70,104 126,56" fill="none" stroke="#FFB135" stroke-width="2.6" marker-end="url(#arr-fw-o)" />
+  <!-- 2. Explore on task (exact draw.io Policy Blue palette) -->
+  <rect x="280" y="212" width="216" height="80" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2" />
+  <text x="388" y="239" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1E3A8A">2. Explore on task</text>
+  <text x="388" y="260" text-anchor="middle" font-size="12" font-weight="600" fill="#2F64C8">Max ΔH<tspan baseline-shift="sub" font-size="72%">succ</tspan> inside Z<tspan baseline-shift="sub" font-size="72%">ε</tspan></text>
+  <text x="388" y="278" text-anchor="middle" font-size="11" fill="#475569">Predicted belief entropy reduction</text>
 
-
-              <rect x="130" y="14" width="240" height="72" fill="white" stroke="#FFB135" stroke-width="2" />
-              <text x="250" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#92400E">1. Context and belief</text>
-              <text x="250" y="59" text-anchor="middle" font-size="10.5" fill="#B96D00">Context cₜ + successor belief bₜ</text>
-              <text x="250" y="75" text-anchor="middle" font-size="10.5" fill="#475569">Adapts zero-shot from transitions</text>
-
-
-              <rect x="278" y="212" width="206" height="76" fill="white" stroke="#8E63B5" stroke-width="2" />
-              <text x="381" y="238" text-anchor="middle" font-size="14" font-weight="800" fill="#5B2E8A">2. Explore on task</text>
-              <text x="381" y="258" text-anchor="middle" font-size="11.5" fill="#683E91">Max ΔH<tspan baseline-shift="sub" font-size="72%">succ</tspan> inside Z<tspan baseline-shift="sub" font-size="72%">ε</tspan></text>
-              <text x="381" y="274" text-anchor="middle" font-size="10.5" fill="#475569">Predicted belief entropy reduction</text>
-
-
-              <rect x="16" y="212" width="206" height="76" fill="white" stroke="#10BD35" stroke-width="2" />
-              <text x="119" y="238" text-anchor="middle" font-size="14" font-weight="800" fill="#0A8F27">3. Continual training</text>
-              <text x="119" y="258" text-anchor="middle" font-size="10.5" fill="#064E1B">Freeze task encoder and task codes</text>
-              <text x="119" y="274" text-anchor="middle" font-size="10.5" fill="#475569">Refine successors and policy</text>
-            </svg>
+  <!-- 3. Continual training (exact draw.io Enc Green palette) -->
+  <rect x="14" y="212" width="216" height="80" rx="10" fill="#D5E8D4" stroke="#82B366" stroke-width="2" />
+  <text x="122" y="239" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1E5C2E">3. Continual training</text>
+  <text x="122" y="260" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0A8524">Freeze task encoder ψ and z*</text>
+  <text x="122" y="278" text-anchor="middle" font-size="11" fill="#475569">Refine ensemble and policy online</text>
+</svg>
