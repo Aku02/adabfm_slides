@@ -174,8 +174,8 @@ body.social-export .slide-number { display:none; }
 .curiosity-row p { font-size:23px; line-height:1.3; margin:0; text-align:right; }
 .color-key { display:flex; align-items:center; justify-content:center; gap:12px; font-size:15px; color:#64748B; margin-top:20px; }
 .color-ramp { width:120px; height:9px; background:linear-gradient(to right,#3B4CC0,#DDDDDD,#B40426); }
-.headline-figure { width:100%; height:345px; object-fit:contain; margin:6px 0 14px; }
-.headline-takeaways p { font-size:21px; line-height:1.4; margin:0 0 8px; color:var(--ink-2); }
+.headline-figure { width:100%; height:318px; object-fit:contain; margin:4px 0 12px; }
+.headline-takeaways p { font-size:20.5px; line-height:1.38; margin:0 0 6px; color:var(--ink-2); }
 .headline-takeaways p.green { color:var(--green-dark); }
 .results-lead { font-size:19px; line-height:1.35; color:var(--ink-2); margin:-10px 0 14px; font-variant-numeric:tabular-nums; }
 .results-lead .muted, .scene .scene-stat .muted, .result-text .muted { color:var(--ink-muted); font-weight:400; }
@@ -185,6 +185,13 @@ body.social-export .slide-number { display:none; }
 .navigation-results { display:grid; grid-template-columns:1.35fr 1fr; gap:42px; align-items:start; margin:18px 0 10px; }
 .navigation-results h3 { font-size:21px; margin-bottom:18px; }
 .navigation-results img { width:100%; height:300px; object-fit:contain; }
+.nav-scenes { height:540px; }
+.nav-scenes > .scene.scene-current { display:block; min-height:540px; }
+.nav-scenes .results-lead { font-size:19px; margin:-10px 0 14px; }
+.nav-qual-stack { display:flex; flex-direction:column; gap:10px; }
+.nav-qual-row h3 { font-size:18px; font-weight:700; color:var(--ink-2); margin:0 0 4px; }
+.nav-qual-row img { display:block; width:100%; height:196px; max-height:none; object-fit:contain; }
+.nav-scenes .nav-qual-takeaway { font-size:19.5px; line-height:1.35; color:var(--ink-2); margin:10px 0 0; }
 .navigation-scenes { min-height:310px; }
 .navigation-scenes .scene.scene-current { display:block; min-height:310px; }
 .navigation-scenes video { height:310px; object-fit:contain; }

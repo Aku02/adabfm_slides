@@ -261,15 +261,34 @@
 <p>Task-compatible random-feasible continual training helps BFM baselines broadly improve online.</p>
 <p class="green"><strong>AdaBFM</strong> (belief-entropy-reduction exploration) achieves the strongest performance after continual training.</p>
 </div>
+<div class="citations">Lyu et al. (2024). ODRL: A Benchmark for Off-Dynamics Reinforcement Learning. NeurIPS Datasets &amp; Benchmarks.<br>Harvey et al. (2020). Robust Motion In-Betweening (LAFAN1). ACM Transactions on Graphics.</div>
 <aside class="notes">40 seconds. Start the results with the big picture across all 38 benchmark configurations (AdaBFM or AdaBFM_{-LCL} achieves the highest mean in 28/38 zero-shot and 30/38 after reward-free CT; +28% aggregate gain over zero-shot vs +20% MetaBFM and +10% GRU-TD-JEPA). Notice two things right away: first, memory-free TD-JEPA struggles on unseen mazes, while memory-based models adapt much better. Second, our task-compatible random-feasible continual training helps BFM baselines broadly improve online, and AdaBFM with belief-entropy-reduction exploration achieves the strongest performance after continual training (with AdaBFM_{-LCL} leading 13/14 G1 shifts while still staying history-dependent through recursive beliefs). Next we briefly highlight key details on navigation, locomotion/humanoid, and continually changing dynamics.</aside>
 </section>
 
-<section class="slide" data-title="Adaptation improves navigation under unseen layouts" data-section="Results · Navigation" data-time="0:35">
+<section class="slide" data-title="Adaptation improves navigation under unseen layouts" data-section="Results · Navigation" data-time="0:50">
 <h2>Adaptation improves navigation under unseen layouts</h2>
-<p class="results-lead">PointMaze <strong class="green">44.1 → 78.9%</strong> &nbsp;·&nbsp; AntMaze-Large <strong class="blue">20.8 → 40.8%</strong> <span class="muted">(nearly 2×, zero target data)</span> &nbsp;·&nbsp; Belief ER <strong class="purple">+10%</strong> over SF disagreement.</p>
-<div class="navigation-results"><div><h3>Zero-shot → reward-free continual training</h3><img src="assets/experiments/navigation_transfer.svg" alt="PointMaze and AntMaze large, all five baseline methods, zero-shot and RF CT success with sample SD"/></div><div class="fragment"><h3>Hard PointMaze collection ablation</h3><img src="assets/experiments/navigation_collection.svg" alt="Hard PointMaze controlled collection comparison, belief ER 56.7 versus random-feasible 47.5"/></div></div>
-<p class="fragment compact-callout green">The collection rule matters when exploratory decisions affect future reachability.</p>
-<aside class="notes">45 seconds. Show all five reported methods: TD-JEPA, BFB, GRU-TD-JEPA, MetaBFM and AdaBFM. The separate no-LCL PointMaze ablation reports CT only, so it is not added as an invented paired zero-shot/CT result. Error bars use the paper's reported sample SD convention for each benchmark. PointMaze AdaBFM 44.1 to 78.9; AntMaze large 20.8 to 40.8. Then reveal the right ablation, which holds the pretrained initialization, interaction budget and updated components fixed: Belief ER reaches 56.7±2.9 versus 47.5±3.54 random-feasible and 46.67±2.36 SF disagreement. All benchmark values remain as reported.</aside>
+<div class="scene-stack nav-scenes">
+<div class="scene">
+  <p class="results-lead">PointMaze <strong class="green">44.1 → 78.9%</strong> &nbsp;·&nbsp; AntMaze-Large <strong class="blue">20.8 → 40.8%</strong> <span class="muted">(nearly 2×, zero target data)</span> &nbsp;·&nbsp; Belief ER <strong class="purple">+10%</strong> over SF disagreement.</p>
+  <div class="navigation-results"><div><h3>Zero-shot → reward-free continual training</h3><img src="assets/experiments/navigation_transfer.svg" alt="PointMaze and AntMaze large, all five baseline methods, zero-shot and RF CT success with sample SD"/></div><div class="fragment"><h3>Hard PointMaze collection ablation</h3><img src="assets/experiments/navigation_collection.svg" alt="Hard PointMaze controlled collection comparison, belief ER 56.7 versus random-feasible 47.5"/></div></div>
+  <p class="fragment compact-callout green">The collection rule matters when exploratory decisions affect future reachability.</p>
+</div>
+<div class="scene fragment">
+  <p class="results-lead"><strong>Qualitative successor geometry:</strong> cosine similarity $\cos\!\big(\suc{T_\phi}(\phi(s),a,\tsk{z_g}),\,\tsk{\psi}(g)\big)$ to the goal feature (red star).</p>
+  <div class="nav-qual-stack">
+    <div class="nav-qual-row">
+      <h3>Training layout · offline trajectories</h3>
+      <img src="assets/experiments/maze_successor_train.png" alt="Training layout successor geometry across TD-JEPA, BFB, GRU-TD-JEPA, MetaBFM, and AdaBFM"/>
+    </div>
+    <div class="nav-qual-row">
+      <h3>Unseen held-out layout · post-CT &amp; final rollout</h3>
+      <img src="assets/experiments/maze_successor_heldout.png" alt="Unseen held-out layout post-CT successor geometry and final rollouts across all five methods"/>
+    </div>
+  </div>
+  <p class="nav-qual-takeaway">TD-JEPA / BFB collapse away from the goal; MetaBFM over-estimates reachability; <strong class="green">AdaBFM captures shortest-path structure and reaches the goal.</strong></p>
+</div>
+</div>
+<aside class="notes">50 seconds. Scene 1: Show all five reported methods (TD-JEPA, BFB, GRU-TD-JEPA, MetaBFM, AdaBFM): PointMaze AdaBFM 44.1 to 78.9; AntMaze large 20.8 to 40.8; Belief ER 56.7 vs 47.5 random-feasible and 46.7 SF disagreement. Scene 2: Qualitative successor geometry on a training layout (offline trajectories) and an unseen held-out layout (post-CT with final cyan rollout). TD-JEPA and BFB collapse outside the goal; GRU-TD-JEPA and MetaBFM over-estimate reachability across walls; AdaBFM preserves smooth shortest-path gradients and navigates around obstacles to the goal.</aside>
 </section>
 
 <section class="slide" data-title="Reward-free adaptation beyond navigation" data-section="Results · Locomotion &amp; Humanoid" data-time="1:15">

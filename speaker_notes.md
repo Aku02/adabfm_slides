@@ -15,9 +15,9 @@
 | 9 | Method · Belief-weighted critic & CT updates | 0:45 | 6:45 |
 | 10 | Method · Task-compatible exploration (Belief ER) | 0:55 | 7:40 |
 | 11 | Qualitative · Entropy reduction vs. SF disagreement | 0:35 | 8:15 |
-| 12 | Results · Overview (30 / 38) | 0:45 | 9:00 |
-| 13 | Results · Navigation | 0:40 | 9:40 |
-| 14 | Results · Locomotion & G1 Humanoid | 1:05 | 10:45 |
+| 12 | Results · Overview (30 / 38) | 0:40 | 8:55 |
+| 13 | Results · Navigation (quant + qualitative) | 0:50 | 9:45 |
+| 14 | Results · Locomotion & G1 Humanoid | 1:00 | 10:45 |
 | 15 | Results · Continually changing dynamics | 0:40 | 11:25 |
 | 16 | Takeaways & Open directions | 0:35 | 12:00 |
 
@@ -130,23 +130,22 @@
 
 ---
 
-### Slide 12 · Results · Overview (`0:45` · cumulative `9:00`)
+### Slide 12 · Results · Overview (`0:40` · cumulative `8:55`)
 **Reward-free continual training improves adaptation across domains**
-- Now for the results. Across **38 unseen-dynamics configurations** spanning navigation, locomotion, manipulation, and humanoid control, AdaBFM (or $\mathrm{AdaBFM}_{-\mathrm{LCL}}$) achieves the highest mean in **28/38 zero-shot** and **30/38 after reward-free CT**.
+- Now for the results. Across **38 unseen-dynamics configurations** — spanning procedurally generated PointMaze, **ODRL** off-dynamics benchmarks (AntMaze, locomotion, manipulation), and Unitree G1 humanoid tracking on **LAFAN1** walking references — AdaBFM (or $\mathrm{AdaBFM}_{-\mathrm{LCL}}$) achieves the highest mean in **28/38 zero-shot** and **30/38 after reward-free CT**.
 - In aggregate across the four benchmark suites, reward-free continual training boosts AdaBFM by **+28% relative** over zero-shot — compared to **+20%** for MetaBFM and **+10%** for GRU-TD-JEPA.
 - *(Reveal takeaways)* Two big messages: first, our task-compatible random-feasible continual training helps BFM baselines broadly improve online; second, AdaBFM with Belief-ER exploration achieves the strongest performance after continual training.
 
 ---
 
-### Slide 13 · Results · Navigation (`0:40` · cumulative `9:40`)
+### Slide 13 · Results · Navigation (`0:50` · cumulative `9:45`)
 **Adaptation improves navigation under unseen layouts**
-- Zooming into navigation on the left: memoryless TD-JEPA collapses on unseen mazes, while AdaBFM climbs from **44.1% to 78.9%** on 60 unseen PointMaze layouts and nearly **doubles** on unseen AntMaze-Large (**20.8% → 40.8%**) with zero target offline data.
-- *(Reveal right ablation)* Holding the pretrained initialization and budget fixed on Hard PointMaze, **Belief ER** reaches **56.7%** — **+10% over SF disagreement (46.7%)** and **+9.2% over random-feasible (47.5%)**.
-- *(Reveal takeaway)* When exploratory mistakes trap the agent and affect future reachability, the collection rule makes a major difference.
+- **Scene 1 (Quantitative)**: On the left, memoryless TD-JEPA collapses on unseen mazes, while AdaBFM climbs from **44.1% to 78.9%** on 60 unseen PointMaze layouts and nearly **doubles** on unseen AntMaze-Large (**20.8% → 40.8%**) with zero target offline data. *(Reveal ablation)* Holding the pretrained initialization and budget fixed on Hard PointMaze, **Belief ER** reaches **56.7%** — **+10% over SF disagreement (46.7%)** and **+9.2% over random-feasible (47.5%)**.
+- **Scene 2 (Qualitative successor geometry)**: Why does AdaBFM generalize so much better? Look at the cosine similarity between successor predictions and the goal feature across all five methods — top row on a **training layout**, bottom row on an **unseen held-out layout** after CT with final rollouts. TD-JEPA and BFB collapse away from the goal; GRU-TD-JEPA and MetaBFM over-estimate reachability across walls (sending MetaBFM into a dead end); **AdaBFM** captures true shortest-path distance and navigates cleanly to the goal.
 
 ---
 
-### Slide 14 · Results · Locomotion & Humanoid (`1:05` · cumulative `10:45`)
+### Slide 14 · Results · Locomotion & Humanoid (`1:00` · cumulative `10:45`)
 **Reward-free adaptation beyond navigation**
 - **Scene 1 — Locomotion (HalfCheetah & Ant)**: Across the 12 morphology and friction shifts (Tables 3 & 6), AdaBFM / $\mathrm{AdaBFM}_{-\mathrm{LCL}}$ achieve the highest mean in **9/12 zero-shot** and **8/12 after CT**. Figure 12 shows raw return progression through 10k reward-free interactions: full AdaBFM excels under structural morphology shifts, while $\mathrm{AdaBFM}_{-\mathrm{LCL}}$ shines on recoverable friction shifts.
 - *(Reveal Scene 2 — G1 Humanoid)* On the Unitree G1 humanoid across **14 unseen friction, wind, slope, and roughness shifts** (proprioception only), **$\mathrm{AdaBFM}_{-\mathrm{LCL}}$ wins 13 / 14 shifts** in both zero-shot and after CT — reaching **74.5% (+35% over TD-JEPA)**.
