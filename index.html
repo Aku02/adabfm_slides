@@ -274,18 +274,9 @@
   <p class="fragment compact-callout green">The collection rule matters when exploratory decisions affect future reachability.</p>
 </div>
 <div class="scene fragment">
-  <p class="results-lead"><strong>Qualitative successor geometry:</strong> cosine similarity $\cos\!\big(\suc{T_\phi}(\phi(s),a,\tsk{z_g}),\,\tsk{\psi}(g)\big)$ to the goal feature (red star).</p>
-  <div class="nav-qual-stack">
-    <div class="nav-qual-row">
-      <h3>Training layout · offline trajectories</h3>
-      <img src="assets/experiments/maze_successor_train.png" alt="Training layout successor geometry across TD-JEPA, BFB, GRU-TD-JEPA, MetaBFM, and AdaBFM"/>
-    </div>
-    <div class="nav-qual-row">
-      <h3>Unseen held-out layout · post-CT &amp; final rollout</h3>
-      <img src="assets/experiments/maze_successor_heldout.png" alt="Unseen held-out layout post-CT successor geometry and final rollouts across all five methods"/>
-    </div>
-  </div>
-  <p class="nav-qual-takeaway">TD-JEPA / BFB collapse away from the goal; MetaBFM over-estimates reachability; <strong class="green">AdaBFM captures shortest-path structure and reaches the goal.</strong></p>
+  <p class="results-lead"><strong>Qualitative successor geometry (unseen maze, post-CT):</strong> $\cos\!\big(\suc{T_\phi}(\phi(s),a,\tsk{z_g}),\,\tsk{\psi}(g)\big)$ captures goal reachability and horizon structure.</p>
+  <img class="nav-qual-figure" src="assets/experiments/maze_successor_heldout.png" alt="Unseen held-out layout post-CT successor geometry and final rollouts across TD-JEPA, BFB, GRU-TD-JEPA, MetaBFM, and AdaBFM"/>
+  <p class="nav-qual-takeaway">Baselines average across dynamics (flat or overly optimistic reachability); <strong class="green">AdaBFM</strong> reweights successor hypotheses to resolve corridor structure and reach the goal.</p>
 </div>
 </div>
 <aside class="notes">50 seconds. Scene 1: Show all five reported methods (TD-JEPA, BFB, GRU-TD-JEPA, MetaBFM, AdaBFM): PointMaze AdaBFM 44.1 to 78.9; AntMaze large 20.8 to 40.8; Belief ER 56.7 vs 47.5 random-feasible and 46.7 SF disagreement. Scene 2: Qualitative successor geometry on a training layout (offline trajectories) and an unseen held-out layout (post-CT with final cyan rollout). TD-JEPA and BFB collapse outside the goal; GRU-TD-JEPA and MetaBFM over-estimate reachability across walls; AdaBFM preserves smooth shortest-path gradients and navigates around obstacles to the goal.</aside>
